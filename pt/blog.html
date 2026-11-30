@@ -547,7 +547,7 @@ function handleNewsletter(e) {
   var cards = Array.prototype.slice.call(grid.querySelectorAll('.tuto-card'));
   var q = document.getElementById('tuto-q'), sel = document.getElementById('tuto-sort');
   var countEl = document.getElementById('tuto-count'), empty = document.getElementById('tuto-empty');
-  var T = {"one": "tutorial", "many": "tutoriais", "site": "no site", "yt": "no YouTube", "per": "(últimos 12 meses)", "v1": "visualização", "vn": "visualizações", "loc": "pt-PT"};
+  var T = {"one": "tutorial", "many": "tutoriais", "site": "no site", "yt": "no YouTube", "per": "(desde sempre, todos os idiomas)", "v1": "visualização", "vn": "visualizações", "loc": "pt-PT"};
   function norm(t) { return (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
   var fmt = new Intl.NumberFormat(T.loc);
 
@@ -605,6 +605,7 @@ function handleNewsletter(e) {
         it.views = site + video;
         if (!it.views) return;
         any = true;
+        if (it.views < 80) return;  // en dessous : pas de compteur affiché (le tri reste juste)
         var meta = it.el.querySelector('.tuto-meta');
         if (!meta) return;
         var span = document.createElement('span');
