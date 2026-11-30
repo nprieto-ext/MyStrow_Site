@@ -87,6 +87,18 @@
     .tuto-desc { font-size: 13px; color: var(--muted); line-height: 1.7; flex: 1; }
     .tuto-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; font-size: 12px; font-weight: 600; color: var(--accent); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.5px; text-transform: uppercase; }
 
+    .tuto-tools { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 28px; }
+    .tuto-search { flex: 1 1 280px; position: relative; }
+    .tuto-search input { width: 100%; background: var(--bg3); border: 1px solid var(--border); border-radius: 999px; padding: 12px 18px 12px 42px; color: var(--text); font-size: 14px; font-family: 'Inter', sans-serif; outline: none; transition: border-color .18s; }
+    .tuto-search input:focus { border-color: rgba(226,206,22,0.55); }
+    .tuto-search svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+    .tuto-sort { background: var(--bg3); border: 1px solid var(--border); border-radius: 999px; padding: 12px 18px; color: var(--text); font-size: 13px; font-family: 'Inter', sans-serif; cursor: pointer; outline: none; }
+    .tuto-sort:focus { border-color: rgba(226,206,22,0.55); }
+    .tuto-count { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .tuto-views { margin-left: auto; font-size: 12px; color: var(--muted); white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+    .tuto-empty { display: none; text-align: center; color: var(--muted); padding: 60px 0; font-size: 15px; }
+    @media (max-width: 680px) { .tuto-sort { flex: 1 1 auto; } .tuto-count { width: 100%; } }
+
     footer { border-top: 1px solid var(--border); padding: 40px 0 24px; }
     .footer-main { max-width: 1080px; margin: 0 auto; padding: 0 28px 28px; display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
     .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--text); text-decoration: none; letter-spacing: 1px; flex-shrink: 0; }
@@ -129,10 +141,24 @@
   <section style="padding: 0 0 100px;">
     <div class="wrap">
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:28px">
+      <div class="tuto-tools">
+        <label class="tuto-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="tuto-q" placeholder="Tutorial suchen (Moving Heads, Art-Net, KI…)" aria-label="Tutorials durchsuchen" autocomplete="off">
+        </label>
+        <select id="tuto-sort" class="tuto-sort" aria-label="Tutorials sortieren">
+          <option value="recent">Neueste</option>
+          <option value="ancien">Älteste</option>
+          <option value="vues">Meistgesehen</option>
+          <option value="az">A → Z</option>
+        </select>
+        <span class="tuto-count" id="tuto-count"></span>
+      </div>
+
+      <div id="tuto-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:28px">
 
         <!-- Guide - manuel-mystrow-chatgpt-claude-gemini -->
-        <a href="manuel-mystrow-chatgpt-claude-gemini" class="tuto-card">
+        <a href="manuel-mystrow-chatgpt-claude-gemini" class="tuto-card" data-date="2026-11-19">
           <div class="tuto-thumb">
             <img src="../og-image-de.webp" alt="Das MyStrow-Handbuch an ChatGPT, Claude oder Gemini geben und einen persönlichen Licht-Assistenten erhalten" loading="lazy">
             <div class="tuto-thumb-overlay"></div>
@@ -149,7 +175,7 @@
         </a>
 
         <!-- Guide - decor-3d-ia-mystrow -->
-        <a href="decor-3d-ia-mystrow" class="tuto-card">
+        <a href="decor-3d-ia-mystrow" class="tuto-card" data-date="2026-11-05">
           <div class="tuto-thumb">
             <img src="../og-image-de.webp" alt="3D-Kulisse mit KI erstellen und in den Lichtplan von MyStrow importieren" loading="lazy">
             <div class="tuto-thumb-overlay"></div>
@@ -166,7 +192,7 @@
         </a>
 
         <!-- Guide - creer-fixture-dmx-ia-15-secondes -->
-        <a href="creer-fixture-dmx-ia-15-secondes" class="tuto-card">
+        <a href="creer-fixture-dmx-ia-15-secondes" class="tuto-card" data-date="2026-11-05">
           <div class="tuto-thumb">
             <img src="../og-image-de.webp" alt="Ein DMX-Fixture mit KI in MyStrow erstellen" loading="lazy">
             <div class="tuto-thumb-overlay"></div>
@@ -183,7 +209,7 @@
         </a>
 
         <!-- Guide - piloter-laser-dmx-mystrow -->
-        <a href="piloter-laser-dmx-mystrow" class="tuto-card">
+        <a href="piloter-laser-dmx-mystrow" class="tuto-card" data-date="2026-11-05">
           <div class="tuto-thumb">
             <img src="../img-blog/laser-de.webp" alt="DMX-Laser mit MyStrow steuern" loading="lazy">
             <div class="tuto-thumb-overlay"></div>
@@ -200,7 +226,7 @@
         </a>
 
         <!-- Guide - betopper-partenaire-mystrow -->
-        <a href="betopper-partenaire-mystrow" class="tuto-card">
+        <a href="betopper-partenaire-mystrow" class="tuto-card" data-date="2026-11-05">
           <div class="tuto-thumb">
             <img src="https://img.youtube.com/vi/tsiEqxfkEqk/maxresdefault.jpg" alt="Betopper LM1915P · MyStrow" loading="lazy">
             <div class="tuto-thumb-overlay"></div>
@@ -218,7 +244,7 @@
         </a>
 
         <!-- Comparison - QLC+ / Sunlite / MyStrow -->
-        <a href="qlc-sunlite-ou-mystrow" class="tuto-card">
+        <a href="qlc-sunlite-ou-mystrow" class="tuto-card" data-date="2026-10-28">
           <div class="tuto-thumb">
             <img src="../img-blog/comparatif-de.webp" alt="QLC+ vs. Sunlite vs. MyStrow: welche DMX-Lichtsoftware wählen" loading="lazy">
             <div class="tuto-thumb-overlay"></div>
@@ -235,7 +261,7 @@
         </a>
 
         <!-- Guide - Spotify & mode LIVE -->
-        <a href="synchroniser-lumieres-spotify" class="tuto-card">
+        <a href="synchroniser-lumieres-spotify" class="tuto-card" data-date="2026-10-12">
           <div class="tuto-thumb">
             <img src="../og-image-de.webp" alt="DMX-Lichter mit Spotify synchronisieren – mit dem LIVE-Modus von MyStrow" loading="lazy">
             <div class="tuto-thumb-overlay"></div>
@@ -252,7 +278,7 @@
         </a>
 
         <!-- Guide - Plusieurs nodes Art-Net -->
-        <a href="plusieurs-univers-nodes-artnet-mystrow" class="tuto-card">
+        <a href="plusieurs-univers-nodes-artnet-mystrow" class="tuto-card" data-date="2026-10-07">
           <div class="tuto-thumb">
             <img src="../multi-nodes-artnet-de.webp" alt="Zuordnungstabelle der Ausgänge in MyStrow: Ausgang DMX 2 wird an den Node 2.0.0.16 gesendet" loading="lazy">
             <div class="tuto-thumb-overlay"></div>
@@ -269,7 +295,7 @@
         </a>
 
         <!-- Guide - Tablette & téléphone -->
-        <a href="controler-mystrow-tablette-telephone" class="tuto-card">
+        <a href="controler-mystrow-tablette-telephone" class="tuto-card" data-date="2026-09-15">
           <div class="tuto-thumb">
             <img src="../og-image-de.webp" alt="MyStrow und das DMX-Licht per Tablet oder Smartphone steuern" loading="lazy">
             <div class="tuto-thumb-overlay"></div>
@@ -286,7 +312,7 @@
         </a>
 
         <!-- Guide - Manette de jeu (pan/tilt) -->
-        <a href="manette-jeu-lyres-mystrow" class="tuto-card">
+        <a href="manette-jeu-lyres-mystrow" class="tuto-card" data-date="2026-08-07">
           <div class="tuto-thumb">
             <img src="../og-image-de.webp" alt="Pan und Tilt von Moving Heads mit dem Gamepad steuern in MyStrow" loading="lazy">
             <div class="tuto-thumb-overlay"></div>
@@ -303,7 +329,7 @@
         </a>
 
         <!-- Guide - Régie vidéo OBS / vMix -->
-        <a href="regie-video-obs-vmix-mystrow" class="tuto-card">
+        <a href="regie-video-obs-vmix-mystrow" class="tuto-card" data-date="2026-08-06">
           <div class="tuto-thumb">
             <img src="../og-image-de.webp" alt="DMX-Licht aus OBS Studio oder vMix mit MyStrow steuern" loading="lazy">
             <div class="tuto-thumb-overlay"></div>
@@ -320,7 +346,7 @@
         </a>
 
         <!-- Guide - Node USB Art-Net -->
-        <a href="configurer-node-usb-artnet-dmx-mystrow" class="tuto-card">
+        <a href="configurer-node-usb-artnet-dmx-mystrow" class="tuto-card" data-date="2026-07-13">
           <div class="tuto-thumb">
             <img src="../img-blog/node-usb-dmx-de.webp" alt="USB-Art-Net-DMX-Node mit MyStrow einrichten" loading="lazy">
             <div class="tuto-thumb-overlay"></div>
@@ -337,7 +363,7 @@
         </a>
 
         <!-- Tuto 4 - Bases du DMX en 5 minutes -->
-        <a href="https://youtu.be/cXyJaINXok8" target="_blank" rel="noopener noreferrer" class="tuto-card">
+        <a href="https://youtu.be/cXyJaINXok8" target="_blank" rel="noopener noreferrer" class="tuto-card" data-date="2026-05-01">
           <div class="tuto-thumb">
             <img src="../img-blog/brancher-de.webp" alt="DMX-Grundlagen in 5 Minuten mit MyStrow" loading="lazy">
             <div class="tuto-thumb-overlay"></div>
@@ -355,7 +381,7 @@
         </a>
 
         <!-- Tuto 3 -->
-        <a href="creer-sequences-lumiere-mystrow" class="tuto-card">
+        <a href="creer-sequences-lumiere-mystrow" class="tuto-card" data-date="2026-04-30">
           <div class="tuto-thumb">
             <img src="../img-blog/sequences-de.webp" alt="Lichtsequenzen in MyStrow erstellen und aufnehmen" loading="lazy">
             <div class="tuto-thumb-overlay"></div>
@@ -373,7 +399,7 @@
         </a>
 
         <!-- Tuto 2 -->
-        <a href="automatisation-lumieres-dmx-mystrow" class="tuto-card">
+        <a href="automatisation-lumieres-dmx-mystrow" class="tuto-card" data-date="2026-04-21">
           <div class="tuto-thumb">
             <img src="../img-blog/automatiser-de.webp" alt="DMX-Lichter mit MyStrow automatisieren" loading="lazy">
             <div class="tuto-thumb-overlay"></div>
@@ -391,7 +417,7 @@
         </a>
 
         <!-- Tuto 1 -->
-        <a href="tutoriel-debuter-mystrow" class="tuto-card">
+        <a href="tutoriel-debuter-mystrow" class="tuto-card" data-date="2026-04-21">
           <div class="tuto-thumb">
             <img src="../img-blog/dmx-facile-de.webp" alt="MyStrow Tutorial für Einsteiger" loading="lazy">
             <div class="tuto-thumb-overlay"></div>
@@ -409,7 +435,7 @@
         </a>
 
         <!-- Guide - Importer un fixture DMX -->
-        <a href="importer-fixture-dmx-mystrow" class="tuto-card">
+        <a href="importer-fixture-dmx-mystrow" class="tuto-card" data-date="2026-04-30">
           <div class="tuto-thumb tuto-thumb--brand">
             <img src="../Logo_DMX512.webp" alt="Ein DMX-Fixture in MyStrow importieren" loading="lazy">
             <div class="tuto-thumb-overlay"></div>
@@ -426,7 +452,7 @@
         </a>
 
         <!-- Tuto Lyres -->
-        <a href="patcher-programmer-lyres-mystrow" class="tuto-card">
+        <a href="patcher-programmer-lyres-mystrow" class="tuto-card" data-date="2026-05-22">
           <div class="tuto-thumb">
             <img src="../img-blog/lyres-de.webp" alt="Moving Heads mit MyStrow patchen und programmieren" loading="lazy">
             <div class="tuto-thumb-overlay"></div>
@@ -444,7 +470,7 @@
         </a>
 
         <!-- Tuto Sync DJ -->
-        <a href="synchroniser-mystrow-logiciel-dj" class="tuto-card">
+        <a href="synchroniser-mystrow-logiciel-dj" class="tuto-card" data-date="2026-06-01">
           <div class="tuto-thumb">
             <img src="../img-blog/synchro-dj-de.webp" alt="MyStrow mit dem DJ-Setup synchronisieren: VirtualDJ, rekordbox, Spotify, Traktor" loading="lazy">
             <div class="tuto-thumb-overlay"></div>
@@ -461,7 +487,7 @@
         </a>
 
         <!-- Test Sushi-Z1 -->
-        <a href="sushi-z1-compatible-mystrow" class="tuto-card">
+        <a href="sushi-z1-compatible-mystrow" class="tuto-card" data-date="2026-06-15">
           <div class="tuto-thumb">
             <img src="../sushi-z1.webp" alt="Test des Sushi-Z1 von Nicolaudie mit MyStrow" loading="lazy">
             <div class="tuto-thumb-overlay"></div>
@@ -478,6 +504,7 @@
         </a>
 
       </div>
+      <p class="tuto-empty" id="tuto-empty">Kein Tutorial gefunden. Versuche ein anderes Stichwort.</p>
 
     </div>
   </section>
@@ -528,6 +555,91 @@ function handleNewsletter(e) {
     else { msg.textContent = d.error || 'Une erreur est survenue.'; msg.className = 'nl-msg err'; btn.disabled = false; btn.style.opacity = ''; }
   }).catch(function() { msg.textContent = 'Une erreur est survenue.'; msg.className = 'nl-msg err'; btn.disabled = false; btn.style.opacity = ''; });
 }
+</script>
+<script>
+(function () {
+  var grid = document.getElementById('tuto-grid');
+  if (!grid) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.tuto-card'));
+  var q = document.getElementById('tuto-q'), sel = document.getElementById('tuto-sort');
+  var countEl = document.getElementById('tuto-count'), empty = document.getElementById('tuto-empty');
+  var T = {"one": "Tutorial", "many": "Tutorials", "site": "auf der Website", "yt": "auf YouTube", "per": "(letzte 12 Monate)", "v1": "Aufruf", "vn": "Aufrufe", "loc": "de-DE"};
+  function norm(t) { return (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  var fmt = new Intl.NumberFormat(T.loc);
+
+  var items = cards.map(function (c, i) {
+    var href = c.getAttribute('href') || '', yt = null, slug = null;
+    var m = href.match(/youtu\.be\/([A-Za-z0-9_-]{11})/) || href.match(/[?&]v=([A-Za-z0-9_-]{11})/);
+    if (m) yt = m[1];
+    else {
+      slug = c.pathname.replace(/^\/+/, '').replace(/\.html$/, '').replace(/\/+$/, '');
+      var img = c.querySelector('img[src*="img.youtube.com/vi/"]');
+      var mi = img && img.getAttribute('src').match(/\/vi\/([A-Za-z0-9_-]{11})\//);
+      if (mi) yt = mi[1];
+    }
+    var title = (c.querySelector('.tuto-title') || {}).textContent || '';
+    return { el: c, i: i, date: c.getAttribute('data-date') || '', slug: slug, yt: yt, views: null,
+             title: title.trim(), text: norm(c.textContent) };
+  });
+
+  function render() {
+    var words = norm(q.value).split(/\s+/).filter(Boolean), mode = sel.value, shown = 0;
+    var list = items.slice().sort(function (a, b) {
+      if (mode === 'ancien') return a.date.localeCompare(b.date) || b.i - a.i;
+      if (mode === 'vues') return (b.views || 0) - (a.views || 0) || a.i - b.i;
+      if (mode === 'az') return a.title.localeCompare(b.title, T.loc, { sensitivity: 'base' });
+      return b.date.localeCompare(a.date) || a.i - b.i;
+    });
+    list.forEach(function (it) {
+      var ok = words.every(function (w) { return it.text.indexOf(w) !== -1; });
+      it.el.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+      grid.appendChild(it.el);
+    });
+    countEl.textContent = shown + ' ' + (shown > 1 ? T.many : T.one);
+    empty.style.display = shown ? 'none' : 'block';
+  }
+  q.addEventListener('input', render);
+  sel.addEventListener('change', function () {
+    render();
+    if (window.gtag) gtag('event', 'tuto_sort', { sort: sel.value });
+  });
+  var urlQ = new URLSearchParams(location.search).get('q');
+  if (urlQ) q.value = urlQ;
+  render();
+
+  // Vues : pages du site (GA4, 12 derniers mois) + vidéo YouTube associée
+  var paths = items.filter(function (it) { return it.slug; }).map(function (it) { return it.slug; });
+  var yts = items.filter(function (it) { return it.yt; }).map(function (it) { return it.yt; });
+  fetch('https://us-central1-mystrow-907be.cloudfunctions.net/tuto_views?paths=' +
+        encodeURIComponent(paths.join(',')) + '&yt=' + encodeURIComponent(yts.join(',')))
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (d) {
+      var pages = d.pages || {}, ytv = d.youtube || {}, any = false;
+      items.forEach(function (it) {
+        var site = it.slug ? (pages[it.slug] || 0) : 0, video = it.yt ? (ytv[it.yt] || 0) : 0;
+        it.views = site + video;
+        if (!it.views) return;
+        any = true;
+        var meta = it.el.querySelector('.tuto-meta');
+        if (!meta) return;
+        var span = document.createElement('span');
+        span.className = 'tuto-views';
+        var detail = [];
+        if (site) detail.push(fmt.format(site) + ' ' + T.site);
+        if (video) detail.push(fmt.format(video) + ' ' + T.yt);
+        span.title = detail.join(' + ') + (site ? ' ' + T.per : '');
+        span.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>' +
+          fmt.format(it.views) + ' ' + (it.views > 1 ? T.vn : T.v1);
+        meta.appendChild(span);
+      });
+      if (any && sel.value === 'vues') render();
+    })
+    .catch(function () {
+      var o = sel.querySelector('option[value="vues"]');
+      if (o) o.remove();
+    });
+})();
 </script>
 <script src="../nav.js?v=10" defer></script>
 <script src="../mobile-nav.js?v=10"></script>

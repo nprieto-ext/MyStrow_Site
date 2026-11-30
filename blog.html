@@ -666,15 +666,16 @@ function handleNewsletter(e) {
   var cards = Array.prototype.slice.call(grid.querySelectorAll('.tuto-card'));
   var q = document.getElementById('tuto-q'), sel = document.getElementById('tuto-sort');
   var countEl = document.getElementById('tuto-count'), empty = document.getElementById('tuto-empty');
+  var T = {"one": "tutoriel", "many": "tutoriels", "site": "sur le site", "yt": "sur YouTube", "per": "(12 derniers mois)", "v1": "vue", "vn": "vues", "loc": "fr-FR"};
   function norm(t) { return (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
-  var fmt = new Intl.NumberFormat('fr-FR');
+  var fmt = new Intl.NumberFormat(T.loc);
 
   var items = cards.map(function (c, i) {
     var href = c.getAttribute('href') || '', yt = null, slug = null;
     var m = href.match(/youtu\.be\/([A-Za-z0-9_-]{11})/) || href.match(/[?&]v=([A-Za-z0-9_-]{11})/);
     if (m) yt = m[1];
     else {
-      slug = href.replace(/^\.?\//, '').replace(/\.html$/, '').split(/[?#]/)[0];
+      slug = c.pathname.replace(/^\/+/, '').replace(/\.html$/, '').replace(/\/+$/, '');
       var img = c.querySelector('img[src*="img.youtube.com/vi/"]');
       var mi = img && img.getAttribute('src').match(/\/vi\/([A-Za-z0-9_-]{11})\//);
       if (mi) yt = mi[1];
@@ -689,7 +690,7 @@ function handleNewsletter(e) {
     var list = items.slice().sort(function (a, b) {
       if (mode === 'ancien') return a.date.localeCompare(b.date) || b.i - a.i;
       if (mode === 'vues') return (b.views || 0) - (a.views || 0) || a.i - b.i;
-      if (mode === 'az') return a.title.localeCompare(b.title, 'fr', { sensitivity: 'base' });
+      if (mode === 'az') return a.title.localeCompare(b.title, T.loc, { sensitivity: 'base' });
       return b.date.localeCompare(a.date) || a.i - b.i;
     });
     list.forEach(function (it) {
@@ -698,7 +699,7 @@ function handleNewsletter(e) {
       if (ok) shown++;
       grid.appendChild(it.el);
     });
-    countEl.textContent = shown + (shown > 1 ? ' tutoriels' : ' tutoriel');
+    countEl.textContent = shown + ' ' + (shown > 1 ? T.many : T.one);
     empty.style.display = shown ? 'none' : 'block';
   }
   q.addEventListener('input', render);
@@ -728,11 +729,11 @@ function handleNewsletter(e) {
         var span = document.createElement('span');
         span.className = 'tuto-views';
         var detail = [];
-        if (site) detail.push(fmt.format(site) + ' sur le site');
-        if (video) detail.push(fmt.format(video) + ' sur YouTube');
-        span.title = detail.join(' + ') + (site ? ' (12 derniers mois)' : '');
+        if (site) detail.push(fmt.format(site) + ' ' + T.site);
+        if (video) detail.push(fmt.format(video) + ' ' + T.yt);
+        span.title = detail.join(' + ') + (site ? ' ' + T.per : '');
         span.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>' +
-          fmt.format(it.views) + (it.views > 1 ? ' vues' : ' vue');
+          fmt.format(it.views) + ' ' + (it.views > 1 ? T.vn : T.v1);
         meta.appendChild(span);
       });
       if (any && sel.value === 'vues') render();
