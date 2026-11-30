@@ -121,12 +121,25 @@
     _hideBanner();
   }
 
-  function _privacyUrl() {
-    var path = window.location.pathname;
-    /* Sous-répertoires /en/ /de/ /es/ /pt/ → remonter d'un niveau */
-    if (/^\/(en|de|es|pt)\//.test(path)) return '/confidentialite.html';
-    return '/confidentialite.html';
+  /* Langue de la page : /en/ /de/ /es/ /pt/ /it/, sinon français (30/11/2026). */
+  function _lang() {
+    var m = window.location.pathname.match(/^\/(en|de|es|pt|it)\//);
+    return m ? m[1] : 'fr';
   }
+
+  function _privacyUrl() {
+    var l = _lang();
+    return l === 'fr' ? '/confidentialite.html' : '/' + l + '/privacy';
+  }
+
+  var _TXT = {
+    fr: ['Nous utilisons Google Analytics et Microsoft Clarity pour mesurer l\'audience du site, dans le respect de votre vie privée.', 'Politique de confidentialité', 'Refuser', 'Accepter'],
+    en: ['We use Google Analytics and Microsoft Clarity to measure the site\'s audience, while respecting your privacy.', 'Privacy policy', 'Decline', 'Accept'],
+    de: ['Wir verwenden Google Analytics und Microsoft Clarity, um die Besucherzahlen der Website zu messen, unter Wahrung Ihrer Privatsphäre.', 'Datenschutzerklärung', 'Ablehnen', 'Akzeptieren'],
+    es: ['Usamos Google Analytics y Microsoft Clarity para medir la audiencia del sitio, respetando tu privacidad.', 'Política de privacidad', 'Rechazar', 'Aceptar'],
+    pt: ['Utilizamos o Google Analytics e o Microsoft Clarity para medir a audiência do site, respeitando a sua privacidade.', 'Política de privacidade', 'Recusar', 'Aceitar'],
+    it: ['Usiamo Google Analytics e Microsoft Clarity per misurare il pubblico del sito, nel rispetto della tua privacy.', 'Informativa sulla privacy', 'Rifiuta', 'Accetta']
+  };
 
   function _showBanner() {
     if (document.getElementById('_mst_cb')) return;
@@ -158,11 +171,11 @@
         '#_mst_cb_ok,#_mst_cb_no{flex:1;padding:13px 10px;font-size:14px;text-align:center;}' +
       '}' +
       '</style>' +
-      '<p>🍪 Nous utilisons Google Analytics et Microsoft Clarity pour mesurer l\'audience du site, dans le respect de votre vie privée.' +
-      ' <a href="' + _privacyUrl() + '" target="_blank" rel="noopener noreferrer">Politique de confidentialité</a></p>' +
+      '<p>🍪 ' + _TXT[_lang()][0] +
+      ' <a href="' + _privacyUrl() + '" target="_blank" rel="noopener noreferrer">' + _TXT[_lang()][1] + '</a></p>' +
       '<div class="cc-btns">' +
-        '<button id="_mst_cb_no">Refuser</button>' +
-        '<button id="_mst_cb_ok">Accepter</button>' +
+        '<button id="_mst_cb_no">' + _TXT[_lang()][2] + '</button>' +
+        '<button id="_mst_cb_ok">' + _TXT[_lang()][3] + '</button>' +
       '</div>';
     document.body.appendChild(b);
     document.getElementById('_mst_cb_ok').addEventListener('click', _accept);

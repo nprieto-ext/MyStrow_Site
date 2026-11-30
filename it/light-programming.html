@@ -1,0 +1,612 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Programmazione luci: timeline e sequenze DMX | MyStrow</title>
+  <meta name="description" content="Crea i tuoi show luci su una timeline visiva con MyStrow. Keyframe, clip modificabili, sincronizzazione con la musica. Programmazione luci semplificata.">
+  <link rel="canonical" href="https://mystrow.fr/it/light-programming">
+
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="fr" href="https://mystrow.fr/programmation-lumiere">
+  <link rel="alternate" hreflang="en" href="https://mystrow.fr/en/light-programming">
+  <link rel="alternate" hreflang="de" href="https://mystrow.fr/de/light-programming">
+  <link rel="alternate" hreflang="es" href="https://mystrow.fr/es/light-programming">
+  <link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/light-programming">
+  <link rel="alternate" hreflang="it" href="https://mystrow.fr/it/light-programming">
+  <link rel="alternate" hreflang="x-default" href="https://mystrow.fr/programmation-lumiere">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mystrow.fr/it/light-programming">
+  <meta property="og:title" content="Programmazione luci: timeline e sequenze DMX | MyStrow">
+  <meta property="og:description" content="Crea i tuoi show luci su una timeline visiva con MyStrow. Keyframe, clip modificabili, sincronizzazione con la musica. Programmazione luci semplificata.">
+  <meta property="og:image" content="https://mystrow.fr/og-image-en.webp">
+  <meta property="og:site_name" content="MyStrow">
+  <meta property="og:locale" content="it_IT">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Programmazione luci: timeline e sequenze DMX | MyStrow">
+  <meta name="twitter:description" content="Crea i tuoi show luci su una timeline visiva con MyStrow. Keyframe, clip modificabili, sincronizzazione con la musica. Programmazione luci semplificata.">
+  <meta name="twitter:image" content="https://mystrow.fr/og-image-en.webp">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- JSON-LD SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MyStrow",
+  "url": "https://mystrow.fr/it/light-programming",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Windows, macOS",
+  "description": "Software di programmazione luci con timeline visiva, keyframe DMX, clip modificabili e sincronizzazione con la musica per show ed eventi.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  },
+  "featureList": [
+    "Visual light timeline",
+    "Color and intensity keyframes",
+    "Drag-and-drop editable clips",
+    "Audio playlist synchronization",
+    "Show export and import",
+    "Real-time visualization"
+  ]
+}
+  </script>
+
+  <!-- FAQPage -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Come si programma uno show luci su una timeline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ogni brano o video della playlist ha la sua timeline luci. Ci posizioni clip e keyframe di colore e intensità, con una transizione istantanea, lineare o in dissolvenza. In riproduzione, la luce segue il brano sempre allo stesso modo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Devo programmare tutto a mano?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Con REC Luci suoni le luci dal vivo sul brano e MyStrow le registra nella timeline. Resta solo da ritoccare le clip, se serve."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Posso preparare uno show senza l'attrezzatura?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sì. La pianta del palco 3D mostra i tuoi proiettori, i loro colori e i fasci mentre programmi: prepari tutto a casa e colleghi l'interfaccia DMX il giorno dello show."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Dove vengono salvati gli show?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In un file .tui che contiene playlist, sequenze luci, keyframe e patch. Copialo su un altro computer e ritrovi esattamente lo stesso show."
+      }
+    }
+  ]
+}
+  </script>
+  <!-- BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://mystrow.fr/it/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Programmazione luci",
+      "item": "https://mystrow.fr/it/light-programming"
+    }
+  ]
+}
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #080807; --bg2: #0e0d09; --bg3: #141310; --accent: #E2CE16; --accent-glow: rgba(226,206,22,0.16); --accent-border: rgba(226,206,22,0.22); --text: #f4f1e8; --muted: #7a7570; --card: rgba(255,255,255,0.03); --border: rgba(226,206,22,0.14); --green: #22c55e; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; overflow-x: hidden; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+    header { position: sticky; top: 0; z-index: 100; background: rgba(6,6,5,0.88); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+    nav { display: flex; align-items: center; height: 68px; padding: 0 40px; max-width: 1280px; margin: 0 auto; gap: 32px; }
+    .nav-logo { display: flex; align-items: center; text-decoration: none; font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--text); letter-spacing: 1px; }
+    .nav-logo em { color: var(--accent); font-style: normal; }
+    .nav-links { display: flex; gap: 32px; align-items: center; flex: 1; justify-content: center; }
+    .nav-links a { color: rgba(255,255,255,0.75); font-size: 12px; font-weight: 600; text-decoration: none; letter-spacing: 0.8px; text-transform: uppercase; transition: color 0.18s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+    .btn-primary { background: var(--accent); color: #0c0b00; border: none; padding: 10px 24px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; text-decoration: none; transition: opacity 0.2s; display: inline-block; }
+    .btn-primary:hover { opacity: 0.86; }
+    .section-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+    h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(44px, 6vw, 76px); line-height: 0.95; letter-spacing: 1px; margin-bottom: 24px; }
+    h1 em { font-style: normal; color: var(--accent); }
+    h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(28px, 4vw, 44px); margin-bottom: 16px; line-height: 1.05; }
+    h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 8px; }
+    .hero-section { padding: 100px 0 80px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 7px; background: rgba(226,206,22,0.08); border: 1px solid rgba(226,206,22,0.2); border-radius: 999px; padding: 5px 14px; font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: 0.5px; margin-bottom: 24px; }
+    .hero-sub { font-size: 17px; color: var(--muted); max-width: 560px; margin-bottom: 36px; line-height: 1.65; }
+    .section { padding: 80px 0; }
+    .section-bg { background: var(--bg2); padding: 80px 0; }
+    .feat-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; margin-top: 48px; }
+    .feat-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .feat-icon { font-size: 24px; margin-bottom: 10px; }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .check-list li { display: flex; gap: 10px; color: var(--muted); font-size: 14px; }
+    .check-list li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .cta-block { text-align: center; padding: 80px 0; }
+    .cta-block h2 { margin-bottom: 16px; }
+    .cta-block p { color: var(--muted); margin-bottom: 32px; font-size: 16px; }
+
+    .breadcrumb { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+    .breadcrumb a { color: var(--muted); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb span { color: var(--accent); }
+    .other-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+    .other-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; text-decoration: none; transition: border-color 0.2s; display: block; }
+    .other-card:hover { border-color: var(--accent); }
+    .other-card h3 { font-size: 15px; color: var(--text); margin-bottom: 6px; }
+    .other-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .prose { color: var(--muted); font-size: 15px; line-height: 1.75; }
+    .prose p { margin-bottom: 16px; }
+    .highlight-box { background: rgba(226,206,22,0.05); border: 1px solid var(--accent-border); border-radius: 12px; padding: 28px 32px; margin-top: 32px; }
+    .highlight-box h3 { color: var(--accent); margin-bottom: 12px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .badge { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; padding: 4px 14px; font-size: 12px; color: var(--muted); }
+    .flow-steps { display: flex; flex-direction: column; gap: 0; margin-top: 32px; }
+    .flow-step { display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-bottom: 1px solid rgba(226,206,22,0.06); }
+    .flow-step:last-child { border-bottom: none; }
+    .flow-num { width: 36px; height: 36px; border-radius: 50%; background: var(--accent-glow); border: 1px solid var(--accent-border); display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 16px; color: var(--accent); flex-shrink: 0; }
+    .flow-content h3 { font-size: 16px; color: var(--text); margin-bottom: 6px; }
+    .flow-content p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+    .lang-switch { display: flex; align-items: center; gap: 5px; }
+    .lang-btn { font-size: 11px; font-weight: 700; color: var(--muted); text-decoration: none; letter-spacing: 1px; transition: color 0.18s; padding: 3px 6px; }
+    .lang-btn:hover { color: var(--accent); }
+    .lang-btn.active { color: var(--accent); }
+    .lang-sep { color: rgba(255,255,255,0.15); font-size: 10px; }
+    /* Timeline mock */
+    .timeline-mock { background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-top: 32px; overflow: hidden; }
+    .timeline-ruler { display: flex; gap: 0; margin-bottom: 12px; }
+    .ruler-tick { flex: 1; font-size: 10px; color: var(--muted); text-align: center; border-left: 1px solid rgba(226,206,22,0.1); padding: 2px 0; }
+    .timeline-track { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .track-label { font-size: 11px; color: var(--muted); width: 60px; flex-shrink: 0; font-family: 'Barlow Condensed', sans-serif; }
+    .track-row { flex: 1; height: 28px; background: rgba(255,255,255,0.02); border-radius: 4px; position: relative; overflow: hidden; display: flex; gap: 3px; padding: 3px; }
+    .clip { height: 100%; border-radius: 3px; flex-shrink: 0; }
+    .clip-yellow { background: rgba(226,206,22,0.35); flex: 2; }
+    .clip-blue { background: rgba(59,130,246,0.4); flex: 1.5; }
+    .clip-red { background: rgba(239,68,68,0.4); flex: 1; }
+    .clip-purple { background: rgba(168,85,247,0.4); flex: 1.8; }
+    .clip-green { background: rgba(34,197,94,0.4); flex: 1.2; }
+    .playhead { position: absolute; left: 35%; top: 0; bottom: 0; width: 2px; background: var(--accent); pointer-events: none; }
+    @media (max-width: 680px) { .feat-grid { grid-template-columns: 1fr; } nav { padding: 0 14px; gap: 8px; } .nav-links { display: none; } .two-col { grid-template-columns: 1fr; } .other-grid { grid-template-columns: 1fr; } }
+    @media (min-width: 681px) and (max-width: 900px) { .other-grid { grid-template-columns: repeat(2, 1fr); } }
+    .nav-dropdown-wrap { position: relative; }
+    .nav-dropdown-wrap > a { display: flex; align-items: center; gap: 5px; }
+    .nav-dropdown-wrap > a .nav-chevron { font-size: 9px; opacity: 0.5; transition: transform 0.22s, opacity 0.22s; display: inline-block; }
+    .nav-dropdown-wrap:hover > a .nav-chevron { transform: rotate(180deg); opacity: 1; }
+    .nav-mega { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(-8px); width: 700px; padding: 10px; background: #0c0b08; border: 1px solid rgba(226,206,22,0.16); border-radius: 14px; display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 300; box-shadow: 0 24px 64px rgba(0,0,0,0.7); }
+    .nav-mega::before { content: ''; position: absolute; top: -16px; left: 0; right: 0; height: 16px; }
+    .nav-mega::after { content: ''; position: absolute; top: -5px; left: 50%; transform: translateX(-50%) rotate(45deg); width: 9px; height: 9px; background: #0c0b08; border-left: 1px solid rgba(226,206,22,0.16); border-top: 1px solid rgba(226,206,22,0.16); }
+    .nav-dropdown-wrap:hover .nav-mega { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(10px); }
+    .mega-item { display: flex; align-items: flex-start; gap: 11px; padding: 13px 14px; border-radius: 9px; text-decoration: none; color: var(--text); transition: background 0.15s; text-transform: none; letter-spacing: 0; font-size: 13px; }
+    .mega-item:hover { background: rgba(226,206,22,0.06); }
+    .mega-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; line-height: 1; }
+    .mega-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.3px; color: var(--text); margin-bottom: 3px; line-height: 1.2; }
+    .mega-desc { font-size: 11px; color: var(--muted); line-height: 1.45; }
+  
+    /* Lang dropdown */
+    .lang-selector { position: relative; display: inline-flex; }
+    .lang-selector-btn {
+      display: flex; align-items: center; gap: 6px;
+      background: transparent; border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 6px; padding: 5px 10px; color: var(--muted);
+      font-size: 11px; font-weight: 700; letter-spacing: 1px;
+      cursor: pointer; transition: all 0.18s; white-space: nowrap;
+      font-family: inherit;
+    }
+    .lang-selector-btn:hover,
+    .lang-selector:focus-within .lang-selector-btn { border-color: var(--accent); color: var(--accent); }
+    .lang-chevron { font-size:9px; opacity:.5; margin-left:2px; transition: transform .18s; display:inline-block; }
+    .lang-selector:hover .lang-chevron,
+    .lang-selector:focus-within .lang-chevron { transform: rotate(180deg); opacity:.8; }
+    .lang-dropdown {
+      display: none; position: absolute; top: calc(100% + 7px); right: 0;
+      background: #141414; border: 1px solid #2a2a2a; border-radius: 8px;
+      padding: 6px 0; min-width: 110px; z-index: 999;
+      box-shadow: 0 8px 24px rgba(0,0,0,.5);
+    }
+    .lang-selector:hover .lang-dropdown,
+    .lang-selector:focus-within .lang-dropdown { display: block; }
+    .lang-dropdown a, .lang-dropdown span {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 14px; font-size: 12px; font-weight: 600;
+      color: var(--muted); text-decoration: none; letter-spacing: 1px;
+      transition: color .15s, background .15s; white-space: nowrap;
+    }
+    .lang-dropdown a:hover { color: var(--accent); background: rgba(255,215,0,.05); }
+    .lang-dropdown span { color: var(--accent); cursor: default; }
+
+    /* Footer newsletter */
+        
+    @media (max-width: 700px) {
+      .nl-strip { flex-direction: column; align-items: flex-start; padding: 36px 20px; }
+      .nl-form input[type="email"] { width: 160px; }
+    }
+    /* ── Footer ─────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 32px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .footer-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 1px;
+      flex-shrink: 0;
+    }
+    .footer-logo em { font-style: normal; color: var(--accent); }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--text); }
+    .footer-nl { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .nl-form {
+      display: flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color .2s;
+    }
+    .nl-form:focus-within { border-color: var(--accent); }
+    .nl-form input[type="email"] {
+      background: #111;
+      border: none;
+      padding: 10px 16px;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      width: 200px;
+    }
+    .nl-form input[type="email"]::placeholder { color: #555; }
+    .nl-form button {
+      background: var(--accent);
+      color: #000;
+      border: none;
+      padding: 10px 18px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .18s;
+    }
+    .nl-form button:hover { background: #ffd700; }
+    .nl-msg { font-size: 11px; min-height: 14px; }
+    .nl-msg.ok  { color: var(--accent); }
+    .nl-msg.err { color: #ff5555; }
+    .footer-copy {
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+    @media (max-width: 780px) {
+      .footer-main { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .footer-nl { align-items: flex-start; }
+      .nl-form input[type="email"] { width: 150px; }
+    }
+    </style>
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <!-- Google tag (gtag.js) - Consent Mode v2 RGPD -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("consent","default",{"analytics_storage":"denied","ad_storage":"denied","wait_for_update":500});
+    gtag("js", new Date());
+    gtag("config", "G-4G9MXM0ENS");
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4G9MXM0ENS"></script>
+  <script src="/cookie-consent.js?v=4" defer></script>
+  <link rel="stylesheet" href="../mobile-nav.css?v=6">
+</head>
+<body>
+
+
+
+<main>
+  <!-- HERO -->
+  <section class="hero-section">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Percorso">
+        <a href="./">Home</a>
+        &nbsp;/&nbsp;
+        <span>Programmazione luci</span>
+      </nav>
+      <div class="hero-badge">Timeline · Keyframe · Show</div>
+      <h1>Programmazione<br><em>luci</em></h1>
+      <p class="hero-sub">Componi i tuoi show in anticipo su una timeline visiva. Keyframe di colore e intensità, clip modificabili, sincronizzazione perfetta con la tua musica.</p>
+      <a href="/it/download" class="btn-primary">Scarica gratis ↓</a>
+
+      <div class="timeline-mock">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:10px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;">TIMELINE · SHOW IN CORSO</div>
+        <div class="timeline-ruler">
+          <div class="ruler-tick">0:00</div><div class="ruler-tick">0:30</div><div class="ruler-tick">1:00</div><div class="ruler-tick">1:30</div><div class="ruler-tick">2:00</div>
+        </div>
+        <div class="timeline-track"><div class="track-label">GRP A</div><div class="track-row"><div class="clip clip-yellow"></div><div class="clip clip-blue"></div><div class="clip clip-red"></div><div class="clip clip-yellow"></div><div class="playhead"></div></div></div>
+        <div class="timeline-track"><div class="track-label">GRP B</div><div class="track-row"><div class="clip clip-purple"></div><div class="clip clip-green"></div><div class="clip clip-blue"></div><div class="clip clip-purple"></div><div class="playhead"></div></div></div>
+        <div class="timeline-track"><div class="track-label">GRP C</div><div class="track-row"><div class="clip clip-red"></div><div class="clip clip-yellow"></div><div class="clip clip-green"></div><div class="clip clip-blue"></div><div class="playhead"></div></div></div>
+        <div class="timeline-track"><div class="track-label">GRP E</div><div class="track-row"><div class="clip clip-green"></div><div class="clip clip-red"></div><div class="clip clip-purple"></div><div class="clip clip-green"></div><div class="playhead"></div></div></div>
+        <div class="timeline-track"><div class="track-label">GRP F</div><div class="track-row"><div class="clip clip-blue"></div><div class="clip clip-purple"></div><div class="clip clip-yellow"></div><div class="clip clip-red"></div><div class="playhead"></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOW EDITOR -->
+  <section class="section-bg">
+    <div class="wrap">
+      <div class="section-tag">Editor di show</div>
+      <h2>La timeline di MyStrow</h2>
+      <div class="two-col">
+        <div class="prose">
+          <p>La timeline di MyStrow organizza le sequenze DMX come clip colorate su tracce che corrispondono ciascuna a un gruppo di proiettori, come un montaggio video dedicato alla luce.</p>
+          <p>Ogni clip contiene i propri keyframe. Un keyframe definisce colore (RGB/RGBW), intensità e curva di interpolazione in un dato istante. Il righello del tempo graduato al millisecondo permette una sincronizzazione precisa con la musica.</p>
+          <p>Con il trascinamento sposti, ridimensioni e riorganizzi le clip. Le clip si possono duplicare per riutilizzare sequenze identiche in momenti diversi dello show.</p>
+        </div>
+        <div>
+          <div class="badge-row">
+            <span class="badge">Trascina e rilascia</span>
+            <span class="badge">Multitraccia</span>
+            <span class="badge">Al millisecondo</span>
+            <span class="badge">Anteprima</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-tag">Funzioni</div>
+      <h2>Tutto per comporre show luci professionali</h2>
+      <div class="feat-grid">
+        <div class="feat-item">
+          <div class="feat-icon">📎</div>
+          <h3>Clip modificabili</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;">Ridimensiona, sposta, duplica le clip con il trascinamento. Ogni clip contiene tutti i keyframe necessari e si concatena con transizioni morbide.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">🔑</div>
+          <h3>Keyframe precisi</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;">Ogni keyframe registra colore RGB/RGBW, intensità da 0 a 100% e tipo di interpolazione. Le transizioni vengono calcolate e riprodotte in tempo reale.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">🎵</div>
+          <h3>Sincronizzazione con la musica</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;">La timeline luci è collegata a ogni file multimediale. Quando parte un brano, MyStrow carica automaticamente le sequenze corrispondenti. Nessuno sfasamento: la luce segue la musica.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">💾</div>
+          <h3>Importazione ed esportazione</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;">I tuoi show sono salvati in formato .tui (JSON), collegati al media corrispondente. Condividili con i colleghi o ricaricali in un clic su qualsiasi postazione MyStrow.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REAL-TIME VISUALIZATION -->
+  <section class="section-bg">
+    <div class="wrap">
+      <div class="section-tag">Riscontro visivo</div>
+      <h2>Visualizzazione in tempo reale</h2>
+      <div class="two-col">
+        <div class="prose">
+          <p>Ogni modifica di un keyframe si riflette subito sui proiettori fisici. Nessuna anteprima separata: la comunicazione Art-Net è sempre attiva, anche in modifica. MyStrow supporta fino a 4 universi Art-Net (2.048 canali).</p>
+          <p>La pianta del palco interattiva (pannello laterale o a tutto schermo) mostra i tuoi proiettori in tempo reale in base ai valori DMX inviati, per verificare le sequenze senza essere sul palco.</p>
+        </div>
+        <div>
+          <div class="highlight-box">
+            <h3>Modalità di programmazione disponibili</h3>
+            <ul class="check-list">
+              <li>Modalità Manuale: controllo diretto da AKAI, StreamDeck o tablet</li>
+              <li>Modalità IA Luci: luce reattiva al suono</li>
+              <li>Modalità Programma: keyframe preregistrati</li>
+              <li>Modalità Play Luci: timeline sincronizzata</li>
+              <li>Registrazione dal vivo delle azioni in Manuale</li>
+              <li>Combinazione di più modalità per brano</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKFLOW -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-tag">Flusso di lavoro</div>
+      <h2>Dalle prove allo show</h2>
+      <div class="feat-grid">
+        <div class="feat-item">
+          <div class="feat-icon">🎬</div>
+          <h3>Registrazione dal vivo</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;">Attiva la registrazione e suona in modalità Manuale con l'AKAI, lo StreamDeck o un tablet. Ogni azione viene registrata come keyframe sulla timeline, così ottieni una base di programmazione nata da scelte artistiche reali.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">✏️</div>
+          <h3>Modifica e rifinitura</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;">Correggi i tempi, regola i colori, ammorbidisci le transizioni. Zooma fino al millisecondo per posizionare i keyframe con precisione, poi riproduci per convalidare.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">📋</div>
+          <h3>Organizzazione della playlist</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;">Organizza media e show nell'ordine dello spettacolo. Ogni voce ha la sua modalità luci e i suoi parametri. La luce si adatta automaticamente a ogni cambio di brano.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">▶️</div>
+          <h3>Riproduzione dello show</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;">Avvia la playlist in modalità Play Luci. MyStrow riproduce le sequenze sincronizzate con ogni brano. Mantieni il pieno controllo in qualsiasi momento con l'AKAI, lo StreamDeck, un tablet o un'altra modalità.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section data-faq-prog="1" style="padding:72px 0;">
+    <div style="max-width:760px;margin:0 auto;padding:0 28px;">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;">FAQ</div>
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(26px,4vw,40px);margin-bottom:28px;line-height:1.05;">Programmazione luci: le tue domande</h2>
+      <div style="display:flex;flex-direction:column;gap:26px;">
+        <div>
+          <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;margin-bottom:8px;color:var(--text);">Come si programma uno show luci su una timeline?</h3>
+          <p style="color:var(--muted);font-size:15px;line-height:1.75;">Ogni brano o video della playlist ha la sua timeline luci. Ci posizioni clip e keyframe di colore e intensità, con una transizione istantanea, lineare o in dissolvenza. In riproduzione, la luce segue il brano sempre allo stesso modo.</p>
+        </div>
+        <div>
+          <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;margin-bottom:8px;color:var(--text);">Devo programmare tutto a mano?</h3>
+          <p style="color:var(--muted);font-size:15px;line-height:1.75;">No. Con REC Luci suoni le luci dal vivo sul brano e MyStrow le registra nella timeline. Resta solo da ritoccare le clip, se serve.</p>
+        </div>
+        <div>
+          <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;margin-bottom:8px;color:var(--text);">Posso preparare uno show senza l'attrezzatura?</h3>
+          <p style="color:var(--muted);font-size:15px;line-height:1.75;">Sì. La pianta del palco 3D mostra i tuoi proiettori, i loro colori e i fasci mentre programmi: prepari tutto a casa e colleghi l'interfaccia DMX il giorno dello show.</p>
+        </div>
+        <div>
+          <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;margin-bottom:8px;color:var(--text);">Dove vengono salvati gli show?</h3>
+          <p style="color:var(--muted);font-size:15px;line-height:1.75;">In un file .tui che contiene playlist, sequenze luci, keyframe e patch. Copialo su un altro computer e ritrovi esattamente lo stesso show.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-block">
+    <div class="wrap">
+      <div class="section-tag">Inizia</div>
+      <h2>Crea il tuo primo show luci</h2>
+      <p>Scarica MyStrow e inizia a programmare le tue sequenze luci sulla timeline visiva. Nessuna formazione necessaria.</p>
+      <a href="/it/download" class="btn-primary">Scarica MyStrow ↓</a>
+    </div>
+  </section>
+
+  <!-- EXPLORE -->
+  <section class="section-bg">
+    <div class="wrap">
+      <div class="section-tag">Esplora</div>
+      <h2>Altre funzioni</h2>
+      <div class="other-grid">
+        <a href="dmx-lighting-software" class="other-card">
+          <h3>Software luci DMX</h3>
+          <p>Software DMX Art-Net per controllare tutti i tuoi proiettori LED, teste mobili e PAR dal PC in tempo reale.</p>
+        </a>
+        <a href="shop" class="other-card">
+          <h3>Controller AKAI APC mini</h3>
+          <p>Controlla le luci con la griglia 8×8 di pad LED e i 9 fader. Integrazione nativa e configurazione immediata.</p>
+        </a>
+        <a href="ai-lighting" class="other-card">
+          <h3>Luci con IA</h3>
+          <p>L'IA analizza il suono in tempo reale e genera automaticamente le atmosfere luminose.</p>
+        </a>
+        <a href="audio-video-player" class="other-card">
+          <h3>Player audio e video</h3>
+          <p>Gestisci playlist e proiezioni dalla stessa interfaccia. Suono, immagine e luce in un solo software.</p>
+        </a>
+        <a href="stage-plot" class="other-card">
+          <h3>Pianta del palco interattiva</h3>
+          <p>Visualizza e controlla i tuoi proiettori su una pianta del palco interattiva. Gruppi, zone e patch DMX in tempo reale.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-main">
+    <a href="./" class="footer-logo">MY<em>STROW</em></a>
+    <nav class="footer-links" aria-label="Piè di pagina"><a href="download">Download</a><a href="whats-new">Novità</a><a href="/activate?lang=en">Attiva un prodotto</a><a href="#pricing">Prezzi</a><a href="terms">Condizioni di vendita</a><a href="legal-notice">Note legali</a><a href="privacy">Privacy</a><a href="contact">Contatti</a></nav>
+    <div class="footer-nl">
+      <form class="nl-form" onsubmit="handleNewsletter(event)">
+        <input type="email" id="nl-email" placeholder="Il tuo indirizzo email" required>
+        <button type="submit">Iscriviti</button>
+      </form>
+      <div class="nl-msg" id="nl-msg"></div>
+    </div>
+  </div>
+  <div style="display:flex;gap:20px;align-items:center;justify-content:center;padding:10px 0;">
+    <a href="https://www.instagram.com/niko_mystrow_dmx/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="color:#888;display:flex;align-items:center;gap:7px;font-size:12px;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:color .18s" onmouseover="this.style.color='#E1306C'" onmouseout="this.style.color='#888'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg> Instagram</a>
+    <a href="https://www.tiktok.com/@niko_mystrow" target="_blank" rel="noopener noreferrer" aria-label="TikTok" style="color:#888;display:flex;align-items:center;gap:7px;font-size:12px;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:color .18s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#888'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.2 8.2 0 004.79 1.53V6.75a4.85 4.85 0 01-1.02-.06z"/></svg> TikTok</a>
+  </div>
+  <div class="footer-copy">© 2026 MyStrow · Tutti i diritti riservati</div>
+</footer>
+
+
+<script>
+function handleNewsletter(e) {
+  e.preventDefault();
+  var email = document.getElementById('nl-email').value;
+  if (!email) return;
+  var btn = e.target.querySelector('button');
+  var msg = document.getElementById('nl-msg');
+  btn.disabled = true;
+  btn.style.opacity = '0.6';
+  fetch('https://us-central1-mystrow-907be.cloudfunctions.net/subscribe_newsletter', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: email, lang: 'en' })
+  }).then(function(r) {
+    if (r.ok || r.status === 204) { msg.textContent = '✓ Benvenuto!'; msg.className = 'nl-msg ok'; }
+    else { msg.textContent = 'Si è verificato un errore.'; msg.className = 'nl-msg err'; btn.disabled = false; btn.style.opacity = ''; }
+  }).catch(function() { msg.textContent = 'Si è verificato un errore.'; msg.className = 'nl-msg err'; btn.disabled = false; btn.style.opacity = ''; });
+}
+</script>
+<script src="../nav.js?v=12" defer></script>
+<script src="../mobile-nav.js?v=12"></script>
+<script src="/lang-suggest.js" defer></script>
+</body>
+</html>

@@ -48,6 +48,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/whats-new"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/whats-new"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/whats-new"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/whats-new"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/nouveautes"/>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -60,10 +61,24 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/whats-new"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/whats-new"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/whats-new"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/whats-new"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/nouveautes"/>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
     <lastmod>2026-09-23</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/whats-new</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/nouveautes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/whats-new"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/whats-new"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/whats-new"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/whats-new"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/whats-new"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/nouveautes"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://mystrow.fr/de/whats-new</loc>
@@ -72,6 +87,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/whats-new"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/whats-new"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/whats-new"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/whats-new"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/nouveautes"/>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -84,6 +100,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/whats-new"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/whats-new"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/whats-new"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/whats-new"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/nouveautes"/>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -96,6 +113,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/whats-new"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/whats-new"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/whats-new"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/whats-new"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/nouveautes"/>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -123,6 +141,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/ai-lighting"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/ai-lighting"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/ai-lighting"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/ai-lighting"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/ia-lumiere"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -136,6 +155,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/light-programming"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/light-programming"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/light-programming"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/light-programming"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/programmation-lumiere"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -150,6 +170,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/stage-plot"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/stage-plot"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/stage-plot"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/stage-plot"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/plan-de-scene"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -163,6 +184,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/audio-video-player"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/audio-video-player"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/audio-video-player"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/audio-video-player"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/player-audio-video"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -176,6 +198,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/contact"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/contact"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/contact"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/contact"/>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -189,6 +212,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/privacy"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/privacy"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/privacy"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/confidentialite"/>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
@@ -203,6 +227,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/free-dmx-software"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/free-dmx-software"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/free-dmx-software"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/free-dmx-software"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/logiciel-dmx-gratuit"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -215,10 +240,24 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/free-dmx-software"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/free-dmx-software"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/free-dmx-software"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/free-dmx-software"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/logiciel-dmx-gratuit"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <lastmod>2026-08-06</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/free-dmx-software</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/logiciel-dmx-gratuit"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/free-dmx-software"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/free-dmx-software"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/free-dmx-software"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/free-dmx-software"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/free-dmx-software"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/logiciel-dmx-gratuit"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://mystrow.fr/de/free-dmx-software</loc>
@@ -227,6 +266,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/free-dmx-software"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/free-dmx-software"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/free-dmx-software"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/free-dmx-software"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/logiciel-dmx-gratuit"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -239,6 +279,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/free-dmx-software"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/free-dmx-software"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/free-dmx-software"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/free-dmx-software"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/logiciel-dmx-gratuit"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -251,6 +292,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/free-dmx-software"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/free-dmx-software"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/free-dmx-software"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/free-dmx-software"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/logiciel-dmx-gratuit"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -265,6 +307,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/shop"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/shop"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/shop"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/shop"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/shop"/>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -277,10 +320,24 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/shop"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/shop"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/shop"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/shop"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/shop"/>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <lastmod>2026-10-20</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/shop</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/shop"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/shop"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/shop"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/shop"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/shop"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/shop"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/shop"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://mystrow.fr/de/shop</loc>
@@ -289,6 +346,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/shop"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/shop"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/shop"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/shop"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/shop"/>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -301,6 +359,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/shop"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/shop"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/shop"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/shop"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/shop"/>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -313,6 +372,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/shop"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/shop"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/shop"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/shop"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/shop"/>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -335,6 +395,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/terms"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/terms"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/terms"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/terms"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/cgv"/>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
@@ -348,6 +409,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/legal-notice"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/legal-notice"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/legal-notice"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/mentions-legales"/>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
@@ -362,6 +424,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/blog"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/blog"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/blog"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/blog"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/blog"/>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -375,6 +438,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/controler-mystrow-tablette-telephone"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/controler-mystrow-tablette-telephone"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/controler-mystrow-tablette-telephone"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/controler-mystrow-tablette-telephone"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/controler-mystrow-tablette-telephone"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -387,10 +451,24 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/controler-mystrow-tablette-telephone"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/controler-mystrow-tablette-telephone"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/controler-mystrow-tablette-telephone"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/controler-mystrow-tablette-telephone"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/controler-mystrow-tablette-telephone"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <lastmod>2026-09-15</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/controler-mystrow-tablette-telephone</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/controler-mystrow-tablette-telephone"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/controler-mystrow-tablette-telephone"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/controler-mystrow-tablette-telephone"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/controler-mystrow-tablette-telephone"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/controler-mystrow-tablette-telephone"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/controler-mystrow-tablette-telephone"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/controler-mystrow-tablette-telephone"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://mystrow.fr/es/controler-mystrow-tablette-telephone</loc>
@@ -399,6 +477,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/controler-mystrow-tablette-telephone"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/controler-mystrow-tablette-telephone"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/controler-mystrow-tablette-telephone"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/controler-mystrow-tablette-telephone"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/controler-mystrow-tablette-telephone"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -411,6 +490,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/controler-mystrow-tablette-telephone"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/controler-mystrow-tablette-telephone"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/controler-mystrow-tablette-telephone"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/controler-mystrow-tablette-telephone"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/controler-mystrow-tablette-telephone"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -423,6 +503,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/controler-mystrow-tablette-telephone"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/controler-mystrow-tablette-telephone"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/controler-mystrow-tablette-telephone"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/controler-mystrow-tablette-telephone"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/controler-mystrow-tablette-telephone"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -435,6 +516,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/manette-jeu-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/manette-jeu-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/manette-jeu-lyres-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/manette-jeu-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/manette-jeu-lyres-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -447,10 +529,24 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/manette-jeu-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/manette-jeu-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/manette-jeu-lyres-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/manette-jeu-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/manette-jeu-lyres-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <lastmod>2026-08-10</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/manette-jeu-lyres-mystrow</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/manette-jeu-lyres-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/manette-jeu-lyres-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/manette-jeu-lyres-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/manette-jeu-lyres-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/manette-jeu-lyres-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/manette-jeu-lyres-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/manette-jeu-lyres-mystrow"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://mystrow.fr/es/manette-jeu-lyres-mystrow</loc>
@@ -459,6 +555,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/manette-jeu-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/manette-jeu-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/manette-jeu-lyres-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/manette-jeu-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/manette-jeu-lyres-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -471,6 +568,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/manette-jeu-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/manette-jeu-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/manette-jeu-lyres-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/manette-jeu-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/manette-jeu-lyres-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -483,6 +581,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/manette-jeu-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/manette-jeu-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/manette-jeu-lyres-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/manette-jeu-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/manette-jeu-lyres-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -492,15 +591,27 @@
     <loc>https://mystrow.fr/en/logiciel-lumiere-theatre</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/logiciel-lumiere-theatre"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/logiciel-lumiere-theatre"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/logiciel-lumiere-theatre"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/logiciel-lumiere-theatre"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <lastmod>2026-10-28</lastmod>
   </url>
   <url>
+    <loc>https://mystrow.fr/it/logiciel-lumiere-theatre</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/logiciel-lumiere-theatre"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/logiciel-lumiere-theatre"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/logiciel-lumiere-theatre"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/logiciel-lumiere-theatre"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
     <loc>https://mystrow.fr/logiciel-lumiere-theatre</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/logiciel-lumiere-theatre"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/logiciel-lumiere-theatre"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/logiciel-lumiere-theatre"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/logiciel-lumiere-theatre"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -573,6 +684,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/betopper-partenaire-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/betopper-partenaire-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/betopper-partenaire-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/betopper-partenaire-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/betopper-partenaire-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -585,10 +697,24 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/betopper-partenaire-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/betopper-partenaire-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/betopper-partenaire-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/betopper-partenaire-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/betopper-partenaire-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <lastmod>2026-11-05</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/betopper-partenaire-mystrow</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/betopper-partenaire-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/betopper-partenaire-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/betopper-partenaire-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/betopper-partenaire-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/betopper-partenaire-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/betopper-partenaire-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/betopper-partenaire-mystrow"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://mystrow.fr/de/betopper-partenaire-mystrow</loc>
@@ -597,6 +723,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/betopper-partenaire-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/betopper-partenaire-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/betopper-partenaire-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/betopper-partenaire-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/betopper-partenaire-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -609,6 +736,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/betopper-partenaire-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/betopper-partenaire-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/betopper-partenaire-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/betopper-partenaire-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/betopper-partenaire-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -621,6 +749,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/betopper-partenaire-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/betopper-partenaire-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/betopper-partenaire-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/betopper-partenaire-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/betopper-partenaire-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -633,6 +762,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/piloter-laser-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/piloter-laser-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/piloter-laser-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/piloter-laser-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/piloter-laser-dmx-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -645,10 +775,24 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/piloter-laser-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/piloter-laser-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/piloter-laser-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/piloter-laser-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/piloter-laser-dmx-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <lastmod>2026-11-05</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/piloter-laser-dmx-mystrow</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/piloter-laser-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/piloter-laser-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/piloter-laser-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/piloter-laser-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/piloter-laser-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/piloter-laser-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/piloter-laser-dmx-mystrow"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://mystrow.fr/de/piloter-laser-dmx-mystrow</loc>
@@ -657,6 +801,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/piloter-laser-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/piloter-laser-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/piloter-laser-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/piloter-laser-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/piloter-laser-dmx-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -669,6 +814,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/piloter-laser-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/piloter-laser-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/piloter-laser-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/piloter-laser-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/piloter-laser-dmx-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -681,6 +827,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/piloter-laser-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/piloter-laser-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/piloter-laser-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/piloter-laser-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/piloter-laser-dmx-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -693,6 +840,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/creer-fixture-dmx-ia-15-secondes"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/creer-fixture-dmx-ia-15-secondes"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/creer-fixture-dmx-ia-15-secondes"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/creer-fixture-dmx-ia-15-secondes"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/creer-fixture-dmx-ia-15-secondes"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -705,10 +853,24 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/creer-fixture-dmx-ia-15-secondes"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/creer-fixture-dmx-ia-15-secondes"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/creer-fixture-dmx-ia-15-secondes"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/creer-fixture-dmx-ia-15-secondes"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/creer-fixture-dmx-ia-15-secondes"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <lastmod>2026-11-05</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/creer-fixture-dmx-ia-15-secondes</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/creer-fixture-dmx-ia-15-secondes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/creer-fixture-dmx-ia-15-secondes"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/creer-fixture-dmx-ia-15-secondes"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/creer-fixture-dmx-ia-15-secondes"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/creer-fixture-dmx-ia-15-secondes"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/creer-fixture-dmx-ia-15-secondes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/creer-fixture-dmx-ia-15-secondes"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://mystrow.fr/de/creer-fixture-dmx-ia-15-secondes</loc>
@@ -717,6 +879,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/creer-fixture-dmx-ia-15-secondes"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/creer-fixture-dmx-ia-15-secondes"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/creer-fixture-dmx-ia-15-secondes"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/creer-fixture-dmx-ia-15-secondes"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/creer-fixture-dmx-ia-15-secondes"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -729,6 +892,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/creer-fixture-dmx-ia-15-secondes"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/creer-fixture-dmx-ia-15-secondes"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/creer-fixture-dmx-ia-15-secondes"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/creer-fixture-dmx-ia-15-secondes"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/creer-fixture-dmx-ia-15-secondes"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -741,6 +905,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/creer-fixture-dmx-ia-15-secondes"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/creer-fixture-dmx-ia-15-secondes"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/creer-fixture-dmx-ia-15-secondes"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/creer-fixture-dmx-ia-15-secondes"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/creer-fixture-dmx-ia-15-secondes"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -753,6 +918,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/decor-3d-ia-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/decor-3d-ia-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/decor-3d-ia-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/decor-3d-ia-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/decor-3d-ia-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -765,10 +931,24 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/decor-3d-ia-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/decor-3d-ia-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/decor-3d-ia-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/decor-3d-ia-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/decor-3d-ia-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <lastmod>2026-11-05</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/decor-3d-ia-mystrow</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/decor-3d-ia-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/decor-3d-ia-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/decor-3d-ia-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/decor-3d-ia-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/decor-3d-ia-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/decor-3d-ia-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/decor-3d-ia-mystrow"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://mystrow.fr/de/decor-3d-ia-mystrow</loc>
@@ -777,6 +957,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/decor-3d-ia-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/decor-3d-ia-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/decor-3d-ia-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/decor-3d-ia-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/decor-3d-ia-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -789,6 +970,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/decor-3d-ia-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/decor-3d-ia-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/decor-3d-ia-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/decor-3d-ia-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/decor-3d-ia-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -801,6 +983,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/decor-3d-ia-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/decor-3d-ia-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/decor-3d-ia-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/decor-3d-ia-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/decor-3d-ia-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -915,6 +1098,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/regie-video-obs-vmix-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/regie-video-obs-vmix-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/regie-video-obs-vmix-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/regie-video-obs-vmix-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/regie-video-obs-vmix-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -927,10 +1111,24 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/regie-video-obs-vmix-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/regie-video-obs-vmix-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/regie-video-obs-vmix-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/regie-video-obs-vmix-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/regie-video-obs-vmix-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <lastmod>2026-08-06</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/regie-video-obs-vmix-mystrow</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/regie-video-obs-vmix-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/regie-video-obs-vmix-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/regie-video-obs-vmix-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/regie-video-obs-vmix-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/regie-video-obs-vmix-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/regie-video-obs-vmix-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/regie-video-obs-vmix-mystrow"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://mystrow.fr/de/regie-video-obs-vmix-mystrow</loc>
@@ -939,6 +1137,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/regie-video-obs-vmix-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/regie-video-obs-vmix-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/regie-video-obs-vmix-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/regie-video-obs-vmix-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/regie-video-obs-vmix-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -951,6 +1150,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/regie-video-obs-vmix-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/regie-video-obs-vmix-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/regie-video-obs-vmix-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/regie-video-obs-vmix-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/regie-video-obs-vmix-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -963,6 +1163,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/regie-video-obs-vmix-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/regie-video-obs-vmix-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/regie-video-obs-vmix-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/regie-video-obs-vmix-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/regie-video-obs-vmix-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -975,6 +1176,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/synchroniser-mystrow-logiciel-dj"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/synchroniser-mystrow-logiciel-dj"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/synchroniser-mystrow-logiciel-dj"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/synchroniser-mystrow-logiciel-dj"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/synchroniser-mystrow-logiciel-dj"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -988,6 +1190,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/sushi-z1-compatible-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/sushi-z1-compatible-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/sushi-z1-compatible-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/sushi-z1-compatible-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/sushi-z1-compatible-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1001,6 +1204,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/patcher-programmer-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/patcher-programmer-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/patcher-programmer-lyres-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/patcher-programmer-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/patcher-programmer-lyres-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1014,6 +1218,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/creer-sequences-lumiere-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/creer-sequences-lumiere-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/creer-sequences-lumiere-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/creer-sequences-lumiere-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/creer-sequences-lumiere-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1027,6 +1232,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/importer-fixture-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/importer-fixture-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/importer-fixture-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/importer-fixture-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/importer-fixture-dmx-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1040,6 +1246,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/configurer-node-usb-artnet-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/configurer-node-usb-artnet-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/configurer-node-usb-artnet-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/configurer-node-usb-artnet-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/configurer-node-usb-artnet-dmx-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1053,6 +1260,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/tutoriel-debuter-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/tutoriel-debuter-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/tutoriel-debuter-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/tutoriel-debuter-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/tutoriel-debuter-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1066,6 +1274,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/automatisation-lumieres-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/automatisation-lumieres-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/automatisation-lumieres-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/automatisation-lumieres-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/automatisation-lumieres-dmx-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1080,10 +1289,24 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/terms"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/terms"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/terms"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/terms"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/cgv"/>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <lastmod>2026-08-11</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/terms</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/cgv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/terms"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/cgv"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://mystrow.fr/en/legal-notice</loc>
@@ -1092,10 +1315,24 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/legal-notice"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/legal-notice"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/legal-notice"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/mentions-legales"/>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <lastmod>2026-08-11</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/legal-notice</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/mentions-legales"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/mentions-legales"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://mystrow.fr/en/</loc>
@@ -1146,10 +1383,24 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/ai-lighting"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/ai-lighting"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/ai-lighting"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/ai-lighting"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/ia-lumiere"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <lastmod>2026-04-09</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/ai-lighting</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/ia-lumiere"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/ai-lighting"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/ai-lighting"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/ai-lighting"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/ai-lighting"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/ai-lighting"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/ia-lumiere"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
 
   <url>
@@ -1159,10 +1410,24 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/light-programming"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/light-programming"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/light-programming"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/light-programming"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/programmation-lumiere"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <lastmod>2026-04-09</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/light-programming</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/programmation-lumiere"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/light-programming"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/light-programming"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/light-programming"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/light-programming"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/light-programming"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/programmation-lumiere"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
 
 
@@ -1173,10 +1438,24 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/stage-plot"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/stage-plot"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/stage-plot"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/stage-plot"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/plan-de-scene"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <lastmod>2026-04-09</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/stage-plot</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/plan-de-scene"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/stage-plot"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/stage-plot"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/stage-plot"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/stage-plot"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/stage-plot"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/plan-de-scene"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
 
   <url>
@@ -1186,10 +1465,24 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/audio-video-player"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/audio-video-player"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/audio-video-player"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/audio-video-player"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/player-audio-video"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <lastmod>2026-04-09</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/audio-video-player</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/player-audio-video"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/audio-video-player"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/audio-video-player"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/audio-video-player"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/audio-video-player"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/audio-video-player"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/player-audio-video"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
 
   <url>
@@ -1199,10 +1492,24 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/contact"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/contact"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/contact"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/contact"/>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
     <lastmod>2026-04-09</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/contact</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/contact"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/contact"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/contact"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/contact"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
 
   <url>
@@ -1212,10 +1519,24 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/privacy"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/privacy"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/privacy"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/confidentialite"/>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <lastmod>2026-04-09</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/confidentialite"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/privacy"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/confidentialite"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
 
   <!-- DE pages -->
@@ -1226,6 +1547,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/terms"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/terms"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/terms"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/terms"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/cgv"/>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
@@ -1238,6 +1560,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/legal-notice"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/legal-notice"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/legal-notice"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/mentions-legales"/>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
@@ -1292,6 +1615,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/ai-lighting"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/ai-lighting"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/ai-lighting"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/ai-lighting"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/ia-lumiere"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1305,6 +1629,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/light-programming"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/light-programming"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/light-programming"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/light-programming"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/programmation-lumiere"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1319,6 +1644,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/stage-plot"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/stage-plot"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/stage-plot"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/stage-plot"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/plan-de-scene"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1332,6 +1658,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/audio-video-player"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/audio-video-player"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/audio-video-player"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/audio-video-player"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/player-audio-video"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1345,6 +1672,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/contact"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/contact"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/contact"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/contact"/>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -1358,6 +1686,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/privacy"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/privacy"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/privacy"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/confidentialite"/>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
@@ -1372,6 +1701,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/terms"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/terms"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/terms"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/terms"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/cgv"/>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
@@ -1384,6 +1714,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/legal-notice"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/legal-notice"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/legal-notice"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/mentions-legales"/>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
@@ -1438,6 +1769,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/ai-lighting"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/ai-lighting"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/ai-lighting"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/ai-lighting"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/ia-lumiere"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1451,6 +1783,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/light-programming"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/light-programming"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/light-programming"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/light-programming"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/programmation-lumiere"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1465,6 +1798,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/stage-plot"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/stage-plot"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/stage-plot"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/stage-plot"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/plan-de-scene"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1478,6 +1812,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/audio-video-player"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/audio-video-player"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/audio-video-player"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/audio-video-player"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/player-audio-video"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1491,6 +1826,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/contact"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/contact"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/contact"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/contact"/>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -1504,6 +1840,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/privacy"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/privacy"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/privacy"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/confidentialite"/>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
@@ -1518,6 +1855,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/terms"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/terms"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/terms"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/terms"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/cgv"/>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
@@ -1530,6 +1868,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/legal-notice"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/legal-notice"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/legal-notice"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/mentions-legales"/>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
@@ -1623,6 +1962,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/ai-lighting"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/ai-lighting"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/ai-lighting"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/ai-lighting"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/ia-lumiere"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1636,6 +1976,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/light-programming"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/light-programming"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/light-programming"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/light-programming"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/programmation-lumiere"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1650,6 +1991,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/stage-plot"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/stage-plot"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/stage-plot"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/stage-plot"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/plan-de-scene"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1663,6 +2005,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/audio-video-player"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/audio-video-player"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/audio-video-player"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/audio-video-player"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/player-audio-video"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1676,6 +2019,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/contact"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/contact"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/contact"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/contact"/>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -1689,6 +2033,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/privacy"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/privacy"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/privacy"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/confidentialite"/>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
@@ -1703,6 +2048,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/blog"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/blog"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/blog"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/blog"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/blog"/>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1715,6 +2061,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/blog"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/blog"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/blog"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/blog"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/blog"/>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1727,6 +2074,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/blog"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/blog"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/blog"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/blog"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/blog"/>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1739,10 +2087,24 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/blog"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/blog"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/blog"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/blog"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/blog"/>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
     <lastmod>2026-06-01</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/blog</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/blog"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/blog"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/blog"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/blog"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/blog"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/blog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/blog"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://mystrow.fr/en/tutoriel-debuter-mystrow</loc>
@@ -1751,10 +2113,24 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/tutoriel-debuter-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/tutoriel-debuter-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/tutoriel-debuter-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/tutoriel-debuter-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/tutoriel-debuter-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <lastmod>2026-04-21</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/tutoriel-debuter-mystrow</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/tutoriel-debuter-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/tutoriel-debuter-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/tutoriel-debuter-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/tutoriel-debuter-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/tutoriel-debuter-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/tutoriel-debuter-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/tutoriel-debuter-mystrow"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://mystrow.fr/de/tutoriel-debuter-mystrow</loc>
@@ -1763,6 +2139,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/tutoriel-debuter-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/tutoriel-debuter-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/tutoriel-debuter-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/tutoriel-debuter-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/tutoriel-debuter-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1775,6 +2152,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/tutoriel-debuter-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/tutoriel-debuter-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/tutoriel-debuter-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/tutoriel-debuter-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/tutoriel-debuter-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1787,6 +2165,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/tutoriel-debuter-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/tutoriel-debuter-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/tutoriel-debuter-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/tutoriel-debuter-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/tutoriel-debuter-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1799,10 +2178,24 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/automatisation-lumieres-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/automatisation-lumieres-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/automatisation-lumieres-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/automatisation-lumieres-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/automatisation-lumieres-dmx-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <lastmod>2026-04-21</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/automatisation-lumieres-dmx-mystrow</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/automatisation-lumieres-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/automatisation-lumieres-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/automatisation-lumieres-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/automatisation-lumieres-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/automatisation-lumieres-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/automatisation-lumieres-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/automatisation-lumieres-dmx-mystrow"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://mystrow.fr/de/automatisation-lumieres-dmx-mystrow</loc>
@@ -1811,6 +2204,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/automatisation-lumieres-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/automatisation-lumieres-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/automatisation-lumieres-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/automatisation-lumieres-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/automatisation-lumieres-dmx-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1823,6 +2217,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/automatisation-lumieres-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/automatisation-lumieres-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/automatisation-lumieres-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/automatisation-lumieres-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/automatisation-lumieres-dmx-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1835,6 +2230,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/automatisation-lumieres-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/automatisation-lumieres-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/automatisation-lumieres-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/automatisation-lumieres-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/automatisation-lumieres-dmx-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1847,10 +2243,24 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/creer-sequences-lumiere-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/creer-sequences-lumiere-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/creer-sequences-lumiere-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/creer-sequences-lumiere-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/creer-sequences-lumiere-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <lastmod>2026-04-30</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/creer-sequences-lumiere-mystrow</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/creer-sequences-lumiere-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/creer-sequences-lumiere-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/creer-sequences-lumiere-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/creer-sequences-lumiere-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/creer-sequences-lumiere-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/creer-sequences-lumiere-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/creer-sequences-lumiere-mystrow"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://mystrow.fr/de/creer-sequences-lumiere-mystrow</loc>
@@ -1859,6 +2269,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/creer-sequences-lumiere-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/creer-sequences-lumiere-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/creer-sequences-lumiere-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/creer-sequences-lumiere-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/creer-sequences-lumiere-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1871,6 +2282,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/creer-sequences-lumiere-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/creer-sequences-lumiere-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/creer-sequences-lumiere-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/creer-sequences-lumiere-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/creer-sequences-lumiere-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1883,6 +2295,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/creer-sequences-lumiere-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/creer-sequences-lumiere-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/creer-sequences-lumiere-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/creer-sequences-lumiere-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/creer-sequences-lumiere-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1895,10 +2308,24 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/importer-fixture-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/importer-fixture-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/importer-fixture-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/importer-fixture-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/importer-fixture-dmx-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <lastmod>2026-04-30</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/importer-fixture-dmx-mystrow</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/importer-fixture-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/importer-fixture-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/importer-fixture-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/importer-fixture-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/importer-fixture-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/importer-fixture-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/importer-fixture-dmx-mystrow"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://mystrow.fr/de/importer-fixture-dmx-mystrow</loc>
@@ -1907,6 +2334,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/importer-fixture-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/importer-fixture-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/importer-fixture-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/importer-fixture-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/importer-fixture-dmx-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1919,6 +2347,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/importer-fixture-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/importer-fixture-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/importer-fixture-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/importer-fixture-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/importer-fixture-dmx-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1931,6 +2360,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/importer-fixture-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/importer-fixture-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/importer-fixture-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/importer-fixture-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/importer-fixture-dmx-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1943,10 +2373,24 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/patcher-programmer-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/patcher-programmer-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/patcher-programmer-lyres-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/patcher-programmer-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/patcher-programmer-lyres-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <lastmod>2026-05-22</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/patcher-programmer-lyres-mystrow</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/patcher-programmer-lyres-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/patcher-programmer-lyres-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/patcher-programmer-lyres-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/patcher-programmer-lyres-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/patcher-programmer-lyres-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/patcher-programmer-lyres-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/patcher-programmer-lyres-mystrow"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://mystrow.fr/de/patcher-programmer-lyres-mystrow</loc>
@@ -1955,6 +2399,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/patcher-programmer-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/patcher-programmer-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/patcher-programmer-lyres-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/patcher-programmer-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/patcher-programmer-lyres-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1967,6 +2412,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/patcher-programmer-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/patcher-programmer-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/patcher-programmer-lyres-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/patcher-programmer-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/patcher-programmer-lyres-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1979,6 +2425,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/patcher-programmer-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/patcher-programmer-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/patcher-programmer-lyres-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/patcher-programmer-lyres-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/patcher-programmer-lyres-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1991,10 +2438,24 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/configurer-node-usb-artnet-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/configurer-node-usb-artnet-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/configurer-node-usb-artnet-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/configurer-node-usb-artnet-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/configurer-node-usb-artnet-dmx-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <lastmod>2026-07-13</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/configurer-node-usb-artnet-dmx-mystrow</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/configurer-node-usb-artnet-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/configurer-node-usb-artnet-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/configurer-node-usb-artnet-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/configurer-node-usb-artnet-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/configurer-node-usb-artnet-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/configurer-node-usb-artnet-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/configurer-node-usb-artnet-dmx-mystrow"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://mystrow.fr/de/configurer-node-usb-artnet-dmx-mystrow</loc>
@@ -2003,6 +2464,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/configurer-node-usb-artnet-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/configurer-node-usb-artnet-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/configurer-node-usb-artnet-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/configurer-node-usb-artnet-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/configurer-node-usb-artnet-dmx-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2015,6 +2477,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/configurer-node-usb-artnet-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/configurer-node-usb-artnet-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/configurer-node-usb-artnet-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/configurer-node-usb-artnet-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/configurer-node-usb-artnet-dmx-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2027,6 +2490,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/configurer-node-usb-artnet-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/configurer-node-usb-artnet-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/configurer-node-usb-artnet-dmx-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/configurer-node-usb-artnet-dmx-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/configurer-node-usb-artnet-dmx-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2039,10 +2503,24 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/synchroniser-mystrow-logiciel-dj"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/synchroniser-mystrow-logiciel-dj"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/synchroniser-mystrow-logiciel-dj"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/synchroniser-mystrow-logiciel-dj"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/synchroniser-mystrow-logiciel-dj"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <lastmod>2026-06-01</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/synchroniser-mystrow-logiciel-dj</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/synchroniser-mystrow-logiciel-dj"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/synchroniser-mystrow-logiciel-dj"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/synchroniser-mystrow-logiciel-dj"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/synchroniser-mystrow-logiciel-dj"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/synchroniser-mystrow-logiciel-dj"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/synchroniser-mystrow-logiciel-dj"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/synchroniser-mystrow-logiciel-dj"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://mystrow.fr/de/synchroniser-mystrow-logiciel-dj</loc>
@@ -2051,6 +2529,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/synchroniser-mystrow-logiciel-dj"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/synchroniser-mystrow-logiciel-dj"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/synchroniser-mystrow-logiciel-dj"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/synchroniser-mystrow-logiciel-dj"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/synchroniser-mystrow-logiciel-dj"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2063,6 +2542,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/synchroniser-mystrow-logiciel-dj"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/synchroniser-mystrow-logiciel-dj"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/synchroniser-mystrow-logiciel-dj"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/synchroniser-mystrow-logiciel-dj"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/synchroniser-mystrow-logiciel-dj"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2075,6 +2555,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/synchroniser-mystrow-logiciel-dj"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/synchroniser-mystrow-logiciel-dj"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/synchroniser-mystrow-logiciel-dj"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/synchroniser-mystrow-logiciel-dj"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/synchroniser-mystrow-logiciel-dj"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2087,10 +2568,24 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/sushi-z1-compatible-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/sushi-z1-compatible-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/sushi-z1-compatible-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/sushi-z1-compatible-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/sushi-z1-compatible-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <lastmod>2026-06-15</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/sushi-z1-compatible-mystrow</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/sushi-z1-compatible-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/sushi-z1-compatible-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/sushi-z1-compatible-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/sushi-z1-compatible-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/sushi-z1-compatible-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/sushi-z1-compatible-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/sushi-z1-compatible-mystrow"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://mystrow.fr/de/sushi-z1-compatible-mystrow</loc>
@@ -2099,6 +2594,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/sushi-z1-compatible-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/sushi-z1-compatible-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/sushi-z1-compatible-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/sushi-z1-compatible-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/sushi-z1-compatible-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2111,6 +2607,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/sushi-z1-compatible-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/sushi-z1-compatible-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/sushi-z1-compatible-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/sushi-z1-compatible-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/sushi-z1-compatible-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2123,6 +2620,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/sushi-z1-compatible-mystrow"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/sushi-z1-compatible-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/sushi-z1-compatible-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/sushi-z1-compatible-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/sushi-z1-compatible-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2135,6 +2633,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/plusieurs-univers-nodes-artnet-mystrow"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/plusieurs-univers-nodes-artnet-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/plusieurs-univers-nodes-artnet-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/plusieurs-univers-nodes-artnet-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/plusieurs-univers-nodes-artnet-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2147,10 +2646,24 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/plusieurs-univers-nodes-artnet-mystrow"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/plusieurs-univers-nodes-artnet-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/plusieurs-univers-nodes-artnet-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/plusieurs-univers-nodes-artnet-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/plusieurs-univers-nodes-artnet-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <lastmod>2026-10-07</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/plusieurs-univers-nodes-artnet-mystrow</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/plusieurs-univers-nodes-artnet-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/plusieurs-univers-nodes-artnet-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/plusieurs-univers-nodes-artnet-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/plusieurs-univers-nodes-artnet-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/plusieurs-univers-nodes-artnet-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/plusieurs-univers-nodes-artnet-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/plusieurs-univers-nodes-artnet-mystrow"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://mystrow.fr/es/plusieurs-univers-nodes-artnet-mystrow</loc>
@@ -2159,6 +2672,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/plusieurs-univers-nodes-artnet-mystrow"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/plusieurs-univers-nodes-artnet-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/plusieurs-univers-nodes-artnet-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/plusieurs-univers-nodes-artnet-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/plusieurs-univers-nodes-artnet-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -2171,6 +2685,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/plusieurs-univers-nodes-artnet-mystrow"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/plusieurs-univers-nodes-artnet-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/plusieurs-univers-nodes-artnet-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/plusieurs-univers-nodes-artnet-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/plusieurs-univers-nodes-artnet-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -2183,6 +2698,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/plusieurs-univers-nodes-artnet-mystrow"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/plusieurs-univers-nodes-artnet-mystrow"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/plusieurs-univers-nodes-artnet-mystrow"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/plusieurs-univers-nodes-artnet-mystrow"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/plusieurs-univers-nodes-artnet-mystrow"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -2195,6 +2711,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/synchroniser-lumieres-spotify"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/synchroniser-lumieres-spotify"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/synchroniser-lumieres-spotify"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/synchroniser-lumieres-spotify"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/synchroniser-lumieres-spotify"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2207,10 +2724,24 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/synchroniser-lumieres-spotify"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/synchroniser-lumieres-spotify"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/synchroniser-lumieres-spotify"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/synchroniser-lumieres-spotify"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/synchroniser-lumieres-spotify"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <lastmod>2026-10-12</lastmod>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/synchroniser-lumieres-spotify</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/synchroniser-lumieres-spotify"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/synchroniser-lumieres-spotify"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/synchroniser-lumieres-spotify"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/synchroniser-lumieres-spotify"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/synchroniser-lumieres-spotify"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/synchroniser-lumieres-spotify"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/synchroniser-lumieres-spotify"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://mystrow.fr/es/synchroniser-lumieres-spotify</loc>
@@ -2219,6 +2750,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/synchroniser-lumieres-spotify"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/synchroniser-lumieres-spotify"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/synchroniser-lumieres-spotify"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/synchroniser-lumieres-spotify"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/synchroniser-lumieres-spotify"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2231,6 +2763,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/synchroniser-lumieres-spotify"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/synchroniser-lumieres-spotify"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/synchroniser-lumieres-spotify"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/synchroniser-lumieres-spotify"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/synchroniser-lumieres-spotify"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2243,6 +2776,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/synchroniser-lumieres-spotify"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/synchroniser-lumieres-spotify"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/synchroniser-lumieres-spotify"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/synchroniser-lumieres-spotify"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/synchroniser-lumieres-spotify"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -2255,6 +2789,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/application-tablette"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/application-tablette"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/application-tablette"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/application-tablette"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/application-tablette"/>
     <lastmod>2026-10-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -2267,8 +2802,22 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/application-tablette"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/application-tablette"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/application-tablette"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/application-tablette"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/application-tablette"/>
     <lastmod>2026-10-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mystrow.fr/it/application-tablette</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mystrow.fr/application-tablette"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mystrow.fr/en/application-tablette"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/application-tablette"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/application-tablette"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/application-tablette"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/application-tablette"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/application-tablette"/>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2279,6 +2828,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/application-tablette"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/application-tablette"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/application-tablette"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/application-tablette"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/application-tablette"/>
     <lastmod>2026-10-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -2291,6 +2841,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/application-tablette"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/application-tablette"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/application-tablette"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/application-tablette"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/application-tablette"/>
     <lastmod>2026-10-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -2303,6 +2854,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://mystrow.fr/de/application-tablette"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://mystrow.fr/es/application-tablette"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/application-tablette"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mystrow.fr/it/application-tablette"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mystrow.fr/application-tablette"/>
     <lastmod>2026-10-21</lastmod>
     <changefreq>monthly</changefreq>

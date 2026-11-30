@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Cablare l'uscita DMX con MyStrow - nodo Art-Net e interfacce USB/DMX | MyStrow</title>
+  <meta name="description" content="Scegli la tua interfaccia (nodo Art-Net, ENTTEC Pro, Open DMX), indica Windows o macOS: compare la procedura esatta, passo dopo passo.">
+  <meta name="keywords" content="uscita DMX MyStrow, nodo Art-Net, interfaccia USB DMX, ENTTEC DMX USB Pro, ENTTEC Open DMX USB, Eurolite USB-DMX512 PRO MK2, DMXKing UltraDMX Micro, OPTO OPEN DMX, DMX TOOLS ElectroConcept, Art-Net 2.0.0.15, DMX Mac, universo DMX512">
+  <link rel="canonical" href="https://mystrow.fr/it/configurer-node-usb-artnet-dmx-mystrow">
+
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="fr" href="https://mystrow.fr/configurer-node-usb-artnet-dmx-mystrow">
+  <link rel="alternate" hreflang="en" href="https://mystrow.fr/en/configurer-node-usb-artnet-dmx-mystrow">
+  <link rel="alternate" hreflang="de" href="https://mystrow.fr/de/configurer-node-usb-artnet-dmx-mystrow">
+  <link rel="alternate" hreflang="es" href="https://mystrow.fr/es/configurer-node-usb-artnet-dmx-mystrow">
+  <link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/configurer-node-usb-artnet-dmx-mystrow">
+  <link rel="alternate" hreflang="it" href="https://mystrow.fr/it/configurer-node-usb-artnet-dmx-mystrow">
+  <link rel="alternate" hreflang="x-default" href="https://mystrow.fr/configurer-node-usb-artnet-dmx-mystrow">
+<!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mystrow.fr/it/configurer-node-usb-artnet-dmx-mystrow">
+  <meta property="og:title" content="Cablare l'uscita DMX con MyStrow - nodo Art-Net e interfacce USB/DMX">
+  <meta property="og:description" content="La tua interfaccia + il tuo sistema = la procedura esatta. Nodo Art-Net, ENTTEC Pro, Open DMX, su Windows come su macOS.">
+  <meta property="og:image" content="https://mystrow.fr/img-blog/node-usb-dmx-en.webp">
+  <meta property="og:site_name" content="MyStrow">
+  <meta property="og:locale" content="it_IT">
+  <meta property="article:published_time" content="2026-07-13">
+  <meta property="article:modified_time" content="2026-08-19">
+  <meta property="article:author" content="MyStrow">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cablare l'uscita DMX con MyStrow - nodo Art-Net e USB/DMX">
+  <meta name="twitter:description" content="Scegli il tuo box e il tuo sistema: i passaggi compaiono, senza giri inutili.">
+  <meta name="twitter:image" content="https://mystrow.fr/img-blog/node-usb-dmx-en.webp">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- JSON-LD BlogPosting -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Cablare l'uscita DMX con MyStrow - nodo Art-Net e interfacce USB/DMX",
+  "description": "Guida all'uscita DMX di MyStrow: la procedura esatta per ogni interfaccia (nodo Art-Net, ENTTEC Pro, Open DMX) su Windows e macOS.",
+  "image": "https://mystrow.fr/img-blog/node-usb-dmx-en.webp",
+  "author": {
+    "@type": "Organization",
+    "name": "MyStrow",
+    "url": "https://mystrow.fr"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MyStrow",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://mystrow.fr/favicon.ico"
+    }
+  },
+  "datePublished": "2026-07-13",
+  "dateModified": "2026-08-19",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://mystrow.fr/it/configurer-node-usb-artnet-dmx-mystrow"
+  },
+  "url": "https://mystrow.fr/it/configurer-node-usb-artnet-dmx-mystrow",
+  "keywords": [
+    "uscita DMX MyStrow",
+    "Nodo Art-Net",
+    "interfaccia USB DMX",
+    "ENTTEC DMX USB Pro",
+    "ENTTEC Open DMX USB",
+    "Eurolite USB-DMX512 PRO MK2",
+    "DMXKing UltraDMX Micro",
+    "OPTO OPEN DMX",
+    "DMX TOOLS ElectroConcept",
+    "Art-Net 2.0.0.15",
+    "DMX Mac",
+    "universo DMX512"
+  ]
+}
+  </script>
+
+  <!-- BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://mystrow.fr/it/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tutorial",
+      "item": "https://mystrow.fr/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Cablare l'uscita DMX",
+      "item": "https://mystrow.fr/it/configurer-node-usb-artnet-dmx-mystrow"
+    }
+  ]
+}
+  </script>
+
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #080807; --bg2: #0e0d09; --bg3: #141310;
+      --accent: #E2CE16; --accent-glow: rgba(226,206,22,0.16);
+      --accent-border: rgba(226,206,22,0.22);
+      --text: #f4f1e8; --muted: #7a7570;
+      --card: rgba(255,255,255,0.03); --border: rgba(226,206,22,0.14);
+      --green: #22c55e;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; overflow-x: hidden; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+    .wrap-wide { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
+    header { position: sticky; top: 0; z-index: 100; background: rgba(6,6,5,0.88); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+    nav { display: flex; align-items: center; height: 68px; padding: 0 40px; max-width: 1280px; margin: 0 auto; gap: 32px; }
+    .nav-logo { display: flex; align-items: center; text-decoration: none; font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--text); letter-spacing: 1px; }
+    .nav-logo em { color: var(--accent); font-style: normal; }
+    .nav-links { display: flex; gap: 32px; align-items: center; flex: 1; justify-content: center; }
+    .nav-links a { color: rgba(255,255,255,0.75); font-size: 12px; font-weight: 600; text-decoration: none; letter-spacing: 0.8px; text-transform: uppercase; transition: color 0.18s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+    .btn-primary { background: var(--accent); color: #0c0b00; border: none; padding: 10px 24px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; text-decoration: none; transition: opacity 0.2s; display: inline-block; }
+    .btn-primary:hover { opacity: 0.86; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.2); padding: 10px 24px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; text-decoration: none; transition: border-color 0.2s, color 0.2s; display: inline-block; }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .section-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+    h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 6vw, 68px); line-height: 0.95; letter-spacing: 1px; margin-bottom: 24px; }
+    h1 em { font-style: normal; color: var(--accent); }
+    h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(26px, 4vw, 38px); margin-bottom: 16px; line-height: 1.05; }
+    h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 10px; color: var(--text); }
+    h4 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: .3px; margin-bottom: 8px; color: var(--text); }
+    .hero-section { padding: 72px 0 40px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 7px; background: rgba(226,206,22,0.08); border: 1px solid rgba(226,206,22,0.2); border-radius: 999px; padding: 5px 14px; font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: 0.5px; margin-bottom: 20px; }
+    .hero-meta { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+    .hero-meta span { font-size: 12px; color: var(--muted); }
+    .hero-meta strong { color: var(--accent); }
+    .hero-sub { font-size: 17px; color: var(--muted); max-width: 720px; margin-bottom: 30px; line-height: 1.65; }
+    .section { padding: 64px 0; }
+    .section-bg { background: var(--bg2); padding: 64px 0; }
+    .prose { color: var(--muted); font-size: 15px; line-height: 1.85; }
+    .prose p { margin-bottom: 20px; }
+    .prose p:last-child { margin-bottom: 0; }
+    .prose strong { color: var(--text); font-weight: 600; }
+    .prose a { color: var(--accent); text-decoration: none; }
+    .prose a:hover { text-decoration: underline; }
+    .breadcrumb { font-size: 12px; color: var(--muted); margin-bottom: 24px; }
+    .breadcrumb a { color: var(--muted); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb span { color: var(--accent); }
+    .feat-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; margin-top: 32px; }
+    .feat-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .feat-icon { font-size: 26px; margin-bottom: 10px; }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .check-list li { display: flex; gap: 10px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .check-list li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .cta-block { text-align: center; padding: 72px 0; }
+    .cta-block h2 { margin-bottom: 16px; }
+    .cta-block p { color: var(--muted); margin-bottom: 32px; font-size: 16px; }
+    .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+    .related-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; text-decoration: none; transition: border-color 0.2s; display: block; }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card .rc-tag { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    .related-card h3 { font-size: 15px; color: var(--text); margin-bottom: 6px; }
+    .related-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .callout { background: rgba(226,206,22,0.06); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; padding: 18px 22px; margin: 26px 0; }
+    .callout p { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0; }
+    .callout strong { color: var(--text); }
+    .lock-box { background: rgba(255,50,50,0.04); border: 1px solid rgba(255,80,80,0.18); border-radius: 12px; padding: 22px 26px; margin-top: 24px; }
+    .lock-box p { color: var(--muted); font-size: 14px; line-height: 1.65; margin: 0; }
+    .lock-box strong { color: #ff8080; }
+
+    /* ── Layout documentation : sommaire + contenu ─────────────────── */
+    .doc { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 56px; align-items: start; padding: 8px 0 40px; }
+    .doc > * { min-width: 0; }
+    .toc { position: sticky; top: 92px; border-left: 1px solid var(--border); padding-left: 18px; }
+    .toc-title { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+    .toc ol { list-style: none; counter-reset: toc; display: flex; flex-direction: column; gap: 2px; }
+    .toc a { display: block; counter-increment: toc; color: var(--muted); font-size: 13px; text-decoration: none; padding: 6px 0 6px 26px; position: relative; line-height: 1.35; transition: color .18s; }
+    .toc a::before { content: counter(toc, decimal-leading-zero); position: absolute; left: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 11px; color: rgba(226,206,22,0.5); letter-spacing: .5px; }
+    .toc a:hover, .toc a.is-active { color: var(--text); }
+    .toc a.is-active::before { color: var(--accent); }
+    .doc-section { padding: 0 0 12px; scroll-margin-top: 96px; }
+    .doc-section + .doc-section { margin-top: 64px; padding-top: 56px; border-top: 1px solid rgba(255,255,255,0.06); }
+    .doc-section > h2 { display: flex; align-items: baseline; gap: 14px; }
+    .doc-section > h2 .h2-num { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: rgba(226,206,22,0.55); letter-spacing: 1px; }
+
+    /* ── Tableaux ──────────────────────────────────────────────────── */
+    .table-scroll { overflow-x: auto; margin-top: 28px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; }
+    thead th { text-align: left; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); padding: 14px 18px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    tbody td { padding: 14px 18px; font-size: 13.5px; color: var(--muted); border-bottom: 1px solid rgba(255,255,255,0.05); vertical-align: top; line-height: 1.6; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody td strong { color: var(--text); font-weight: 600; }
+    tbody tr:hover td { background: rgba(255,255,255,0.015); }
+    .tag-ok { color: var(--green); font-weight: 600; }
+    .tag-mid { color: var(--accent); font-weight: 600; }
+    .tag-no { color: #ff8080; font-weight: 600; }
+
+    /* ── CONFIGURATEUR ─────────────────────────────────────────────── */
+    .wiz { background: linear-gradient(180deg, rgba(226,206,22,0.05), rgba(226,206,22,0.015)); border: 1px solid var(--accent-border); border-radius: 16px; padding: 26px 26px 24px; margin-top: 26px; }
+    .wiz-step + .wiz-step { margin-top: 26px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.06); }
+    .wiz-q { display: flex; align-items: center; gap: 12px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 19px; letter-spacing: .3px; margin-bottom: 16px; }
+    .wiz-n { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #000; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+    .wiz-step.is-locked { opacity: .38; }
+    .wiz-step.is-locked .pick { pointer-events: none; }
+    .pick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .pick-grid.os { grid-template-columns: repeat(2, 1fr); max-width: 560px; }
+    .pick { -webkit-appearance: none; appearance: none; text-align: left; font-family: inherit; color: var(--text); background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 16px 16px 15px; cursor: pointer; display: flex; flex-direction: column; gap: 5px; transition: border-color .18s, background .18s, box-shadow .18s; }
+    .pick:hover { border-color: rgba(226,206,22,0.5); background: rgba(255,255,255,0.05); }
+    .pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .pick[aria-checked="true"] { border-color: var(--accent); background: rgba(226,206,22,0.09); box-shadow: 0 0 0 1px var(--accent) inset; }
+    .pick-ic { font-size: 22px; line-height: 1; }
+    .pick-t { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 16px; letter-spacing: .2px; }
+    .pick-d { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .pick-ex { font-size: 11.5px; color: rgba(226,206,22,0.75); line-height: 1.45; margin-top: 2px; }
+    .pick-grid.os .pick { flex-direction: row; align-items: center; gap: 12px; padding: 14px 18px; }
+    .pick-grid.os .pick-t { font-size: 17px; }
+    .wiz-hint { font-size: 13px; color: var(--muted); line-height: 1.6; margin: -8px 0 16px; }
+
+    /* ── Vignettes des boîtiers : photo + marquage ──────────────────── */
+    .dev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(258px, 100%), 1fr)); gap: 12px; }
+    .pick.dev { padding: 12px 12px 15px; gap: 0; }
+    .dev-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
+      border-radius: 9px; border: 1px solid rgba(255,255,255,0.09); background: #e8e5dc;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.4); transition: border-color .18s; }
+    .dev-mark { display: block; margin-top: 12px; text-align: center;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 15.5px;
+      letter-spacing: 1.2px; text-transform: uppercase; color: #e9e4d4; line-height: 1.2;
+      overflow-wrap: anywhere; }
+    .dev-brand { display: block; margin-top: 4px; text-align: center; font-size: 9.5px;
+      letter-spacing: 1.3px; text-transform: uppercase; color: rgba(255,255,255,0.34);
+      overflow-wrap: anywhere; }
+    .dev-ports { display: flex; align-items: center; justify-content: center; gap: 11px;
+      margin-top: 9px; color: rgba(255,255,255,0.32); transition: color .18s; }
+    .dev-ports svg { width: 15px; height: 15px; display: block; }
+    .dev-fam { display: block; margin-top: 9px; text-align: center;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 13px;
+      letter-spacing: .6px; color: rgba(226,206,22,0.8); }
+    .pick.dev:hover .dev-photo { border-color: rgba(226,206,22,0.32); }
+    .pick.dev[aria-checked="true"] .dev-photo { border-color: rgba(226,206,22,0.55); }
+    .pick.dev[aria-checked="true"] .dev-ports { color: rgba(226,206,22,0.75); }
+    .pick.dev[aria-checked="true"] .dev-fam { color: var(--accent); }
+    .dev-else { margin-top: 22px; padding-top: 20px; border-top: 1px dashed rgba(255,255,255,0.1); }
+    .dev-else-q { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; }
+    .dev-else-q strong { color: var(--text); }
+    .dev-else .note { margin-top: 12px; }
+    .proc-model { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 13px;
+      letter-spacing: .5px; color: var(--muted); }
+    .proc-model b { color: var(--text); font-weight: 700; }
+    details.helper { margin-top: 14px; }
+    details.helper > summary { cursor: pointer; list-style: none; font-size: 13px; color: var(--accent); display: inline-flex; align-items: center; gap: 7px; }
+    details.helper > summary::-webkit-details-marker { display: none; }
+    details.helper > summary::before { content: '?'; width: 17px; height: 17px; border-radius: 50%; border: 1px solid var(--accent); font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    details.helper[open] > summary { margin-bottom: 10px; }
+    details.helper .helper-body { font-size: 13.5px; color: var(--muted); line-height: 1.7; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 16px 18px; }
+    details.helper .helper-body strong { color: var(--text); }
+    details.helper .helper-body ul { margin: 8px 0 0 18px; }
+    details.helper .helper-body li { margin-bottom: 6px; }
+
+    /* Résultat */
+    .proc-empty { margin-top: 26px; border: 1px dashed rgba(255,255,255,0.14); border-radius: 12px; padding: 26px; text-align: center; color: var(--muted); font-size: 14px; }
+    .proc { margin-top: 30px; scroll-margin-top: 96px; }
+    .proc-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--card); border: 1px solid var(--accent-border); border-radius: 12px 12px 0 0; border-bottom: none; padding: 16px 22px; }
+    .proc-head h3 { margin: 0; font-size: 19px; }
+    .proc-chip { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); background: rgba(226,206,22,0.1); border: 1px solid var(--accent-border); border-radius: 999px; padding: 3px 11px; }
+    .proc-body { border: 1px solid var(--border); border-radius: 0 0 12px 12px; padding: 26px 22px 24px; background: rgba(255,255,255,0.012); }
+    .proc-reset { margin-left: auto; font-size: 12px; color: var(--muted); background: none; border: none; cursor: pointer; font-family: inherit; text-decoration: underline; padding: 0; }
+    .proc-reset:hover { color: var(--accent); }
+    .step-list { display: flex; flex-direction: column; gap: 24px; }
+    .step { display: flex; gap: 18px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 32px; height: 32px; background: var(--accent); color: #000; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 17px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .step-body { min-width: 0; }
+    .step-body h4 { margin-bottom: 6px; font-size: 16px; }
+    .step-body p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .step-body p + p { margin-top: 8px; }
+    .step-body ul { margin: 8px 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .step-body li + li { margin-top: 4px; }
+    .step-body strong { color: var(--text); font-weight: 600; }
+    .step-body a { color: var(--accent); text-decoration: none; }
+    .step-body a:hover { text-decoration: underline; }
+    .path { display: inline-block; max-width: 100%; overflow-wrap: anywhere; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 12.5px; background: rgba(226,206,22,0.08); border: 1px solid var(--accent-border); border-radius: 5px; padding: 2px 8px; color: var(--text); }
+    .kv { list-style: none; margin: 10px 0 0; display: grid; grid-template-columns: minmax(140px, max-content) 1fr; gap: 6px 18px; font-size: 13.5px; }
+    .kv dt { color: var(--muted); }
+    .kv dd { color: var(--text); font-weight: 600; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 12.5px; }
+    .note { margin-top: 10px; font-size: 13px; line-height: 1.65; color: var(--muted); border-left: 2px solid rgba(255,255,255,0.14); padding-left: 12px; }
+    .note strong { color: var(--text); }
+    .note.warn { border-left-color: #ff8080; }
+    .note.warn strong { color: #ff8080; }
+    .note.ok { border-left-color: var(--green); }
+    .note.ok strong { color: var(--green); }
+
+    /* ── FAQ ───────────────────────────────────────────────────────── */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+    details.faq { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 0 22px; }
+    details.faq summary { cursor: pointer; list-style: none; padding: 18px 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 17px; color: var(--text); display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after { content: '+'; color: var(--accent); font-size: 20px; font-weight: 400; flex-shrink: 0; }
+    details.faq[open] summary::after { content: '−'; }
+    details.faq p { color: var(--muted); font-size: 14px; line-height: 1.75; padding-bottom: 20px; margin: 0; }
+
+    figure.shot { margin: 18px 0 0; }
+    figure.shot img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); display: block; }
+    figure.shot figcaption { color: var(--muted); font-size: 12.5px; margin-top: 8px; line-height: 1.5; }
+    .shot-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+    .shot-row figure.shot { margin: 0; }
+    code { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 0.92em; overflow-wrap: anywhere; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 4px; padding: 1px 6px; color: var(--text); }
+
+    footer { border-top: 1px solid var(--border); padding: 32px 32px 20px; display: flex; flex-direction: column; gap: 20px; }
+    .footer-main { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--text); text-decoration: none; letter-spacing: 1px; flex-shrink: 0; }
+    .footer-logo em { font-style: normal; color: var(--accent); }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text); }
+    .footer-nl { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .nl-form { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: border-color .2s; }
+    .nl-form:focus-within { border-color: var(--accent); }
+    .nl-form input[type="email"] { background: #111; border: none; padding: 10px 16px; color: var(--text); font-size: 13px; outline: none; width: 200px; }
+    .nl-form input[type="email"]::placeholder { color: #555; }
+    .nl-form button { background: var(--accent); color: #000; border: none; padding: 10px 18px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 14px; letter-spacing: .5px; text-transform: uppercase; cursor: pointer; white-space: nowrap; transition: background .18s; }
+    .nl-form button:hover { background: #ffd700; }
+    .nl-msg { font-size: 11px; min-height: 14px; }
+    .nl-msg.ok  { color: var(--accent); }
+    .nl-msg.err { color: #ff5555; }
+    .footer-copy { color: var(--muted); font-size: 11px; text-align: center; border-top: 1px solid var(--border); padding-top: 16px; }
+
+    @media (max-width: 1024px) {
+      .doc { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .toc { position: static; border-left: none; border-bottom: 1px solid var(--border); padding: 0 0 20px; margin-bottom: 40px; }
+      .toc ol { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px 24px; }
+      .related-grid { grid-template-columns: repeat(2, 1fr); }
+      .pick-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      nav { padding: 0 14px; gap: 8px; }
+      .nav-links { display: none; }
+      .feat-grid { grid-template-columns: 1fr; }
+      .related-grid { grid-template-columns: 1fr; }
+      .toc ol { grid-template-columns: 1fr; }
+      .shot-row { grid-template-columns: 1fr; }
+      .pick-grid.os { grid-template-columns: 1fr; }
+      .wiz { padding: 20px 16px; }
+      .proc-head { padding: 14px 16px; }
+      .proc-body { padding: 20px 14px; }
+      .step { gap: 12px; }
+      .kv { grid-template-columns: 1fr; gap: 2px; }
+      .kv dd { margin-bottom: 8px; }
+      /* La barre de réseaux sociaux du pied de page est en flex sans retour à
+         la ligne : elle imposait une largeur de ~511 px et rognait toute la
+         page sur un téléphone. */
+      footer { padding: 28px 16px 20px; }
+      footer > div { flex-wrap: wrap; }
+      .footer-nl { align-items: stretch; width: 100%; }
+      .nl-form input[type="email"] { width: 100%; min-width: 0; }
+    }
+  </style>
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <!-- Google tag (gtag.js) - Consent Mode v2 RGPD -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("consent","default",{"analytics_storage":"denied","ad_storage":"denied","wait_for_update":500});
+    gtag("js", new Date());
+    gtag("config", "G-4G9MXM0ENS");
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4G9MXM0ENS"></script>
+  <script src="/cookie-consent.js?v=4" defer></script>
+<link rel="stylesheet" href="../mobile-nav.css?v=6">
+</head>
+<body>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero-section">
+    <div class="wrap-wide">
+      <nav class="breadcrumb" aria-label="Percorso">
+        <a href="./">Home</a> &nbsp;/&nbsp;
+        <a href="blog">Tutorial</a> &nbsp;/&nbsp;
+        <span>Cablare l'uscita DMX</span>
+      </nav>
+      <div class="hero-badge">🔌 Guida hardware · Uscita DMX</div>
+      <h1>Cablare l'<em>uscita DMX</em><br>nodo Art-Net e interfacce USB</h1>
+      <p class="hero-sub">Scegli il tuo box, poi Windows o macOS&nbsp;: compare la procedura esatta, con i valori da inserire e le trappole specifiche del tuo sistema. La pagina tratta poi universi e instradamento delle uscite.</p>
+      <div class="hero-meta">
+        <span>Di <strong>MyStrow</strong></span>
+        <span>·</span>
+        <span>Aggiornato il <strong>19 agosto 2026</strong></span>
+        <span>·</span>
+        <span>⏱ Configurazione&nbsp;: <strong>da 5 a 10 min</strong></span>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="#config" class="btn-primary">Configura la mia uscita →</a>
+        <a href="download" class="btn-outline">Scarica MyStrow ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORPS DU DOCUMENT -->
+  <div class="wrap-wide">
+    <div class="doc">
+
+      <!-- SOMMAIRE -->
+      <aside class="toc" aria-label="Sommario">
+        <div class="toc-title">Sommario</div>
+        <ol>
+          <li><a href="#config">Configuratore</a></li>
+          <li id="toc-univers"><a href="#univers">Universi e instradamento</a></li>
+        </ol>
+      </aside>
+
+      <div>
+
+        <!-- 1. CONFIGURATEUR -->
+        <section id="config" class="doc-section">
+          <div class="section-tag">La tua configurazione</div>
+          <h2><span class="h2-num">01</span> Configuratore&nbsp;: il tuo hardware, la tua procedura</h2>
+          <div class="prose">
+            <p>Due domande, poi la procedura esatta. Tutto si svolge poi in un'unica finestra del software&nbsp;: <span class="path">Connessione ▸ 🌐 Uscita DMX ▸ ⚙️ Configura l'uscita</span>.</p>
+          </div>
+
+          <!-- Pictos de connectique, réutilisés par les vignettes de boîtiers -->
+          <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
+            <symbol id="ic-xlr" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <circle cx="12" cy="8.6" r="1.45" fill="currentColor"/>
+              <circle cx="9" cy="14" r="1.45" fill="currentColor"/>
+              <circle cx="15" cy="14" r="1.45" fill="currentColor"/>
+            </symbol>
+            <symbol id="ic-usb" viewBox="0 0 24 24">
+              <path d="M12 20.5V6.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M12 2.8l2.3 3.6H9.7z" fill="currentColor"/>
+              <path d="M12 14.4l4-3.1V8.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="16" cy="7.6" r="1.5" fill="currentColor"/>
+              <path d="M12 17.2l-4-3.1v-1.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="6.7" y="9.6" width="2.7" height="2.7" fill="currentColor"/>
+            </symbol>
+            <symbol id="ic-rj45" viewBox="0 0 24 24">
+              <path d="M5.6 5.6h12.8v9.6H5.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M9.6 15.2v3.2h4.8v-3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M8 7.8v3M10.6 7.8v3M13.4 7.8v3M16 7.8v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            </symbol>
+          </svg>
+
+          <div class="wiz">
+            <!-- Étape 1 : modèle inscrit sur le boîtier -->
+            <div class="wiz-step" id="wiz-iface">
+              <div class="wiz-q" id="q-iface"><span class="wiz-n">1</span> Cosa c'è scritto sul tuo box&nbsp;?</div>
+              <p class="wiz-hint">Giralo&nbsp;: il nome del modello è stampato sopra o sul lato dei connettori. Fai clic su quello corrispondente.</p>
+              <div class="dev-grid" role="radiogroup" aria-labelledby="q-iface">
+                <button type="button" class="pick dev" role="radio" aria-checked="false" data-iface="node" data-model="ec-node" data-mark="NODE ARTNET DMX">
+                  <img class="dev-photo" src="../img-interfaces/ec-node.webp?v=2" alt="Interfaccia ElectroConcept NODE ARTNET DMX" width="640" height="480" loading="lazy" decoding="async">
+                  <span class="dev-mark">NODE ARTNET DMX</span>
+                  <span class="dev-brand">ElectroConcept</span>
+                  <span class="dev-ports" aria-hidden="true"><svg><use href="#ic-rj45"></use></svg><svg><use href="#ic-xlr"></use></svg></span>
+                  <span class="dev-fam">Nodo Art-Net</span>
+                </button>
+
+                <button type="button" class="pick dev" role="radio" aria-checked="false" data-iface="usbnode" data-model="ec-usb-node" data-mark="USB NODE DMX">
+                  <img class="dev-photo" src="../img-interfaces/ec-usb-node.webp" alt="Interfaccia ElectroConcept USB NODE DMX" width="640" height="480" loading="lazy" decoding="async">
+                  <span class="dev-mark">USB NODE DMX</span>
+                  <span class="dev-brand">ElectroConcept</span>
+                  <span class="dev-ports" aria-hidden="true"><svg><use href="#ic-usb"></use></svg><svg><use href="#ic-xlr"></use></svg></span>
+                  <span class="dev-fam">Nodo Art-Net</span>
+                </button>
+
+                <button type="button" class="pick dev" role="radio" aria-checked="false" data-iface="node" data-model="ec-node4" data-mark="NODE 4 UNIVERS">
+                  <img class="dev-photo" src="../img-interfaces/ec-node4.webp" alt="Interfaccia ElectroConcept NODE 4 UNIVERS" width="640" height="480" loading="lazy" decoding="async">
+                  <span class="dev-mark">NODE 4 UNIVERS</span>
+                  <span class="dev-brand">ElectroConcept</span>
+                  <span class="dev-ports" aria-hidden="true"><svg><use href="#ic-rj45"></use></svg><svg><use href="#ic-xlr"></use></svg><svg><use href="#ic-xlr"></use></svg></span>
+                  <span class="dev-fam">Nodo Art-Net</span>
+                </button>
+
+                <button type="button" class="pick dev" role="radio" aria-checked="false" data-iface="open" data-model="ec-opto" data-mark="OPTO OPEN DMX">
+                  <img class="dev-photo" src="../img-interfaces/ec-opto.webp" alt="Interfaccia ElectroConcept OPTO OPEN DMX" width="640" height="480" loading="lazy" decoding="async">
+                  <span class="dev-mark">OPTO OPEN DMX</span>
+                  <span class="dev-brand">ElectroConcept</span>
+                  <span class="dev-ports" aria-hidden="true"><svg><use href="#ic-usb"></use></svg><svg><use href="#ic-xlr"></use></svg></span>
+                  <span class="dev-fam">Adattatore USB «aperto»</span>
+                </button>
+
+                <button type="button" class="pick dev" role="radio" aria-checked="false" data-iface="pro" data-model="enttec-pro" data-mark="DMX USB PRO">
+                  <img class="dev-photo" src="../img-interfaces/enttec-pro.webp" alt="Interfaccia ENTTEC DMX USB PRO" width="640" height="480" loading="lazy" decoding="async">
+                  <span class="dev-mark">DMX USB PRO</span>
+                  <span class="dev-brand">ENTTEC</span>
+                  <span class="dev-ports" aria-hidden="true"><svg><use href="#ic-usb"></use></svg><svg><use href="#ic-xlr"></use></svg></span>
+                  <span class="dev-fam">Interfaccia USB «Pro»</span>
+                </button>
+
+                <button type="button" class="pick dev" role="radio" aria-checked="false" data-iface="open" data-model="enttec-open" data-mark="OPEN DMX USB">
+                  <img class="dev-photo" src="../img-interfaces/enttec-open.webp" alt="Interfaccia ENTTEC OPEN DMX USB" width="640" height="480" loading="lazy" decoding="async">
+                  <span class="dev-mark">OPEN DMX USB</span>
+                  <span class="dev-brand">ENTTEC</span>
+                  <span class="dev-ports" aria-hidden="true"><svg><use href="#ic-usb"></use></svg><svg><use href="#ic-xlr"></use></svg></span>
+                  <span class="dev-fam">Adattatore USB «aperto»</span>
+                </button>
+
+                <button type="button" class="pick dev" role="radio" aria-checked="false" data-iface="node" data-model="enttec-ode" data-mark="ODE Mk2">
+                  <img class="dev-photo" src="../img-interfaces/enttec-ode.webp" alt="Interfaccia ENTTEC ODE Mk2" width="640" height="480" loading="lazy" decoding="async">
+                  <span class="dev-mark">ODE&nbsp;/ ODE Mk2</span>
+                  <span class="dev-brand">ENTTEC</span>
+                  <span class="dev-ports" aria-hidden="true"><svg><use href="#ic-rj45"></use></svg><svg><use href="#ic-xlr"></use></svg></span>
+                  <span class="dev-fam">Nodo Art-Net</span>
+                </button>
+
+                <button type="button" class="pick dev" role="radio" aria-checked="false" data-iface="pro" data-model="eurolite-mk2" data-mark="USB-DMX512 PRO MK2">
+                  <img class="dev-photo" src="../img-interfaces/eurolite-mk2.webp" alt="Interfaccia Eurolite USB-DMX512 PRO MK2" width="640" height="480" loading="lazy" decoding="async">
+                  <span class="dev-mark">USB-DMX512 PRO MK2</span>
+                  <span class="dev-brand">Eurolite</span>
+                  <span class="dev-ports" aria-hidden="true"><svg><use href="#ic-usb"></use></svg><svg><use href="#ic-xlr"></use></svg></span>
+                  <span class="dev-fam">Interfaccia USB «Pro»</span>
+                </button>
+
+                <button type="button" class="pick dev" role="radio" aria-checked="false" data-iface="node" data-model="dmxking-edmx" data-mark="eDMX1 / eDMX2 PRO">
+                  <img class="dev-photo" src="../img-interfaces/dmxking-edmx.webp" alt="Interfaccia DMXKing eDMX1 / eDMX2 PRO" width="640" height="480" loading="lazy" decoding="async">
+                  <span class="dev-mark">eDMX1&nbsp;/ eDMX2 PRO</span>
+                  <span class="dev-brand">DMXKing</span>
+                  <span class="dev-ports" aria-hidden="true"><svg><use href="#ic-rj45"></use></svg><svg><use href="#ic-xlr"></use></svg></span>
+                  <span class="dev-fam">Nodo Art-Net</span>
+                </button>
+
+                <button type="button" class="pick dev" role="radio" aria-checked="false" data-iface="open" data-model="dmxking-ultra" data-mark="ultraDMX Micro">
+                  <img class="dev-photo" src="../img-interfaces/dmxking-ultra.webp" alt="Interfaccia DMXKing ultraDMX Micro" width="640" height="480" loading="lazy" decoding="async">
+                  <span class="dev-mark">ultraDMX Micro</span>
+                  <span class="dev-brand">DMXKing</span>
+                  <span class="dev-ports" aria-hidden="true"><svg><use href="#ic-usb"></use></svg><svg><use href="#ic-xlr"></use></svg></span>
+                  <span class="dev-fam">Adattatore USB «aperto»</span>
+                </button>
+
+                <button type="button" class="pick dev" role="radio" aria-checked="false" data-iface="open" data-model="generic-usb-cable" data-mark="USB → XLR CABLE">
+                  <img class="dev-photo" src="../img-interfaces/generic-usb-cable.webp" alt="Cavo adattatore USB - XLR DMX512 con guscio trasparente" width="640" height="480" loading="lazy" decoding="async">
+                  <span class="dev-mark">CAVO USB → XLR</span>
+                  <span class="dev-brand">Senza marca · guscio trasparente</span>
+                  <span class="dev-ports" aria-hidden="true"><svg><use href="#ic-usb"></use></svg><svg><use href="#ic-xlr"></use></svg></span>
+                  <span class="dev-fam">Adattatore USB «aperto»</span>
+                </button>
+
+              </div>
+
+              <!-- Boîtier absent de la liste : on choisit sur la connectique -->
+              <div class="dev-else">
+                <div class="dev-else-q">Un altro nome&nbsp;? Allora guarda i <strong>connettori</strong> del box&nbsp;:</div>
+                <div class="pick-grid" role="radiogroup" aria-label="Riconoscere il box dai connettori">
+                  <button type="button" class="pick" role="radio" aria-checked="false" data-iface="node" data-model="other-node" data-mark="boîtier avec prise réseau">
+                    <span class="pick-ic" aria-hidden="true">🌐</span>
+                    <span class="pick-t">C'è una presa di rete RJ45</span>
+                    <span class="pick-d">È un nodo Art-Net, anche se il box è alimentato via USB.</span>
+                  </button>
+                  <button type="button" class="pick" role="radio" aria-checked="false" data-iface="pro" data-model="other-pro" data-mark="interface USB « Pro »">
+                    <span class="pick-ic" aria-hidden="true">🟢</span>
+                    <span class="pick-t">USB + XLR, e «PRO» nel nome</span>
+                    <span class="pick-d">Il box costruisce da solo i frame DMX&nbsp;: è un'interfaccia Pro.</span>
+                  </button>
+                  <button type="button" class="pick" role="radio" aria-checked="false" data-iface="open" data-model="other-open" data-mark="adaptateur USB « open »">
+                    <span class="pick-ic" aria-hidden="true">🟡</span>
+                    <span class="pick-t">USB + XLR, un altro nome</span>
+                    <span class="pick-d">È il caso della grande maggioranza dei box sotto i 60 € e di tutti i cloni FTDI.</span>
+                  </button>
+                </div>
+                <div class="note">Indeciso tra gli ultimi due&nbsp;? Scegli «<strong>aperto</strong>»&nbsp;: se il box è in realtà un Pro, l'uscita semplicemente non partirà e basterà cambiare la riga «Interfaccia» nel software. Nessun rischio per l'hardware.</div>
+              </div>
+            </div>
+
+            <!-- Étape 2 : système -->
+            <div class="wiz-step" id="wiz-os">
+              <div class="wiz-q" id="q-os"><span class="wiz-n">2</span> Su quale computer&nbsp;?</div>
+              <div class="pick-grid os" role="radiogroup" aria-labelledby="q-os">
+                <button type="button" class="pick" role="radio" aria-checked="false" data-os="windows">
+                  <span class="pick-ic" aria-hidden="true">🪟</span>
+                  <span class="pick-t">Windows</span>
+                </button>
+                <button type="button" class="pick" role="radio" aria-checked="false" data-os="macos">
+                  <span class="pick-ic" aria-hidden="true">🍎</span>
+                  <span class="pick-t">macOS</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="proc-empty" id="proc-empty" hidden>Seleziona un'interfaccia e un sistema per vedere la procedura.</div>
+
+          <!-- ═══════════ PROCÉDURES ═══════════ -->
+          <div id="procs">
+
+            <!-- A. NODE + WINDOWS -->
+            <article class="proc" id="node-windows" data-iface="node" data-os="windows">
+              <div class="proc-head">
+                <h3>Nodo Art-Net</h3>
+                <span class="proc-chip">Windows</span>
+                <button type="button" class="proc-reset">Cambia hardware</button>
+              </div>
+              <div class="proc-body">
+                <div class="step-list">
+                  <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-body">
+                      <h4>Collega i due cavi</h4>
+                      <p>Un <strong>cavo RJ45 diretto tra il PC e il nodo</strong> (niente switch, niente Wi-Fi), e l'alimentazione&nbsp;: USB-B quadrata o USB-C a seconda del modello. Controlla che il LED del box si accenda.</p>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-body">
+                      <h4>Configura il nodo con il suo programma</h4>
+                      <p>Per i nodi ElectroConcept, con il box collegato e alimentato, apri <a href="https://dmx-tools.electroconcept.fr" target="_blank" rel="noopener noreferrer">dmx-tools.electroconcept.fr</a> e inserisci&nbsp;:</p>
+                      <dl class="kv">
+                        <dt>DMX Parameters</dt><dd>DMX Mode: OUT · Universe OUT: 0 · Universe IN: 1 · OUT Mode: Fixed · FPS Fixed: 40</dd>
+                        <dt>Network Parameters</dt><dd>Node IP: 2.0.0.15 · DHCP IP: 2.0.0.2 · Netmask: 255.0.0.0</dd>
+                      </dl>
+                      <p>Conferma, poi <strong>scollega e ricollega l'USB</strong>&nbsp;: il nodo riparte sul nuovo indirizzo. Esce di fabbrica su 2.0.0.1, e 2.0.0.15 è l'indirizzo a cui MyStrow punta di default: se lo mantieni non dovrai inserire nulla nel software.</p>
+                      <p>Su un altro nodo (ENTTEC ODE, DMXKing eDMX…) il programma cambia ma le impostazioni sono le stesse&nbsp;: <strong>protocollo Art-Net</strong>, uscita su OUT, universo 0, IP 2.0.0.15 / maschera 255.0.0.0.</p>
+                      <div class="shot-row">
+                        <figure class="shot">
+                          <img src="../dmx-parameters-dmxtools.webp" alt="Scheda DMX Parameters di DMX TOOLS ElectroConcept" width="401" height="538" loading="lazy">
+                          <figcaption>Scheda <strong>DMX Parameters</strong>.</figcaption>
+                        </figure>
+                        <figure class="shot">
+                          <img src="../network-parameters-dmxtools.webp" alt="Scheda Network Parameters di DMX TOOLS ElectroConcept" width="384" height="379" loading="lazy">
+                          <figcaption>Scheda <strong>Network Parameters</strong>.</figcaption>
+                        </figure>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-body">
+                      <h4>Imposta la scheda di rete del PC su 2.0.0.1</h4>
+                      <p>In MyStrow&nbsp;: <span class="path">Connessione ▸ 🌐 Uscita DMX ▸ ⚙️ Configura l'uscita</span>, scheda <strong>🌐 Uscita Node</strong>, pulsante <strong>⚙️ Configura la connessione di rete</strong>. La procedura guidata controlla i cavi, elenca le schede Ethernet, e il pulsante <strong>Configura automaticamente ✓</strong> applica 2.0.0.1 / 255.0.0.0 a quella che indichi.</p>
+                      <p>La configurazione automatica richiede i <strong>diritti di amministratore</strong>. Se non riesce, la procedura guidata passa alla pagina manuale&nbsp;: pulsante <strong>🔑 Riavvia come amministratore</strong>, oppure impostala a mano - clic destro sulla scheda ▸ Proprietà ▸ <strong>TCP/IPv4</strong> ▸ Proprietà ▸ «Utilizza il seguente indirizzo IP» ▸ <strong>2.0.0.1</strong>, maschera <strong>255.0.0.0</strong>, gateway vuoto.</p>
+                      <div class="note warn"><strong>L'ordine conta.</strong> Fai il passaggio 2 <em>prima</em> di questo: il nodo esce di fabbrica su <strong>2.0.0.1</strong>, proprio l'indirizzo che la procedura guidata sta per dare al tuo PC. Lo rivendicherebbero entrambi, e Windows potrebbe disattivare la scheda segnalando un indirizzo duplicato.</div>
+                      <div class="shot-row">
+                        <figure class="shot">
+                          <img src="../proprietes-carte-reseau.webp" alt="Proprietà della scheda di rete Windows impostate sull'IP fisso 2.0.0.1 per un nodo Art-Net" loading="lazy">
+                          <figcaption>L'impostazione manuale equivalente, in Windows.</figcaption>
+                        </figure>
+                        <figure class="shot">
+                          <img src="../parametrer-sortie-node-mystrow.webp" alt="Pulsante Configura la connessione di rete nella finestra Imposta l'uscita DMX di MyStrow" loading="lazy">
+                          <figcaption>Il pulsante <strong>⚙️ Configura la connessione di rete</strong> lo fa per te.</figcaption>
+                        </figure>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">4</div>
+                    <div class="step-body">
+                      <h4>Autorizza MyStrow nel firewall</h4>
+                      <p>Alla prima trasmissione Windows mostra una richiesta di autorizzazione&nbsp;: spunta <strong>Reti private</strong> e conferma. Art-Net esce in UDP sulla porta <code>6454</code>&nbsp;; se rifiuti, la richiesta non ricompare più e il nodo resta muto.</p>
+                      <div class="note">Hai già rifiutato per errore&nbsp;? <strong>Windows Defender Firewall ▸ Consenti app</strong> ▸ spunta MyStrow per le reti private.</div>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">5</div>
+                    <div class="step-body">
+                      <h4>Connetti, poi instrada le uscite</h4>
+                      <p>Scheda <strong>🌐 Uscita Node</strong>&nbsp;: lo stato diventa verde appena il box risponde, poi fai clic su <strong>🔌 Connetti</strong>. Nella tabella <strong>Instradamento delle uscite</strong> indica quale universo va su quale presa fisica (vedi <a href="#univers">Universi e instradamento</a>).</p>
+                      <div class="note ok"><strong>Verifica rapida&nbsp;:</strong> <span class="path">Connessione ▸ 🩺 Diagnostica ▸ 🌐 Test RJ45 (rete / Node Art-Net)</span> controlla la scheda di rete, il ping e la risposta Art-Net del nodo.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="callout">
+                  <p><strong>Wi-Fi&nbsp;: evitalo.</strong> Art-Net sopporta male la perdita di pacchetti e la latenza variabile di una rete senza fili: le luci «scattano». Cavo per il nodo, Wi-Fi per il tablet di controllo.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- B. NODE + MACOS -->
+            <article class="proc" id="node-macos" data-iface="node" data-os="macos">
+              <div class="proc-head">
+                <h3>Nodo Art-Net</h3>
+                <span class="proc-chip">macOS</span>
+                <button type="button" class="proc-reset">Cambia hardware</button>
+              </div>
+              <div class="proc-body">
+                <div class="step-list">
+                  <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-body">
+                      <h4>Collega i due cavi</h4>
+                      <p>Un <strong>RJ45 diretto tra il Mac e il nodo</strong>, e l'alimentazione (USB-B o USB-C a seconda del modello). Senza porta Ethernet, usa un adattatore USB-C → Ethernet&nbsp;: compare come una scheda di rete a tutti gli effetti.</p>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-body">
+                      <h4>Configura il nodo con il suo programma</h4>
+                      <p>Per i nodi ElectroConcept, con il box collegato e alimentato, apri <a href="https://dmx-tools.electroconcept.fr" target="_blank" rel="noopener noreferrer">dmx-tools.electroconcept.fr</a> (Safari o Chrome) e inserisci&nbsp;:</p>
+                      <dl class="kv">
+                        <dt>DMX Parameters</dt><dd>DMX Mode: OUT · Universe OUT: 0 · Universe IN: 1 · OUT Mode: Fixed · FPS Fixed: 40</dd>
+                        <dt>Network Parameters</dt><dd>Node IP: 2.0.0.15 · DHCP IP: 2.0.0.2 · Netmask: 255.0.0.0</dd>
+                      </dl>
+                      <p>Conferma, poi <strong>scollega e ricollega l'USB</strong>. 2.0.0.15 è l'indirizzo a cui MyStrow punta di default. Su un altro nodo cambiano i nomi ma non i valori&nbsp;: Art-Net, OUT, universo 0, 2.0.0.15 / 255.0.0.0.</p>
+                      <div class="shot-row">
+                        <figure class="shot">
+                          <img src="../dmx-parameters-dmxtools.webp" alt="Scheda DMX Parameters di DMX TOOLS ElectroConcept" width="401" height="538" loading="lazy">
+                          <figcaption>Scheda <strong>DMX Parameters</strong>.</figcaption>
+                        </figure>
+                        <figure class="shot">
+                          <img src="../network-parameters-dmxtools.webp" alt="Scheda Network Parameters di DMX TOOLS ElectroConcept" width="384" height="379" loading="lazy">
+                          <figcaption>Scheda <strong>Network Parameters</strong>.</figcaption>
+                        </figure>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-body">
+                      <h4>Imposta a mano l'IP del Mac</h4>
+                      <p><span class="path">Impostazioni di Sistema ▸ Rete</span> ▸ seleziona l'interfaccia <strong>Ethernet</strong> (o l'adattatore USB-C) ▸ <strong>Dettagli…</strong> ▸ scheda <strong>TCP/IP</strong> ▸ <em>Configura IPv4</em>&nbsp;: <strong>Manualmente</strong>.</p>
+                      <dl class="kv">
+                        <dt>Indirizzo IP</dt><dd>2.0.0.1</dd>
+                        <dt>Maschera di sottorete</dt><dd>255.0.0.0</dd>
+                        <dt>Router</dt><dd>(lascia vuoto)</dd>
+                      </dl>
+                      <p>Poi <strong>OK</strong> ▸ <strong>Applica</strong>. In MyStrow, il pulsante <strong>📂 Apri le connessioni di rete</strong> della procedura guidata ti porta direttamente a quel pannello.</p>
+                      <div class="note warn"><strong>Su Mac non c'è configurazione automatica.</strong> Il pulsante «Configura automaticamente» della procedura guidata usa comandi di Windows&nbsp;: su macOS conta l'inserimento manuale qui sopra.</div>
+                      <div class="note">Il Mac può restare collegato al Wi-Fi per internet&nbsp;: il traffico verso 2.0.0.15 uscirà dalla porta Ethernet, che porta lo schema di indirizzi 2.x.</div>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">4</div>
+                    <div class="step-body">
+                      <h4>Autorizza MyStrow sulla rete locale</h4>
+                      <p><span class="path">Impostazioni di Sistema ▸ Privacy e sicurezza ▸ Rete locale</span> ▸ attiva <strong>MyStrow</strong>. macOS pone la domanda al primo avvio&nbsp;; se è stata rifiutata, si corregge qui.</p>
+                      <div class="note warn"><strong>Trappola n. 1 su Mac.</strong> Senza questa autorizzazione macOS blocca Art-Net <strong>in silenzio</strong>&nbsp;: nessun errore, nessun messaggio - il nodo semplicemente non risponde mai e l'uscita resta morta. Dopo averla attivata, chiudi e riapri MyStrow.</div>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">5</div>
+                    <div class="step-body">
+                      <h4>Connetti, poi instrada le uscite</h4>
+                      <p><span class="path">Connessione ▸ 🌐 Uscita DMX ▸ ⚙️ Configura l'uscita</span>, scheda <strong>🌐 Uscita Node</strong>&nbsp;: stato verde, poi <strong>🔌 Connetti</strong>. Poi imposta la tabella <strong>Instradamento delle uscite</strong> (vedi <a href="#univers">Universi e instradamento</a>).</p>
+                      <div class="note ok"><strong>Verifica rapida&nbsp;:</strong> <span class="path">Connessione ▸ 🩺 Diagnostica ▸ 🌐 Test RJ45 (rete / Node Art-Net)</span>.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="callout">
+                  <p><strong>Wi-Fi&nbsp;: evitalo</strong> per il nodo: perdita di pacchetti e latenza variabile fanno «scattare» le luci. Cavo per il DMX, Wi-Fi per il tablet di controllo.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- C. PRO + WINDOWS -->
+
+            <!-- A-bis. USB NODE + WINDOWS -->
+            <article class="proc" id="usbnode-windows" data-iface="usbnode" data-os="windows">
+              <div class="proc-head">
+                <h3>USB NODE DMX</h3>
+                <span class="proc-chip">Windows</span>
+                <button type="button" class="proc-reset">Cambia hardware</button>
+              </div>
+              <div class="proc-body">
+                <div class="callout">
+                  <p><strong>Questo box non è un nodo come gli altri.</strong> Non ha né presa RJ45 né alimentazione separata&nbsp;: un solo cavo USB porta alimentazione e rete. Windows lo vede come una <strong>scheda di rete aggiuntiva</strong>, ed è il box stesso a dare l'indirizzo IP al tuo computer. Quindi <strong>nessun indirizzo da digitare</strong> sul PC.</p>
+                </div>
+                <div class="step-list">
+                  <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-body">
+                      <h4>Collega il cavo USB, poi aspetta</h4>
+                      <p>Un solo cavo, dal PC al box. Windows deve poi installare la scheda di rete che contiene&nbsp;: conta <strong>una decina di secondi</strong>, a volte di più al primissimo collegamento.</p>
+                      <div class="note">Compare con un nome che dipende dal driver usato - «&nbsp;<strong>Electroconcept USB Node</strong>&nbsp;» o «&nbsp;<strong>UsbNcm Host Device</strong>&nbsp;». È normale, entrambi indicano il tuo box.</div>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-body">
+                      <h4>Configura il nodo in DMX TOOLS</h4>
+                      <p>Con il box collegato, apri <a href="https://dmx-tools.electroconcept.fr" target="_blank" rel="noopener noreferrer">dmx-tools.electroconcept.fr</a> e inserisci&nbsp;:</p>
+                      <dl class="kv">
+                        <dt>DMX Parameters</dt><dd>DMX Mode: OUT · Universe OUT: 0 · Universe IN: 1 · OUT Mode: Fixed · FPS Fixed: 40</dd>
+                        <dt>Network Parameters</dt><dd>Node IP: 2.0.0.15 · DHCP IP: 2.0.0.2 · Netmask: 255.0.0.0</dd>
+                      </dl>
+                      <p>Conferma, poi <strong>scollega e ricollega l'USB</strong>. Il box esce di fabbrica su <strong>2.0.0.1</strong>&nbsp;; MyStrow invece parla a <strong>2.0.0.15</strong>. È tutto il senso di questo passaggio.</p>
+                      <div class="shot-row">
+                        <figure class="shot">
+                          <img src="../dmx-parameters-dmxtools.webp" alt="Scheda DMX Parameters in DMX TOOLS ElectroConcept" width="401" height="538" loading="lazy">
+                          <figcaption>Scheda <strong>DMX Parameters</strong>.</figcaption>
+                        </figure>
+                        <figure class="shot">
+                          <img src="../network-parameters-dmxtools.webp" alt="Scheda Network Parameters in DMX TOOLS ElectroConcept" width="384" height="379" loading="lazy">
+                          <figcaption>Scheda <strong>Network Parameters</strong>.</figcaption>
+                        </figure>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-body">
+                      <h4>Non toccare la scheda di rete</h4>
+                      <p>A differenza di un nodo RJ45, <strong>qui non c'è nulla da configurare</strong>&nbsp;: è il box ad assegnare un indirizzo al tuo PC (2.0.0.2), ed è già quello giusto. Lascia la scheda su «&nbsp;Ottieni automaticamente un indirizzo IP&nbsp;».</p>
+                      <div class="note warn"><strong>Non lanciare «&nbsp;Configura automaticamente&nbsp;» prima del passaggio 2.</strong> Quella procedura assegna <strong>2.0.0.1</strong> al tuo PC, cioè l'indirizzo di fabbrica del box. Finché il nodo non è passato a 2.0.0.15, entrambi rivendicano lo stesso indirizzo e Windows potrebbe disattivare la scheda. Dopo il passaggio 2 non c'è più conflitto&nbsp;: la procedura torna innocua, semplicemente inutile.</div>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">4</div>
+                    <div class="step-body">
+                      <h4>Autorizza MyStrow nel firewall</h4>
+                      <p>Alla prima trasmissione Windows mostra una richiesta di autorizzazione&nbsp;: spunta <strong>Reti private</strong> e conferma. Art-Net esce in UDP sulla porta <code>6454</code>&nbsp;; una volta rifiutata, la richiesta non ricompare e il nodo resta muto.</p>
+                      <div class="note">Hai già rifiutato per errore&nbsp;? <strong>Windows Defender Firewall ▸ Consenti app</strong> ▸ spunta MyStrow per le reti private.</div>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">5</div>
+                    <div class="step-body">
+                      <h4>Connetti</h4>
+                      <p>In MyStrow&nbsp;: <span class="path">Connessione ▸ 🌐 Uscita DMX ▸ ⚙️ Configura l'uscita</span>, scheda <strong>🌐 Uscita Node</strong>. Lo stato diventa verde appena il box risponde, poi fai clic su <strong>🔌 Connetti</strong>.</p>
+                      <div class="note ok"><strong>La spia DMX del box</strong> è il tuo miglior testimone&nbsp;: si accende solo quando i dati arrivano davvero. Spenta mentre MyStrow dice «&nbsp;connesso&nbsp;» significa che i frame vanno all'indirizzo sbagliato: torna al passaggio 2.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="callout">
+                  <p><strong>Una sola presa DMX.</strong> Questo modello ha una sola uscita fisica e trasmette solo l'universo 1. La tabella di instradamento di MyStrow ti permette comunque di scegliere <em>quale</em> universo va lì, ma uno alla volta&nbsp;: se i tuoi proiettori sono nel patch sull'universo 2, 3 o 4, imposta <strong>DMX 1 ← Universo 2</strong> (vedi <a href="#univers">Universi e instradamento</a>) oppure rifai il patch sull'universo 1.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- B-bis. USB NODE + MACOS -->
+            <article class="proc" id="usbnode-macos" data-iface="usbnode" data-os="macos">
+              <div class="proc-head">
+                <h3>USB NODE DMX</h3>
+                <span class="proc-chip">macOS</span>
+                <button type="button" class="proc-reset">Cambia hardware</button>
+              </div>
+              <div class="proc-body">
+                <div class="callout">
+                  <p><strong>È il box più semplice su Mac.</strong> Un solo cavo USB porta alimentazione e rete. macOS lo vede come un'<strong>interfaccia di rete aggiuntiva</strong>, ed è il box stesso a darle l'indirizzo&nbsp;: a differenza di un nodo RJ45, <strong>nessun indirizzo da digitare</strong> nelle impostazioni di Rete.</p>
+                </div>
+                <div class="step-list">
+                  <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-body">
+                      <h4>Collega il cavo USB, poi aspetta</h4>
+                      <p>Un solo cavo, dal Mac al box. Conta <strong>una decina di secondi</strong> prima che l'interfaccia compaia in <span class="path">Impostazioni di Sistema ▸ Rete</span>.</p>
+                      <div class="note">Su un Mac recente (solo USB-C), usa un adattatore <strong>alimentato</strong> o una porta diretta&nbsp;: questo box prende l'alimentazione dall'USB, e un hub passivo sovraccarico lo farà staccare in pieno show.</div>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-body">
+                      <h4>Configura il nodo in DMX TOOLS</h4>
+                      <p>Con il box collegato, apri <a href="https://dmx-tools.electroconcept.fr" target="_blank" rel="noopener noreferrer">dmx-tools.electroconcept.fr</a> e inserisci&nbsp;:</p>
+                      <dl class="kv">
+                        <dt>DMX Parameters</dt><dd>DMX Mode: OUT · Universe OUT: 0 · Universe IN: 1 · OUT Mode: Fixed · FPS Fixed: 40</dd>
+                        <dt>Network Parameters</dt><dd>Node IP: 2.0.0.15 · DHCP IP: 2.0.0.2 · Netmask: 255.0.0.0</dd>
+                      </dl>
+                      <p>Conferma, poi <strong>scollega e ricollega l'USB</strong>. Il box esce su <strong>2.0.0.1</strong>, e MyStrow parla a <strong>2.0.0.15</strong>.</p>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-body">
+                      <h4>Lascia l'interfaccia in automatico</h4>
+                      <p>In <span class="path">Impostazioni di Sistema ▸ Rete</span>, l'interfaccia del box deve restare su <strong>«&nbsp;Usando DHCP&nbsp;»</strong>. Prende l'indirizzo 2.0.0.2 che le dà il box&nbsp;: è quello giusto, non forzarla in manuale.</p>
+                      <div class="note">Il Mac può restare sul Wi-Fi per internet&nbsp;: il traffico verso 2.0.0.15 uscirà dall'interfaccia del box, che porta lo schema di indirizzi 2.x.</div>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">4</div>
+                    <div class="step-body">
+                      <h4>Connetti</h4>
+                      <p>In MyStrow&nbsp;: <span class="path">Connessione ▸ 🌐 Uscita DMX ▸ ⚙️ Configura l'uscita</span>, scheda <strong>🌐 Uscita Node</strong>. Lo stato diventa verde appena il box risponde, poi <strong>🔌 Connetti</strong>. macOS può chiedere l'autorizzazione ad accettare connessioni in entrata&nbsp;: accetta.</p>
+                      <div class="note ok"><strong>La spia DMX del box</strong> si accende solo quando i dati arrivano davvero. Spenta mentre MyStrow dice «&nbsp;connesso&nbsp;»: torna al passaggio 2.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="callout">
+                  <p><strong>Una sola presa DMX.</strong> Questo modello ha una sola uscita fisica e trasmette solo l'universo 1. Se i tuoi proiettori sono nel patch sull'universo 2, 3 o 4, imposta <strong>DMX 1 ← Universo 2</strong> nella tabella di instradamento (vedi <a href="#univers">Universi e instradamento</a>) oppure rifai il patch sull'universo 1.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="proc" id="pro-windows" data-iface="pro" data-os="windows">
+              <div class="proc-head">
+                <h3>Interfaccia USB «Pro» (ENTTEC DMX USB Pro, Eurolite MK2)</h3>
+                <span class="proc-chip">Windows</span>
+                <button type="button" class="proc-reset">Cambia hardware</button>
+              </div>
+              <div class="proc-body">
+                <div class="step-list">
+                  <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-body">
+                      <h4>Collegala prima di aprire la finestra</h4>
+                      <p>In una <strong>porta USB diretta del PC</strong>, meglio se sul retro in un tower&nbsp;; evita gli hub non alimentati. Collegala prima di aprire la finestra dell'uscita DMX, così la porta è già nell'elenco.</p>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-body">
+                      <h4>Controlla il driver</h4>
+                      <p>Questi box usano un chip FTDI&nbsp;: nella grande maggioranza dei casi Windows installa da solo il driver. Per controllare&nbsp;: <span class="path">Gestione dispositivi ▸ Porte (COM e LPT)</span> - dovresti vedere una riga come <code>USB Serial Port (COM4)</code>.</p>
+                      <p>Non compare nulla, o c'è un punto esclamativo giallo&nbsp;? Installa il driver <strong>FTDI VCP</strong> (ftdichip.com) o quello del produttore, poi ricollega il box.</p>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-body">
+                      <h4>Seleziona e connetti</h4>
+                      <p><span class="path">Connessione ▸ 🌐 Uscita DMX ▸ ⚙️ Configura l'uscita</span>, scheda <strong>🔌 Uscita DMX USB</strong>&nbsp;:</p>
+                      <ul>
+                        <li><strong>Interfaccia</strong>&nbsp;: «ENTTEC DMX USB Pro» o «Eurolite USB-DMX512 PRO (MK2)».</li>
+                        <li><strong>Porta COM</strong>&nbsp;: quella dell'interfaccia - i chip FTDI sono segnati con una <strong>★</strong>. Il pulsante <strong>↺</strong> rilancia il rilevamento.</li>
+                        <li><strong>🔌 Connetti</strong>&nbsp;: è questo pulsante, e solo questo, che commuta davvero l'uscita del software. Aprire la scheda non basta.</li>
+                      </ul>
+                      <div class="note">Nulla da scegliere per il protocollo&nbsp;: MyStrow parla a questi box con un protocollo a pacchetti, e il microcontrollore interno costruisce i frame DMX. È ciò che li rende così stabili.</div>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">4</div>
+                    <div class="step-body">
+                      <h4>Verifica</h4>
+                      <p>Il <strong>LED del box diventa verde</strong> quando l'uscita è attiva. Per andare oltre&nbsp;: <span class="path">Connessione ▸ 🩺 Diagnostica ▸ 🔌 Test USB (interfaccia DMX)</span> - la procedura propone <strong>▶ Avvia la diagnostica</strong> (porta, driver, trasmissione reale) e <strong>💡 Test 100%</strong>, che manda il massimo su tutti i canali.</p>
+                      <div class="note warn"><strong>Un solo software alla volta sul box.</strong> Un programma del produttore o un'altra applicazione luci che occupa la porta rende l'uscita instabile (sfarfallio, «porta non aperta»). Chiudi tutto il resto prima di connetterti.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- D. PRO + MACOS -->
+            <article class="proc" id="pro-macos" data-iface="pro" data-os="macos">
+              <div class="proc-head">
+                <h3>Interfaccia USB «Pro» (ENTTEC DMX USB Pro, Eurolite MK2)</h3>
+                <span class="proc-chip">macOS</span>
+                <button type="button" class="proc-reset">Cambia hardware</button>
+              </div>
+              <div class="proc-body">
+                <div class="note ok" style="margin:0 0 22px;"><strong>È la soluzione più affidabile su Mac.</strong> Il box genera da solo il segnale DMX&nbsp;: l'uscita non dipende né dal carico della macchina né dai driver installati.</div>
+                <div class="step-list">
+                  <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-body">
+                      <h4>Collegala prima di aprire la finestra</h4>
+                      <p>In una porta USB diretta (o un adattatore USB-C di buona qualità). Collegala prima di aprire la finestra dell'uscita DMX.</p>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-body">
+                      <h4>Non installare nessun driver</h4>
+                      <p>macOS include il proprio driver FTDI. Il box compare da solo come <code>/dev/cu.usbserial-XXXXXXXX</code>.</p>
+                      <div class="note warn"><strong>Non aggiungere sopra il driver VCP di FTDI&nbsp;:</strong> duplica le porte e rende ambigua la selezione. Se l'hai già installato, disinstallalo prima di cercare il problema.</div>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-body">
+                      <h4>Seleziona e connetti</h4>
+                      <p><span class="path">Connessione ▸ 🌐 Uscita DMX ▸ ⚙️ Configura l'uscita</span>, scheda <strong>🔌 Uscita DMX USB</strong>&nbsp;:</p>
+                      <ul>
+                        <li><strong>Interfaccia</strong>&nbsp;: «ENTTEC DMX USB Pro» o «Eurolite USB-DMX512 PRO (MK2)».</li>
+                        <li><strong>Porta COM</strong>&nbsp;: la voce <code>/dev/cu.usbserial-…</code> (segnata <strong>★</strong> per i chip FTDI). Il pulsante <strong>↺</strong> rilancia il rilevamento. L'etichetta «Porta COM» viene da Windows&nbsp;; su Mac indica proprio le porte chiamate <code>cu.*</code>.</li>
+                        <li><strong>🔌 Connetti</strong> - è il pulsante che commuta davvero l'uscita.</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">4</div>
+                    <div class="step-body">
+                      <h4>Verifica</h4>
+                      <p>Il <strong>LED del box diventa verde</strong>. Per un test completo&nbsp;: <span class="path">Connessione ▸ 🩺 Diagnostica ▸ 🔌 Test USB (interfaccia DMX)</span> ▸ <strong>▶ Avvia la diagnostica</strong>, poi <strong>💡 Test 100%</strong>.</p>
+                      <div class="note warn"><strong>Un solo software alla volta sul box</strong>&nbsp;: chiudi ogni altra applicazione luci o programma del produttore prima di connetterti.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- E. OPEN + WINDOWS -->
+            <article class="proc" id="open-windows" data-iface="open" data-os="windows">
+              <div class="proc-head">
+                <h3>Adattatore USB «aperto» (Open DMX, OPTO OPEN DMX, UltraDMX Micro, cloni FTDI)</h3>
+                <span class="proc-chip">Windows</span>
+                <button type="button" class="proc-reset">Cambia hardware</button>
+              </div>
+              <div class="proc-body">
+                <div class="step-list">
+                  <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-body">
+                      <h4>Chiudi tutto ciò che occupa il chip</h4>
+                      <p>Programma del produttore, un'altra applicazione luci, una seconda istanza di MyStrow&nbsp;: un solo programma può aprire il box. Se sono due, l'uscita diventa instabile.</p>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-body">
+                      <h4>Seleziona e connetti</h4>
+                      <p><span class="path">Connessione ▸ 🌐 Uscita DMX ▸ ⚙️ Configura l'uscita</span>, scheda <strong>🔌 Uscita DMX USB</strong>&nbsp;:</p>
+                      <ul>
+                        <li><strong>Interfaccia</strong>&nbsp;: «ENTTEC Open DMX USB», «OPTO OPEN DMX (ElectroConcept)», «DMXKing UltraDMX Micro», o «Altra interfaccia USB-DMX» per tutti i cloni FTDI.</li>
+                        <li><strong>Porta COM</strong>&nbsp;: i chip FTDI sono segnati con una <strong>★</strong>. Il pulsante <strong>↺</strong> rifà la scansione.</li>
+                        <li><strong>🔌 Connetti</strong>.</li>
+                      </ul>
+                      <div class="note">Una volta connesso, la porta COM può <strong>sparire dall'elenco</strong>&nbsp;: è normale, il chip è riservato all'accesso diretto. Ricompare quando ti disconnetti.</div>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-body">
+                      <h4>Box muto anche se è tutto verde&nbsp;? Il test RTS/DTR</h4>
+                      <p><span class="path">Connessione ▸ 🩺 Diagnostica ▸ 🔌 Test USB (interfaccia DMX)</span> ▸ <strong>🔌 Test RTS/DTR</strong>.</p>
+                      <p>Su questi adattatori, il pin che <em>abilita</em> la trasmissione RS485 è a volte collegato alle linee di controllo RTS o DTR - e queste sono attive di default all'apertura della porta, il che lascia l'uscita completamente muta, senza errori. Il test prova le quattro combinazioni, ti chiede quale accende i proiettori, e l'impostazione viene memorizzata.</p>
+                      <div class="note ok">Prima, fai i controlli abituali&nbsp;: <strong>💡 Test 100%</strong> per mandare il massimo, con master e fader alzati, e una terminazione da 120&nbsp;Ω a fine linea.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- F. OPEN + MACOS -->
+            <article class="proc" id="open-macos" data-iface="open" data-os="macos">
+              <div class="proc-head">
+                <h3>Adattatore USB «aperto» (Open DMX, OPTO OPEN DMX, UltraDMX Micro, cloni FTDI)</h3>
+                <span class="proc-chip">macOS</span>
+                <button type="button" class="proc-reset">Cambia hardware</button>
+              </div>
+              <div class="proc-body">
+                <div class="step-list">
+                  <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-body">
+                      <h4>Collega, non installare nulla</h4>
+                      <p>Porta USB diretta (o un adattatore USB-C di qualità). macOS include il suo driver FTDI&nbsp;: il box compare come <code>/dev/cu.usbserial-XXXXXXXX</code>.</p>
+                      <div class="note warn"><strong>Non installare il driver VCP di FTDI sopra quello di Apple</strong>&nbsp;: crea porte duplicate e confonde la selezione.</div>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-body">
+                      <h4>Cosa fa MyStrow su Mac</h4>
+                      <p>Su macOS l'accesso diretto al chip (D2XX) non è disponibile&nbsp;: MyStrow passa dalla porta seriale e genera il segnale di sincronizzazione DMX cambiando la velocità di trasmissione. È il metodo che funziona davvero su Mac - il comando di break standard lì riesce senza errori ma non produce alcun segnale elettrico valido, il che ti dà un box perfettamente muto e un software perfettamente verde.</p>
+                      <div class="note">Nulla da regolare&nbsp;: è automatico. Ricorda solo che con questo tipo di box <strong>la frequenza dei frame dipende dalla macchina</strong>: per il live, un'interfaccia Pro resta più sicura.</div>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-body">
+                      <h4>Seleziona e connetti</h4>
+                      <p><span class="path">Connessione ▸ 🌐 Uscita DMX ▸ ⚙️ Configura l'uscita</span>, scheda <strong>🔌 Uscita DMX USB</strong>&nbsp;:</p>
+                      <ul>
+                        <li><strong>Interfaccia</strong>&nbsp;: «ENTTEC Open DMX USB», «OPTO OPEN DMX (ElectroConcept)», «DMXKing UltraDMX Micro» o «Altra interfaccia USB-DMX».</li>
+                        <li><strong>Porta COM</strong>&nbsp;: il <code>/dev/cu.usbserial-…</code>, segnato <strong>★</strong>. Il pulsante <strong>↺</strong> rifà la scansione.</li>
+                        <li><strong>🔌 Connetti</strong>.</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">4</div>
+                    <div class="step-body">
+                      <h4>Box muto anche se è tutto verde&nbsp;? Il test RTS/DTR</h4>
+                      <p><span class="path">Connessione ▸ 🩺 Diagnostica ▸ 🔌 Test USB (interfaccia DMX)</span> ▸ <strong>🔌 Test RTS/DTR</strong>.</p>
+                      <p>Il pin che abilita la trasmissione RS485 è a volte collegato alle linee RTS o DTR, attive di default all'apertura della porta&nbsp;: uscita muta, nessun errore. Il test prova le quattro combinazioni e memorizza quella che accende i tuoi proiettori.</p>
+                      <div class="note ok">Prima&nbsp;: <strong>💡 Test 100%</strong>, master e fader alzati, terminazione da 120&nbsp;Ω a fine linea.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div><!-- /#procs -->
+
+        </section>
+
+        <!-- 2. UNIVERS -->
+        <section id="univers" class="doc-section">
+          <div class="section-tag">Più uscite</div>
+          <h2><span class="h2-num">02</span> Universi e instradamento delle uscite</h2>
+          <div class="prose">
+            <p>Un universo = 512 canali = una linea XLR. Oltre - tipicamente quando aggiungi teste mobili - devi distribuire i proiettori su più universi, quindi serve un nodo con più uscite.</p>
+            <p>Con il nodo connesso, la finestra dell'uscita DMX mostra la tabella <strong>Instradamento delle uscite</strong>&nbsp;: per ogni presa fisica del box (da DMX&nbsp;1 a DMX&nbsp;4) scegli <strong>quale universo</strong> viene inviato, oppure <strong>Disattivato</strong>.</p>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Scenario</th><th>Impostazione</th><th>Risultato</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Installazione standard</td>
+                  <td>DMX&nbsp;1 ← Universo&nbsp;1, DMX&nbsp;2 ← Universo&nbsp;2, e così via.</td>
+                  <td>Ogni uscita porta il suo universo.</td>
+                </tr>
+                <tr>
+                  <td>Raddoppiare una linea (specchio)</td>
+                  <td>Due uscite sullo <strong>stesso</strong> universo</td>
+                  <td>Lo stesso segnale esce da due prese&nbsp;: i due lati del palco senza splitter.</td>
+                </tr>
+                <tr>
+                  <td>Isolare una linea durante il montaggio</td>
+                  <td>L'uscita impostata su <strong>Disattivato</strong></td>
+                  <td>La presa smette di inviare, le altre continuano.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="shot" style="max-width:478px;">
+            <img src="../aiguillage-sorties-node-mystrow.webp" alt="Tabella di instradamento delle uscite DMX di un nodo in MyStrow" width="478" height="210" loading="lazy">
+            <figcaption>Ogni presa fisica del nodo riceve l'universo che scegli, oppure niente.</figcaption>
+          </figure>
+
+          <div class="callout">
+            <p><strong>Comanda il patch.</strong> L'instradamento non cambia l'indirizzamento&nbsp;: è nel patch che ogni proiettore riceve il suo universo e il suo indirizzo iniziale. Due apparecchi i cui intervalli si sovrappongono reagiranno insieme in ogni caso - la funzione <strong>⚡ Indirizzamento automatico</strong> del patch lo risolve in un clic.</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section class="section-bg">
+    <div class="wrap">
+      <div class="cta-block" style="padding:16px 0 8px;">
+        <h2>Hardware pronto&nbsp;?</h2>
+        <p>Passa al seguito&nbsp;: il patch dei proiettori, poi la programmazione delle prime sequenze.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+          <a href="download" class="btn-primary">Scarica MyStrow ↓</a>
+          <a href="index.html#pricing" class="btn-outline">Vedi le interfacce compatibili →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTICLES LIES -->
+  <section class="section">
+    <div class="wrap-wide">
+      <div class="section-tag">Per approfondire</div>
+      <h2>Articoli correlati</h2>
+      <div class="related-grid">
+        <a href="importer-fixture-dmx-mystrow" class="related-card">
+          <div class="rc-tag">Guida pratica</div>
+          <h3>Importare una fixture DMX</h3>
+          <p>Oltre 5.000 profili integrati, e importazione XML (GrandMA, QLC+) se il tuo manca.</p>
+        </a>
+        <a href="patcher-programmer-lyres-mystrow" class="related-card">
+          <div class="rc-tag">Teste mobili</div>
+          <h3>Patch e programmazione delle teste mobili</h3>
+          <p>Indirizzamento, pan/tilt, posizioni salvate&nbsp;: il passo logico successivo una volta cablato il DMX.</p>
+        </a>
+        <a href="shop" class="related-card">
+          <div class="rc-tag">Hardware</div>
+          <h3>Controller AKAI APC mini</h3>
+          <p>Controlla le luci a mano con la griglia di pad e i fader dell'APC mini.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-main">
+    <a href="./" class="footer-logo">MY<em>STROW</em></a>
+    <nav class="footer-links" aria-label="Piè di pagina"><a href="download">Download</a><a href="whats-new">Novità</a><a href="/activate?lang=en">Attiva un prodotto</a><a href="#pricing">Prezzi</a><a href="terms">Condizioni di vendita</a><a href="legal-notice">Note legali</a><a href="privacy">Privacy</a><a href="contact">Contatti</a></nav>
+    <div class="footer-nl">
+      <form class="nl-form" onsubmit="handleNewsletter(event)">
+        <input type="email" id="nl-email" placeholder="Il tuo indirizzo email" required>
+        <button type="submit">Iscriviti</button>
+      </form>
+      <div class="nl-msg" id="nl-msg"></div>
+    </div>
+  </div>
+  <div style="display:flex;gap:20px;align-items:center;justify-content:center;padding:10px 0;">
+    <a href="https://www.instagram.com/niko_mystrow_dmx/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="color:#888;display:flex;align-items:center;gap:7px;font-size:12px;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:color .18s" onmouseover="this.style.color='#E1306C'" onmouseout="this.style.color='#888'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg> Instagram</a>
+    <a href="https://www.tiktok.com/@niko_mystrow" target="_blank" rel="noopener noreferrer" aria-label="TikTok" style="color:#888;display:flex;align-items:center;gap:7px;font-size:12px;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:color .18s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#888'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.2 8.2 0 004.79 1.53V6.75a4.85 4.85 0 01-1.02-.06z"/></svg> TikTok</a>
+  </div>
+  <div class="footer-copy">© 2026 MyStrow · Tutti i diritti riservati</div>
+</footer>
+
+<script>
+function handleNewsletter(e) {
+  e.preventDefault();
+  var email = document.getElementById('nl-email').value;
+  if (!email) return;
+  var btn = e.target.querySelector('button');
+  var msg = document.getElementById('nl-msg');
+  btn.disabled = true;
+  btn.style.opacity = '0.6';
+  fetch('https://us-central1-mystrow-907be.cloudfunctions.net/subscribe_newsletter', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: email, lang: 'en' })
+  }).then(function(r) {
+    if (r.ok || r.status === 204) { msg.textContent = '✓ Benvenuto!'; msg.className = 'nl-msg ok'; }
+    else { msg.textContent = 'Si è verificato un errore.'; msg.className = 'nl-msg err'; btn.disabled = false; btn.style.opacity = ''; }
+  }).catch(function() { msg.textContent = 'Si è verificato un errore.'; msg.className = 'nl-msg err'; btn.disabled = false; btn.style.opacity = ''; });
+}
+
+/* ── Configurateur : modèle du boîtier × système → procédure ────────────
+   Les 6 procédures sont dans le HTML (indexables, et lisibles sans JS) ;
+   ce script se contente de n'en afficher qu'une. Le choix est mémorisé et
+   reflété dans l'URL : #node-macos, #pro-windows… donnent un lien direct.
+   Plusieurs modèles pointent vers la même famille (iface) : on retient en
+   plus le modèle choisi, pour cocher la bonne vignette et la rappeler en
+   tête de la procédure. */
+(function () {
+  var procs = [].slice.call(document.querySelectorAll('.proc'));
+  if (!procs.length) return;
+
+  var empty  = document.getElementById('proc-empty');
+  var ifaceBtns = [].slice.call(document.querySelectorAll('.pick[data-iface]'));
+  var osBtns    = [].slice.call(document.querySelectorAll('.pick[data-os]'));
+  var stepOs = document.getElementById('wiz-os');
+  var IFACES = ['node', 'usbnode', 'pro', 'open'];
+  var OSES   = ['windows', 'macos'];
+  var STORE  = 'mystrow-dmx-setup';
+
+  var iface = '', os = '', model = '';
+
+  function markOf(id) {
+    for (var i = 0; i < ifaceBtns.length; i++) {
+      if (ifaceBtns[i].dataset.model === id) return ifaceBtns[i].dataset.mark || '';
+    }
+    return '';
+  }
+
+  /* Rappelle en tête de procédure le boîtier annoncé par l'utilisateur. */
+  function stampModel(proc) {
+    var head = proc.querySelector('.proc-head');
+    if (!head) return;
+    var chip = head.querySelector('.proc-model');
+    var mark = markOf(model);
+    if (!mark) { if (chip) chip.remove(); return; }
+    if (!chip) {
+      chip = document.createElement('span');
+      chip.className = 'proc-model';
+      var reset = head.querySelector('.proc-reset');
+      head.insertBefore(chip, reset || null);
+    }
+    chip.innerHTML = 'Il tuo box: <b></b>';
+    chip.querySelector('b').textContent = mark;
+  }
+
+  function paint(scroll) {
+    ifaceBtns.forEach(function (b) {
+      b.setAttribute('aria-checked', (model && b.dataset.model === model) ? 'true' : 'false');
+    });
+    osBtns.forEach(function (b) {
+      b.setAttribute('aria-checked', b.dataset.os === os ? 'true' : 'false');
+    });
+    stepOs.classList.toggle('is-locked', !iface);
+
+    var target = (iface && os) ? iface + '-' + os : null;
+    procs.forEach(function (p) { p.hidden = (p.id !== target); });
+    empty.hidden = !!target;
+
+    /* Aiguillage des sorties : un node uniquement. Une interface USB n'a qu'une
+       seule prise DMX et le tableau n'existe pas dans le logiciel : l'afficher
+       a un utilisateur qui vient de cocher "USB" ne fait que semer le doute. */
+    var uni = document.getElementById('univers');
+    var uniToc = document.getElementById('toc-univers');
+    var showUni = (iface !== 'open' && iface !== 'pro');
+    if (uni) uni.hidden = !showUni;
+    if (uniToc) uniToc.hidden = !showUni;
+
+    if (target) {
+      var el = document.getElementById(target);
+      if (el) stampModel(el);
+      try {
+        localStorage.setItem(STORE, target + (model ? '|' + model : ''));
+        if (history.replaceState) history.replaceState(null, '', '#' + target);
+        else location.hash = target;
+      } catch (e) {}
+      if (scroll && el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function apply(key, scroll) {
+    if (!key) return false;
+    var bits = key.split('|');
+    var parts = bits[0].split('-');
+    if (IFACES.indexOf(parts[0]) < 0 || OSES.indexOf(parts[1]) < 0) return false;
+    iface = parts[0]; os = parts[1];
+    model = (bits[1] && markOf(bits[1])) ? bits[1] : '';
+    paint(scroll);
+    return true;
+  }
+
+  ifaceBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      iface = b.dataset.iface;
+      model = b.dataset.model || '';
+      paint(!!os);
+    });
+  });
+  osBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!iface) return;
+      os = b.dataset.os;
+      paint(true);
+    });
+  });
+  [].slice.call(document.querySelectorAll('.proc-reset')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      iface = ''; os = ''; model = '';
+      try { localStorage.removeItem(STORE); } catch (e) {}
+      paint(false);
+      document.getElementById('config').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  /* Devine le système, sans rien décider à la place de l'utilisateur :
+     la carte macOS/Windows est simplement pré-cochée. */
+  var guess = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? 'macos' : 'windows';
+
+  var fromHash = location.hash.replace('#', '');
+  var stored = '';
+  try { stored = localStorage.getItem(STORE) || ''; } catch (e) {}
+
+  if (!apply(fromHash, false) && !apply(stored, false)) {
+    os = guess;
+    paint(false);
+  }
+
+  window.addEventListener('hashchange', function () {
+    apply(location.hash.replace('#', ''), true);
+  });
+})();
+
+/* Sommaire : surligne la section en cours de lecture */
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.toc a'));
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  var visible = {};
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    var current = null;
+    Object.keys(byId).forEach(function (id) { if (visible[id] && !current) current = id; });
+    links.forEach(function (a) { a.classList.remove('is-active'); });
+    if (current) byId[current].classList.add('is-active');
+  }, { rootMargin: '-96px 0px -65% 0px' });
+  Object.keys(byId).forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) obs.observe(el);
+  });
+})();
+</script>
+<script src="../nav.js?v=12" defer></script>
+<script src="../mobile-nav.js?v=12"></script>
+<script src="/lang-suggest.js" defer></script>
+</body>
+</html>

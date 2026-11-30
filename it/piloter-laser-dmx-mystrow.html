@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Controllare un laser DMX con MyStrow - figure, posizioni, sicurezza | MyStrow</title>
+  <meta name="description" content="Come controllare un laser DMX con MyStrow: categoria Laser, accensione Off / DMX / Auto, scelta della figura, posizioni, effetti, Intervallo utile contro i movimenti automatici.">
+  <meta name="keywords" content="laser DMX, controllare laser DMX, software laser DMX, laser RGB DMX, Laserworld CS-1000, show laser DMX, MyStrow laser">
+  <link rel="canonical" href="https://mystrow.fr/it/piloter-laser-dmx-mystrow">
+
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="fr" href="https://mystrow.fr/piloter-laser-dmx-mystrow">
+  <link rel="alternate" hreflang="en" href="https://mystrow.fr/en/piloter-laser-dmx-mystrow">
+  <link rel="alternate" hreflang="de" href="https://mystrow.fr/de/piloter-laser-dmx-mystrow">
+  <link rel="alternate" hreflang="es" href="https://mystrow.fr/es/piloter-laser-dmx-mystrow">
+  <link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/piloter-laser-dmx-mystrow">
+  <link rel="alternate" hreflang="it" href="https://mystrow.fr/it/piloter-laser-dmx-mystrow">
+  <link rel="alternate" hreflang="x-default" href="https://mystrow.fr/piloter-laser-dmx-mystrow">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mystrow.fr/it/piloter-laser-dmx-mystrow">
+  <meta property="og:title" content="Controllare un laser DMX con MyStrow">
+  <meta property="og:description" content="Categoria Laser, figure con un clic, posizioni ed effetti come una testa mobile, e Intervallo utile per bloccare i movimenti automatici.">
+  <meta property="og:image" content="https://mystrow.fr/img-blog/laser-en.webp">
+  <meta property="og:site_name" content="MyStrow">
+  <meta property="og:locale" content="it_IT">
+  <meta property="article:published_time" content="2026-11-05">
+  <meta property="article:author" content="MyStrow">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Controllare un laser DMX con MyStrow">
+  <meta name="twitter:description" content="Categoria Laser, figure con un clic, posizioni ed effetti come una testa mobile, e Intervallo utile per bloccare i movimenti automatici.">
+  <meta name="twitter:image" content="https://mystrow.fr/img-blog/laser-en.webp">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- JSON-LD BlogPosting -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Controllare un laser DMX con MyStrow",
+  "description": "Come controllare un laser DMX con MyStrow: categoria Laser, accensione Off / DMX / Auto, scelta della figura, posizioni, effetti, Intervallo utile contro i movimenti automatici.",
+  "image": "https://mystrow.fr/img-blog/laser-en.webp",
+  "author": {
+    "@type": "Organization",
+    "name": "MyStrow",
+    "url": "https://mystrow.fr"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MyStrow",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://mystrow.fr/favicon.ico"
+    }
+  },
+  "datePublished": "2026-11-05",
+  "dateModified": "2026-11-05",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://mystrow.fr/it/piloter-laser-dmx-mystrow"
+  },
+  "url": "https://mystrow.fr/it/piloter-laser-dmx-mystrow",
+  "keywords": [
+    "laser DMX",
+    "controllare laser",
+    "laser RGB",
+    "Laserworld",
+    "MyStrow"
+  ]
+}
+  </script>
+
+  <!-- BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://mystrow.fr/it/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tutorial",
+      "item": "https://mystrow.fr/it/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Controllare un laser DMX",
+      "item": "https://mystrow.fr/it/piloter-laser-dmx-mystrow"
+    }
+  ]
+}
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #080807; --bg2: #0e0d09; --bg3: #141310;
+      --accent: #E2CE16; --accent-glow: rgba(226,206,22,0.16);
+      --accent-border: rgba(226,206,22,0.22);
+      --text: #f4f1e8; --muted: #7a7570;
+      --card: rgba(255,255,255,0.03); --border: rgba(226,206,22,0.14);
+      --green: #22c55e;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; overflow-x: hidden; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+    .wrap-narrow { max-width: 760px; margin: 0 auto; padding: 0 28px; }
+    header { position: sticky; top: 0; z-index: 100; background: rgba(6,6,5,0.88); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+    nav { display: flex; align-items: center; height: 68px; padding: 0 40px; max-width: 1280px; margin: 0 auto; gap: 32px; }
+    .nav-logo { display: flex; align-items: center; text-decoration: none; font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--text); letter-spacing: 1px; }
+    .nav-logo em { color: var(--accent); font-style: normal; }
+    .nav-links { display: flex; gap: 32px; align-items: center; flex: 1; justify-content: center; }
+    .nav-links a { color: rgba(255,255,255,0.75); font-size: 12px; font-weight: 600; text-decoration: none; letter-spacing: 0.8px; text-transform: uppercase; transition: color 0.18s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+    .btn-primary { background: var(--accent); color: #0c0b00; border: none; padding: 10px 24px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; text-decoration: none; transition: opacity 0.2s; display: inline-block; }
+    .btn-primary:hover { opacity: 0.86; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.2); padding: 10px 24px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; text-decoration: none; transition: border-color 0.2s, color 0.2s; display: inline-block; }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .section-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+    h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 6vw, 68px); line-height: 0.95; letter-spacing: 1px; margin-bottom: 24px; }
+    h1 em { font-style: normal; color: var(--accent); }
+    h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(26px, 4vw, 40px); margin-bottom: 16px; line-height: 1.05; }
+    h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 10px; color: var(--text); }
+    .hero-section { padding: 80px 0 60px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 7px; background: rgba(226,206,22,0.08); border: 1px solid rgba(226,206,22,0.2); border-radius: 999px; padding: 5px 14px; font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: 0.5px; margin-bottom: 20px; }
+    .hero-meta { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+    .hero-meta span { font-size: 12px; color: var(--muted); }
+    .hero-meta strong { color: var(--accent); }
+    .hero-sub { font-size: 17px; color: var(--muted); max-width: 640px; margin-bottom: 36px; line-height: 1.65; }
+    .section { padding: 72px 0; }
+    .section-bg { background: var(--bg2); padding: 72px 0; }
+    .prose { color: var(--muted); font-size: 15px; line-height: 1.85; }
+    .prose p { margin-bottom: 20px; }
+    .prose strong { color: var(--text); font-weight: 600; }
+    .prose a { color: var(--accent); text-decoration: none; }
+    .prose a:hover { text-decoration: underline; }
+    .breadcrumb { font-size: 12px; color: var(--muted); margin-bottom: 24px; }
+    .breadcrumb a { color: var(--muted); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb span { color: var(--accent); }
+    .video-embed { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 14px; border: 1px solid var(--border); margin: 40px 0; }
+    .video-embed iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; border-radius: 14px; }
+    .feat-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; margin-top: 40px; }
+    .feat-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .feat-icon { font-size: 26px; margin-bottom: 10px; }
+    .step-list { display: flex; flex-direction: column; gap: 28px; margin-top: 36px; }
+    .step { display: flex; gap: 20px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 36px; height: 36px; background: var(--accent); color: #000; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .step-body h3 { margin-bottom: 6px; font-size: 17px; }
+    .step-body p { color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .check-list li { display: flex; gap: 10px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .check-list li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .highlight-box { background: rgba(226,206,22,0.05); border: 1px solid var(--accent-border); border-radius: 12px; padding: 28px 32px; margin-top: 32px; }
+    .highlight-box h3 { color: var(--accent); margin-bottom: 12px; font-size: 17px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .badge { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; padding: 4px 14px; font-size: 12px; color: var(--muted); }
+    .cta-block { text-align: center; padding: 80px 0; }
+    .cta-block h2 { margin-bottom: 16px; }
+    .cta-block p { color: var(--muted); margin-bottom: 32px; font-size: 16px; }
+    .related-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 32px; }
+    .related-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; text-decoration: none; transition: border-color 0.2s; display: block; }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card .rc-tag { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    .related-card h3 { font-size: 15px; color: var(--text); margin-bottom: 6px; }
+    .related-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .info-chip { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 6px 12px; font-size: 12px; color: var(--muted); }
+    .stat-row { display: flex; gap: 32px; margin: 40px 0; flex-wrap: wrap; }
+    .stat-block { flex: 1; min-width: 120px; text-align: center; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px 16px; }
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: var(--accent); line-height: 1; }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 6px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+    .callout { background: rgba(226,206,22,0.06); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; padding: 18px 22px; margin: 28px 0; }
+    .callout p { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0; }
+    .callout strong { color: var(--text); }
+    .lock-box { background: rgba(255,50,50,0.04); border: 1px solid rgba(255,80,80,0.18); border-radius: 12px; padding: 22px 26px; margin-top: 24px; }
+    .lock-box p { color: var(--muted); font-size: 14px; line-height: 1.65; margin: 0; }
+    .lock-box strong { color: #ff8080; }
+
+    /* Nav dropdown */
+    .nav-dropdown-wrap { position: relative; }
+    .nav-dropdown-wrap > a { display: flex; align-items: center; gap: 5px; }
+    .nav-dropdown-wrap > a .nav-chevron { font-size: 9px; opacity: 0.5; transition: transform 0.22s, opacity 0.22s; display: inline-block; }
+    .nav-dropdown-wrap:hover > a .nav-chevron { transform: rotate(180deg); opacity: 1; }
+    .nav-mega { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(-8px); width: 700px; padding: 10px; background: #0c0b08; border: 1px solid rgba(226,206,22,0.16); border-radius: 14px; display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 300; box-shadow: 0 24px 64px rgba(0,0,0,0.7); }
+    .nav-mega::before { content: ''; position: absolute; top: -16px; left: 0; right: 0; height: 16px; }
+    .nav-mega::after { content: ''; position: absolute; top: -5px; left: 50%; transform: translateX(-50%) rotate(45deg); width: 9px; height: 9px; background: #0c0b08; border-left: 1px solid rgba(226,206,22,0.16); border-top: 1px solid rgba(226,206,22,0.16); }
+    .nav-dropdown-wrap:hover .nav-mega { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(10px); }
+    .mega-item { display: flex; align-items: flex-start; gap: 11px; padding: 13px 14px; border-radius: 9px; text-decoration: none; color: var(--text); transition: background 0.15s; text-transform: none; letter-spacing: 0; font-size: 13px; }
+    .mega-item:hover { background: rgba(226,206,22,0.06); }
+    .mega-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; line-height: 1; }
+    .mega-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.3px; color: var(--text); margin-bottom: 3px; line-height: 1.2; }
+    .mega-desc { font-size: 11px; color: var(--muted); line-height: 1.45; }
+
+    footer { border-top: 1px solid var(--border); padding: 32px 32px 20px; display: flex; flex-direction: column; gap: 20px; }
+    .footer-main { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--text); text-decoration: none; letter-spacing: 1px; flex-shrink: 0; }
+    .footer-logo em { font-style: normal; color: var(--accent); }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text); }
+    .footer-nl { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .nl-form { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: border-color .2s; }
+    .nl-form:focus-within { border-color: var(--accent); }
+    .nl-form input[type="email"] { background: #111; border: none; padding: 10px 16px; color: var(--text); font-size: 13px; outline: none; width: 200px; }
+    .nl-form input[type="email"]::placeholder { color: #555; }
+    .nl-form button { background: var(--accent); color: #000; border: none; padding: 10px 18px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 14px; letter-spacing: .5px; text-transform: uppercase; cursor: pointer; white-space: nowrap; transition: background .18s; }
+    .nl-form button:hover { background: #ffd700; }
+    .nl-msg { font-size: 11px; min-height: 14px; }
+    .nl-msg.ok  { color: var(--accent); }
+    .nl-msg.err { color: #ff5555; }
+    .footer-copy { color: var(--muted); font-size: 11px; text-align: center; border-top: 1px solid var(--border); padding-top: 16px; }
+
+    @media (max-width: 680px) {
+      nav { padding: 0 14px; gap: 8px; }
+      .nav-links { display: none; }
+      .feat-grid { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+      .related-grid { grid-template-columns: 1fr; }
+      .stat-row { gap: 16px; }
+    }
+  </style>
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <!-- Google tag (gtag.js) - Consent Mode v2 RGPD -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("consent","default",{"analytics_storage":"denied","ad_storage":"denied","wait_for_update":500});
+    gtag("js", new Date());
+    gtag("config", "G-4G9MXM0ENS");
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4G9MXM0ENS"></script>
+  <script src="/cookie-consent.js?v=4" defer></script>
+<link rel="stylesheet" href="../mobile-nav.css?v=6">
+</head>
+<body>
+
+<main>
+  <!-- HERO -->
+  <section class="hero-section">
+    <div class="wrap-narrow">
+      <nav class="breadcrumb" aria-label="Percorso">
+        <a href="./">Home</a> &nbsp;/&nbsp;
+        <a href="blog">Tutorial</a> &nbsp;/&nbsp;
+        <span>Controllare un laser DMX</span>
+      </nav>
+      <div class="hero-badge">🟢 Guida pratica · Laser</div>
+      <h1>Controllare un laser<br><em>DMX</em> con MyStrow</h1>
+      <p class="hero-sub">In MyStrow i laser hanno una categoria tutta loro. Accensione, scelta della figura, posizioni ed effetti: il tuo laser si controlla facilmente come una testa mobile, e non parte da solo in modalità automatica.</p>
+      <div class="hero-meta">
+        <span>Di <strong>MyStrow</strong></span>
+        <span>·</span>
+        <span>Pubblicato il <strong>5 novembre 2026</strong></span>
+        <span>·</span>
+        <span>⏱ Tempo di lettura: <strong>5 min</strong></span>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="#ajouter" class="btn-primary">Aggiungi il mio laser →</a>
+        <a href="download" class="btn-outline">Scarica MyStrow ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="section">
+    <div class="wrap-narrow">
+      <div class="section-tag">Perché una categoria a parte</div>
+      <h2>Un laser non è come gli altri proiettori</h2>
+      <div class="prose">
+        <p>Su un laser DMX il <strong>canale 1</strong> fa spesso due cose: spegne l'apparecchio <strong>e</strong> ne sceglie la modalità (auto, suono o DMX). Trattato come un semplice dimmer, manderebbe il laser in modalità suono in pieno show.</p>
+        <p>Molti laser nascondono anche un <strong>programma automatico nella parte alta dei canali</strong>: da 0 a 127 posizioni la figura; oltre 128 inizia a muoversi da sola.</p>
+        <p>Per questo MyStrow ha una vera <strong>categoria «Laser»</strong>, disponibile dalla versione 3.2.6. Tiene conto di queste particolarità, e il tuo laser ottiene anche tutto ciò che esiste già per le teste mobili.</p>
+      </div>
+      <div class="badge-row">
+        <span class="badge">🎯 Posizioni e traccia Posizione</span>
+        <span class="badge">🌀 Effetti di movimento</span>
+        <span class="badge">🎮 Gamepad</span>
+        <span class="badge">🗺 Pianta luci 2D e 3D</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- AJOUTER -->
+  <section id="ajouter" class="section-bg">
+    <div class="wrap-narrow">
+      <div class="section-tag">Passaggio 1</div>
+      <h2>Aggiungi il laser al patch</h2>
+      <div class="step-list">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Cerca nella libreria</h3>
+            <p>Diversi laser sono già descritti, ad esempio il <strong>Laserworld CS-1000RGB MKII</strong>, il <strong>Mac Mah MAC 1000 RGB</strong> (16 e 36 canali), il generico <strong>Laser Show System 10 canali</strong> (venduto con diversi marchi) e la serie <strong>Aworldlaser</strong>. Digita la marca o il modello nella libreria di fixture.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Oppure importa il suo file</h3>
+            <p>Un file QLC+, GDTF o GrandMA del tuo laser viene riconosciuto come laser all'importazione. <a href="importer-fixture-dmx-mystrow" style="color:var(--accent);">Vedi come importare una fixture</a>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Oppure parti da un profilo generico</h3>
+            <p>Nel Patch DMX scegli il tipo <strong>Laser</strong>: due profili, <strong>5 canali</strong> e <strong>8 canali</strong>, coprono i laser di base. Controlla solo l'ordine dei canali nel manuale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILOTER -->
+  <section class="section">
+    <div class="wrap-narrow">
+      <div class="section-tag">Passaggio 2</div>
+      <h2>Controllalo dalla pianta luci</h2>
+      <div class="prose">
+        <p><strong>Fai clic destro sul tuo laser</strong> nella pianta luci (o su più laser selezionati). Si apre un menu dedicato:</p>
+      </div>
+      <ul class="check-list">
+        <li><span><strong>Riga LASER:</strong> <em>Off</em> (il laser non emette nulla), <em>DMX</em> (lo controlla MyStrow) o <em>Auto / Suono</em> (il laser va da solo).</span></li>
+        <li><span><strong>Risveglio automatico:</strong> se il laser è spento e tocchi un'impostazione, passa da solo in DMX.</span></li>
+        <li><span><strong>Figura:</strong> le frecce ◀ ▶ scorrono i disegni uno alla volta («Figura 12 / 51»), senza dover cercare il valore DMX giusto.</span></li>
+        <li><span><strong>ANIMAZIONE:</strong> rotazione, onda, dimensione della figura, disegno progressivo… a seconda di ciò che offre il tuo laser.</span></li>
+      </ul>
+      <div class="callout">
+        <p><strong>Perché il mio laser è spento all'avvio?</strong> È voluto: a riposo il canale 1 è a 0, quindi il laser resta spento. Basta un clic su <strong>DMX</strong> nel menu del clic destro (o su qualsiasi impostazione) per accenderlo. Nessun rischio quindi di un colpo di laser all'apertura dello show.</p>
+      </div>
+      <div class="prose" style="margin-top:28px;">
+        <p>Lo spostamento della figura passa da <strong>Pan e Tilt</strong>, come una testa mobile. Le tue <strong>posizioni</strong>, la <strong>traccia Posizione</strong> di REC Luci, gli <strong>effetti di movimento</strong> (cerchio, otto, sweep) e lo <strong>stick del gamepad</strong> funzionano quindi direttamente sul laser. MyStrow sa che un laser copre un angolo molto più piccolo di una testa mobile: i tuoi cerchi restano rotondi.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAGE UTILE -->
+  <section class="section-bg">
+    <div class="wrap-narrow">
+      <div class="section-tag">Il trucco che cambia tutto</div>
+      <h2>«Intervallo utile»: basta movimenti automatici</h2>
+      <div class="prose">
+        <p>Su un laser i cui canali di posizione passano in automatico oltre 128, basta <strong>limitare il canale</strong>: clic destro sul canale nel patch, poi <strong>Intervallo utile</strong>, e scegli ad esempio <strong>0-127</strong>.</p>
+        <p>MyStrow riporta allora tutta la corsa del fader in quell'intervallo. Il fader resta utilizzabile da un capo all'altro, ma non invia mai un valore che attiverebbe il programma interno. I profili integrati hanno già questa impostazione quando il manuale lo richiede.</p>
+      </div>
+      <div class="highlight-box">
+        <h3>Utile anche per altri apparecchi</h3>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;margin:0;">Qualsiasi apparecchio che avvia un programma automatico nella parte alta di un canale si può limitare allo stesso modo: proiettori di base, effetti, macchine del fumo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECURITE -->
+  <section class="section">
+    <div class="wrap-narrow">
+      <div class="section-tag">Sicurezza</div>
+      <h2>Qualche regola prima di accendere</h2>
+      <ul class="check-list">
+        <li><span><strong>Mai negli occhi:</strong> non puntare mai un laser verso il pubblico o una persona, nemmeno per un istante.</span></li>
+        <li><span><strong>Rispetta le norme:</strong> i laser di alta potenza sono strettamente regolamentati. Verifica con il locale o l'organizzatore prima di qualsiasi spettacolo pubblico.</span></li>
+        <li><span><strong>Tieni un interruttore a portata di mano:</strong> la chiave o l'arresto di emergenza dell'apparecchio vengono prima di qualsiasi software.</span></li>
+        <li><span><strong>Controlla gli intervalli nel manuale:</strong> alcuni valori del canale di comando spengono, resettano o avviano un programma. MyStrow ti avvisa quando animi un canale di questo tipo.</span></li>
+      </ul>
+      <div class="lock-box">
+        <p><strong>Da sapere:</strong> nella pianta 3D un laser è mostrato come un fascio, come una testa mobile. I suoi disegni non sono ancora simulati in 3D: per vedere la figura reale, guarda il laser.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-block">
+    <div class="wrap-narrow">
+      <div class="section-tag">Pronto a sparare?</div>
+      <h2>Il tuo laser, finalmente sotto controllo</h2>
+      <p>Scarica MyStrow gratis. Per collegarlo al computer, la nostra interfaccia USB-DMX viene riconosciuta senza configurazione, e nei nostri pack ti costa 35 €.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="download" class="btn-primary">Scarica MyStrow ↓</a>
+        <a href="shop" class="btn-outline">Vedi i pack interfaccia + licenza →</a>
+      </div>
+      <p style="margin-top:24px;font-size:14px;">Il tuo laser non è nella libreria? <a href="https://discord.gg/SZWNgGRc7K" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Mandaci il suo manuale su Discord</a> e creeremo il profilo per te.</p>
+    </div>
+  </section>
+
+  <!-- ARTICLES LIÉS -->
+  <section class="section-bg">
+    <div class="wrap">
+      <div class="section-tag">Continua</div>
+      <h2>Articoli e risorse correlati</h2>
+      <div class="related-grid">
+        <a href="patcher-programmer-lyres-mystrow" class="related-card">
+          <div class="rc-tag">Tutorial · Teste mobili</div>
+          <h3>Patch e programmazione delle teste mobili</h3>
+          <p>Posizioni, effetti di movimento, gobo: tutto ciò che funziona anche sul tuo laser.</p>
+        </a>
+        <a href="manette-jeu-lyres-mystrow" class="related-card">
+          <div class="rc-tag">Guida · Gamepad</div>
+          <h3>Controllare le teste mobili con un gamepad</h3>
+          <p>Lo stick di un gamepad per muovere le teste mobili… e i laser.</p>
+        </a>
+        <a href="importer-fixture-dmx-mystrow" class="related-card">
+          <div class="rc-tag">Guida · Fixture</div>
+          <h3>Importare una fixture DMX</h3>
+          <p>File QLC+, GDTF o GrandMA: il tuo laser viene riconosciuto all'importazione.</p>
+        </a>
+        <a href="automatisation-lumieres-dmx-mystrow" class="related-card">
+          <div class="rc-tag">Tutorial · REC Luci</div>
+          <h3>Automatizzare le luci DMX</h3>
+          <p>Registra dal vivo i tuoi colpi di laser e riproducili identici a ogni show.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-main">
+    <a href="./" class="footer-logo">MY<em>STROW</em></a>
+    <nav class="footer-links" aria-label="Piè di pagina"><a href="download">Download</a><a href="whats-new">Novità</a><a href="/activate?lang=en">Attiva un prodotto</a><a href="#pricing">Prezzi</a><a href="terms">Condizioni di vendita</a><a href="legal-notice">Note legali</a><a href="privacy">Privacy</a><a href="contact">Contatti</a></nav>
+    <div class="footer-nl">
+      <form class="nl-form" onsubmit="handleNewsletter(event)">
+        <input type="email" id="nl-email" placeholder="Il tuo indirizzo email" required>
+        <button type="submit">Iscriviti</button>
+      </form>
+      <div class="nl-msg" id="nl-msg"></div>
+    </div>
+  </div>
+  <div style="display:flex;gap:20px;align-items:center;justify-content:center;padding:10px 0;">
+    <a href="https://www.instagram.com/niko_mystrow_dmx/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="color:#888;display:flex;align-items:center;gap:7px;font-size:12px;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:color .18s" onmouseover="this.style.color='#E1306C'" onmouseout="this.style.color='#888'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg> Instagram</a>
+    <a href="https://www.tiktok.com/@niko_mystrow" target="_blank" rel="noopener noreferrer" aria-label="TikTok" style="color:#888;display:flex;align-items:center;gap:7px;font-size:12px;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:color .18s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#888'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.2 8.2 0 004.79 1.53V6.75a4.85 4.85 0 01-1.02-.06z"/></svg> TikTok</a>
+  </div>
+  <div class="footer-copy">© 2026 MyStrow · Tutti i diritti riservati</div>
+</footer>
+
+<script>
+function handleNewsletter(e) {
+  e.preventDefault();
+  var email = document.getElementById('nl-email').value;
+  if (!email) return;
+  var btn = e.target.querySelector('button');
+  var msg = document.getElementById('nl-msg');
+  btn.disabled = true;
+  btn.style.opacity = '0.6';
+  fetch('https://us-central1-mystrow-907be.cloudfunctions.net/subscribe_newsletter', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: email, lang: 'en' })
+  }).then(function(r) {
+    if (r.ok || r.status === 204) { msg.textContent = '✓ Benvenuto!'; msg.className = 'nl-msg ok'; }
+    else { msg.textContent = 'Si è verificato un errore.'; msg.className = 'nl-msg err'; btn.disabled = false; btn.style.opacity = ''; }
+  }).catch(function() { msg.textContent = 'Si è verificato un errore.'; msg.className = 'nl-msg err'; btn.disabled = false; btn.style.opacity = ''; });
+}
+</script>
+<script src="../nav.js?v=12" defer></script>
+<script src="../mobile-nav.js?v=12"></script>
+<script src="/lang-suggest.js" defer></script>
+</body>
+</html>
+

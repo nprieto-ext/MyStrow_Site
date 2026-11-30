@@ -1,0 +1,538 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Pianta del palco interattiva: visualizza i tuoi proiettori | MyStrow</title>
+  <meta name="description" content="Visualizza e controlla i tuoi proiettori su una pianta del palco interattiva con MyStrow. 6 gruppi (da A a F). Patch DMX visivo in tempo reale.">
+  <link rel="canonical" href="https://mystrow.fr/it/stage-plot">
+  <link rel="alternate" hreflang="fr" href="https://mystrow.fr/plan-de-scene">
+  <link rel="alternate" hreflang="en" href="https://mystrow.fr/en/stage-plot">
+  <link rel="alternate" hreflang="de" href="https://mystrow.fr/de/stage-plot">
+  <link rel="alternate" hreflang="es" href="https://mystrow.fr/es/stage-plot">
+  <link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/stage-plot">
+  <link rel="alternate" hreflang="it" href="https://mystrow.fr/it/stage-plot">
+  <link rel="alternate" hreflang="x-default" href="https://mystrow.fr/plan-de-scene">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Pianta del palco interattiva: visualizza i tuoi proiettori | MyStrow">
+  <meta property="og:description" content="Visualizza e controlla i tuoi proiettori su una pianta del palco interattiva con MyStrow. 6 gruppi (da A a F). Patch DMX visivo in tempo reale.">
+  <meta property="og:url" content="https://mystrow.fr/it/stage-plot">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MyStrow",
+  "url": "https://mystrow.fr/it/stage-plot",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Windows, macOS",
+  "description": "Software luci DMX con pianta del palco interattiva. Visualizza e controlla i tuoi 6 gruppi di proiettori (da A a F) in tempo reale con ritorno colore a 25 fps.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  },
+  "featureList": [
+    "Interactive stage plot",
+    "6 fixture groups A to F",
+    "Real-time color feedback",
+    "Visual DMX patch",
+    "25 fps refresh",
+    "Customizable addressing"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://mystrow.fr/it/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Pianta del palco interattiva",
+      "item": "https://mystrow.fr/it/stage-plot"
+    }
+  ]
+}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #080807; --bg2: #0e0d09; --bg3: #141310; --accent: #E2CE16; --accent-glow: rgba(226,206,22,0.16); --accent-border: rgba(226,206,22,0.22); --text: #f4f1e8; --muted: #7a7570; --card: rgba(255,255,255,0.03); --border: rgba(226,206,22,0.14); --green: #22c55e; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; overflow-x: hidden; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+    header { position: sticky; top: 0; z-index: 100; background: rgba(6,6,5,0.88); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+    nav { display: flex; align-items: center; height: 68px; padding: 0 40px; max-width: 1280px; margin: 0 auto; gap: 32px; }
+    .nav-logo { display: flex; align-items: center; text-decoration: none; font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--text); letter-spacing: 1px; }
+    .nav-logo em { color: var(--accent); font-style: normal; }
+    .nav-links { display: flex; gap: 32px; align-items: center; flex: 1; justify-content: center; }
+    .nav-links a { color: rgba(255,255,255,0.75); font-size: 12px; font-weight: 600; text-decoration: none; letter-spacing: 0.8px; text-transform: uppercase; transition: color 0.18s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+    .btn-primary { background: var(--accent); color: #0c0b00; border: none; padding: 10px 24px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; text-decoration: none; transition: opacity 0.2s; display: inline-block; }
+    .btn-primary:hover { opacity: 0.86; }
+    .section-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+    h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(44px, 6vw, 76px); line-height: 0.95; letter-spacing: 1px; margin-bottom: 24px; }
+    h1 em { font-style: normal; color: var(--accent); }
+    h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(28px, 4vw, 44px); margin-bottom: 16px; line-height: 1.05; }
+    h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 8px; }
+    .hero-section { padding: 100px 0 80px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 7px; background: rgba(226,206,22,0.08); border: 1px solid rgba(226,206,22,0.2); border-radius: 999px; padding: 5px 14px; font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: 0.5px; margin-bottom: 24px; }
+    .hero-sub { font-size: 17px; color: var(--muted); max-width: 560px; margin-bottom: 36px; line-height: 1.65; }
+    .section { padding: 80px 0; }
+    .section-bg { background: var(--bg2); padding: 80px 0; }
+    .feat-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; margin-top: 48px; }
+    .feat-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .feat-icon { font-size: 24px; margin-bottom: 10px; }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .check-list li { display: flex; gap: 10px; color: var(--muted); font-size: 14px; }
+    .check-list li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .cta-block { text-align: center; padding: 80px 0; }
+    .cta-block h2 { margin-bottom: 16px; }
+    .cta-block p { color: var(--muted); margin-bottom: 32px; font-size: 16px; }
+
+    .breadcrumb { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+    .breadcrumb a { color: var(--muted); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb span { color: var(--accent); }
+    .other-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+    .other-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; text-decoration: none; transition: border-color 0.2s; display: block; }
+    .other-card:hover { border-color: var(--accent); }
+    .other-card h3 { font-size: 15px; color: var(--text); margin-bottom: 6px; }
+    .other-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .prose { color: var(--muted); font-size: 15px; line-height: 1.75; }
+    .prose p { margin-bottom: 16px; }
+    .highlight-box { background: rgba(226,206,22,0.05); border: 1px solid var(--accent-border); border-radius: 12px; padding: 28px 32px; margin-top: 32px; }
+    .highlight-box h3 { color: var(--accent); margin-bottom: 12px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .badge { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; padding: 4px 14px; font-size: 12px; color: var(--muted); }
+    .flow-steps { display: flex; flex-direction: column; gap: 0; margin-top: 32px; }
+    .flow-step { display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-bottom: 1px solid rgba(226,206,22,0.06); }
+    .flow-step:last-child { border-bottom: none; }
+    .flow-num { width: 36px; height: 36px; border-radius: 50%; background: var(--accent-glow); border: 1px solid var(--accent-border); display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 16px; color: var(--accent); flex-shrink: 0; }
+    .flow-content h3 { font-size: 16px; color: var(--text); margin-bottom: 6px; }
+    .flow-content p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+    .lang-switch { display: flex; align-items: center; gap: 5px; }
+    .lang-btn { font-size: 11px; font-weight: 700; color: var(--muted); text-decoration: none; letter-spacing: 1px; transition: color 0.18s; padding: 3px 6px; }
+    .lang-btn:hover { color: var(--accent); }
+    .lang-btn.active { color: var(--accent); }
+    .lang-sep { color: rgba(255,255,255,0.15); font-size: 10px; }
+    @media (max-width: 680px) { .feat-grid { grid-template-columns: 1fr; } nav { padding: 0 14px; gap: 8px; } .nav-links { display: none; } .two-col { grid-template-columns: 1fr; } .other-grid { grid-template-columns: 1fr; } }
+    @media (min-width: 681px) and (max-width: 900px) { .other-grid { grid-template-columns: repeat(2, 1fr); } }
+    .nav-dropdown-wrap { position: relative; }
+    .nav-dropdown-wrap > a { display: flex; align-items: center; gap: 5px; }
+    .nav-dropdown-wrap > a .nav-chevron { font-size: 9px; opacity: 0.5; transition: transform 0.22s, opacity 0.22s; display: inline-block; }
+    .nav-dropdown-wrap:hover > a .nav-chevron { transform: rotate(180deg); opacity: 1; }
+    .nav-mega { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(-8px); width: 700px; padding: 10px; background: #0c0b08; border: 1px solid rgba(226,206,22,0.16); border-radius: 14px; display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 300; box-shadow: 0 24px 64px rgba(0,0,0,0.7); }
+    .nav-mega::before { content: ''; position: absolute; top: -16px; left: 0; right: 0; height: 16px; }
+    .nav-mega::after { content: ''; position: absolute; top: -5px; left: 50%; transform: translateX(-50%) rotate(45deg); width: 9px; height: 9px; background: #0c0b08; border-left: 1px solid rgba(226,206,22,0.16); border-top: 1px solid rgba(226,206,22,0.16); }
+    .nav-dropdown-wrap:hover .nav-mega { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(10px); }
+    .mega-item { display: flex; align-items: flex-start; gap: 11px; padding: 13px 14px; border-radius: 9px; text-decoration: none; color: var(--text); transition: background 0.15s; text-transform: none; letter-spacing: 0; font-size: 13px; }
+    .mega-item:hover { background: rgba(226,206,22,0.06); }
+    .mega-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; line-height: 1; }
+    .mega-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.3px; color: var(--text); margin-bottom: 3px; line-height: 1.2; }
+    .mega-desc { font-size: 11px; color: var(--muted); line-height: 1.45; }
+    /* Group grid */
+    .group-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 32px; }
+    .group-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+    .group-label { display: inline-block; font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--accent); margin-bottom: 6px; }
+    .group-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+    .group-desc { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 10px; }
+    .group-addr { font-size: 11px; color: var(--muted); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.5px; }
+    @media (max-width: 680px) { .group-grid { grid-template-columns: 1fr 1fr; } }
+  
+    /* Lang dropdown */
+    .lang-selector { position: relative; display: inline-flex; }
+    .lang-selector-btn {
+      display: flex; align-items: center; gap: 6px;
+      background: transparent; border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 6px; padding: 5px 10px; color: var(--muted);
+      font-size: 11px; font-weight: 700; letter-spacing: 1px;
+      cursor: pointer; transition: all 0.18s; white-space: nowrap;
+      font-family: inherit;
+    }
+    .lang-selector-btn:hover,
+    .lang-selector:focus-within .lang-selector-btn { border-color: var(--accent); color: var(--accent); }
+    .lang-chevron { font-size:9px; opacity:.5; margin-left:2px; transition: transform .18s; display:inline-block; }
+    .lang-selector:hover .lang-chevron,
+    .lang-selector:focus-within .lang-chevron { transform: rotate(180deg); opacity:.8; }
+    .lang-dropdown {
+      display: none; position: absolute; top: calc(100% + 7px); right: 0;
+      background: #141414; border: 1px solid #2a2a2a; border-radius: 8px;
+      padding: 6px 0; min-width: 110px; z-index: 999;
+      box-shadow: 0 8px 24px rgba(0,0,0,.5);
+    }
+    .lang-selector:hover .lang-dropdown,
+    .lang-selector:focus-within .lang-dropdown { display: block; }
+    .lang-dropdown a, .lang-dropdown span {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 14px; font-size: 12px; font-weight: 600;
+      color: var(--muted); text-decoration: none; letter-spacing: 1px;
+      transition: color .15s, background .15s; white-space: nowrap;
+    }
+    .lang-dropdown a:hover { color: var(--accent); background: rgba(255,215,0,.05); }
+    .lang-dropdown span { color: var(--accent); cursor: default; }
+
+    /* Footer newsletter */
+        
+    @media (max-width: 700px) {
+      .nl-strip { flex-direction: column; align-items: flex-start; padding: 36px 20px; }
+      .nl-form input[type="email"] { width: 160px; }
+    }
+    /* ── Footer ─────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 32px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .footer-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 1px;
+      flex-shrink: 0;
+    }
+    .footer-logo em { font-style: normal; color: var(--accent); }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--text); }
+    .footer-nl { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .nl-form {
+      display: flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color .2s;
+    }
+    .nl-form:focus-within { border-color: var(--accent); }
+    .nl-form input[type="email"] {
+      background: #111;
+      border: none;
+      padding: 10px 16px;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      width: 200px;
+    }
+    .nl-form input[type="email"]::placeholder { color: #555; }
+    .nl-form button {
+      background: var(--accent);
+      color: #000;
+      border: none;
+      padding: 10px 18px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .18s;
+    }
+    .nl-form button:hover { background: #ffd700; }
+    .nl-msg { font-size: 11px; min-height: 14px; }
+    .nl-msg.ok  { color: var(--accent); }
+    .nl-msg.err { color: #ff5555; }
+    .footer-copy {
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+    @media (max-width: 780px) {
+      .footer-main { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .footer-nl { align-items: flex-start; }
+      .nl-form input[type="email"] { width: 150px; }
+    }
+    </style>
+  <!-- Google tag (gtag.js) - Consent Mode v2 RGPD -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("consent","default",{"analytics_storage":"denied","ad_storage":"denied","wait_for_update":500});
+    gtag("js", new Date());
+    gtag("config", "G-4G9MXM0ENS");
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4G9MXM0ENS"></script>
+  <script src="/cookie-consent.js?v=4" defer></script>
+  <link rel="stylesheet" href="../mobile-nav.css?v=6">
+</head>
+<body>
+
+
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero-section">
+    <div class="wrap">
+      <div class="breadcrumb">
+        <a href="./">Home</a> &rsaquo; <span>Pianta del palco interattiva</span>
+      </div>
+      <div class="hero-badge">Visualizzazione · Gruppi · Tempo reale</div>
+      <h1>Pianta del palco<br><em>interattiva</em></h1>
+      <p class="hero-sub">Visualizza tutto il palco su una pianta interattiva. Controlla ogni gruppo di proiettori con un clic o un fader. Il ritorno colore mostra lo stato reale della luce in tempo reale.</p>
+      <a href="download" class="btn-primary">Scarica gratis ↓</a>
+    </div>
+  </section>
+
+  <!-- VISUALIZATION -->
+  <section class="section-bg">
+    <div class="wrap">
+      <div class="section-tag">Visualizzazione</div>
+      <h2>Una pianta del palco visiva e interattiva</h2>
+      <div class="prose">
+        <p>La pianta del palco è una rappresentazione grafica della tua installazione, mostrata nell'interfaccia principale. Ogni proiettore è rappresentato da un'icona il cui colore riflette esattamente il valore DMX inviato in tempo reale.</p>
+        <p>Senza essere sul palco, vedi a colpo d'occhio quale proiettore è acceso e se i gruppi rispondono correttamente. Organizzata in 6 gruppi (da A a F), la pianta si adatta alla tua configurazione reale.</p>
+        <p>Fai clic su un gruppo per selezionarlo e applicare direttamente colore o intensità. La pianta diventa un'interfaccia di controllo alternativa all'AKAI, allo StreamDeck o al tablet, ideale durante la preparazione.</p>
+      </div>
+      <div class="badge-row">
+        <span class="badge">Tempo reale</span>
+        <span class="badge">25 fps</span>
+        <span class="badge">Fasci animati</span>
+        <span class="badge">6 gruppi da A a F</span>
+        <span class="badge">4 universi Art-Net</span>
+        <span class="badge">Teste mobili + PAR</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-tag">Funzioni</div>
+      <h2>Tutto per visualizzare e controllare la tua installazione</h2>
+      <div class="feat-grid">
+        <div class="feat-item">
+          <div class="feat-icon">🗺️</div>
+          <h3>Gruppi di proiettori</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.65;">La pianta del palco organizza i tuoi proiettori in 6 gruppi (da A a F) che corrispondono alle posizioni classiche della luce di scena. Seleziona un intero gruppo con un clic per applicare colore e intensità insieme.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">🎯</div>
+          <h3>Controllo per zone</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.65;">Fai clic su una zona per selezionare il gruppo, poi modifica colore e intensità dai cursori accanto. Più intuitivo dei cursori DMX astratti.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">⚡</div>
+          <h3>Ritorno in tempo reale</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.65;">Il colore di ogni icona si aggiorna di continuo in base ai valori DMX reali, che la sorgente sia l'AKAI, IA Luci o la timeline, a 25 fps.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">🔧</div>
+          <h3>Patch personalizzabile</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.65;">Il patch DMX è completamente personalizzabile. MyStrow propone un patch automatico (indirizzi 1, 11, 21…) che puoi regolare a mano per adattarlo alla tua installazione. Supporta fino a 4 universi Art-Net (2.048 canali). Il patch viene salvato nel file dello show.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 GROUPS -->
+  <section class="section-bg">
+    <div class="wrap">
+      <div class="section-tag">Architettura luci</div>
+      <h2>I 6 gruppi di proiettori di MyStrow</h2>
+      <p style="color:var(--muted);font-size:15px;margin-bottom:8px;">MyStrow organizza la luce in 6 gruppi (da A a F) che corrispondono alle posizioni standard della luce di scena, per una configurazione immediata.</p>
+      <div class="group-grid">
+        <div class="group-card">
+          <div class="group-label">A</div>
+          <div class="group-name">Luce frontale</div>
+          <div class="group-desc">Proiettori in sala che illuminano gli artisti di fronte. La luce principale sul viso, essenziale per leggibilità ed espressione.</div>
+          <div class="group-addr">DMX: 1, 11, 21…</div>
+        </div>
+        <div class="group-card">
+          <div class="group-label">B</div>
+          <div class="group-name">Pioggia 1</div>
+          <div class="group-desc">Proiettori dall'alto che creano modellato verticale e profondità. Scolpiscono la silhouette dall'alto.</div>
+          <div class="group-addr">DMX: 31, 41…</div>
+        </div>
+        <div class="group-card">
+          <div class="group-label">C</div>
+          <div class="group-name">Pioggia 2</div>
+          <div class="group-desc">Seconda zona di pioggia per una luce diversa in profondità di palco. Ideale per gli show con più aree di gioco.</div>
+          <div class="group-addr">DMX: 51, 61…</div>
+        </div>
+        <div class="group-card">
+          <div class="group-label">D</div>
+          <div class="group-name">Pioggia 3</div>
+          <div class="group-desc">Terza zona di pioggia per palchi profondi o installazioni che richiedono una copertura dall'alto completa.</div>
+          <div class="group-addr">DMX: 71, 81…</div>
+        </div>
+        <div class="group-card">
+          <div class="group-label">E</div>
+          <div class="group-name">Luce laterale</div>
+          <div class="group-desc">Proiettori laterali che creano rilievo, ombre drammatiche ed effetti scultorei su artisti e scenografie.</div>
+          <div class="group-addr">DMX: 91, 101…</div>
+        </div>
+        <div class="group-card">
+          <div class="group-label">F</div>
+          <div class="group-name">Controluce</div>
+          <div class="group-desc">Proiettori sul fondo del palco che illuminano gli artisti da dietro. Creano effetti di silhouette e atmosfere drammatiche.</div>
+          <div class="group-addr">DMX: 111, 121…</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IN PRACTICE -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-tag">Uso pratico</div>
+      <h2>La pianta del palco in situazioni reali</h2>
+      <div class="feat-grid">
+        <div class="feat-item">
+          <div class="feat-icon">🔌</div>
+          <h3>Fase di montaggio e cablaggio</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.65;">Fai clic su un gruppo, invia un colore acceso: se il proiettore si accende, indirizzo e cablaggio sono corretti. Il patch visivo è il tuo strumento di diagnosi.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">🎨</div>
+          <h3>Puntamento e regolazioni</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.65;">Manipola i gruppi dalla pianta per provare colori e combinazioni. La vista d'insieme mostra l'equilibrio dei colori e permette di regolare i livelli per gruppo senza lasciare l'interfaccia.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">👁️</div>
+          <h3>Monitoraggio dello show</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.65;">Durante lo show, la pianta serve da monitoraggio passivo: una vista riassuntiva permanente dello stato di tutta l'installazione, senza distrarre dal pannello di controllo principale.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">🖥️</div>
+          <h3>Secondo schermo dedicato</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.65;">Con due schermi, apri la pianta a tutto schermo sul secondo monitor per una vista dedicata all'installazione, mentre l'interfaccia di controllo occupa il primo schermo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-block">
+    <div class="wrap">
+      <div class="section-tag">Inizia</div>
+      <h2>Visualizza il tuo palco in tempo reale</h2>
+      <p>Scarica MyStrow e scopri la pianta del palco interattiva. Controlla i tuoi 6 gruppi (da A a F) da una pianta visiva sincronizzata con le tue luci.</p>
+      <a href="download" class="btn-primary">Scarica MyStrow ↓</a>
+    </div>
+  </div>
+
+  <!-- EXPLORE -->
+  <section class="section-bg">
+    <div class="wrap">
+      <div class="section-tag">Esplora</div>
+      <h2>Scopri tutte le funzioni</h2>
+      <div class="other-grid">
+        <a href="dmx-lighting-software" class="other-card">
+          <h3>⚡ Software luci DMX</h3>
+          <p>Controllo DMX completo dal tuo PC. Protocollo Art-Net, 25 fps, supporto multi-proiettore.</p>
+        </a>
+        <a href="shop" class="other-card">
+          <h3>🎹 Controller AKAI APC mini</h3>
+          <p>Ogni pad e ogni fader ha la sua funzione diretta. Pensato per il live.</p>
+        </a>
+        <a href="ai-lighting" class="other-card">
+          <h3>✨ Luci con IA</h3>
+          <p>L'IA prende il controllo di tutto il palco, reattiva alla musica in tempo reale.</p>
+        </a>
+        <a href="light-programming" class="other-card">
+          <h3>🎬 Programmazione luci</h3>
+          <p>Timeline visiva, keyframe, clip modificabili. Componi i tuoi show in anticipo.</p>
+        </a>
+        <a href="audio-video-player" class="other-card">
+          <h3>🎵 Player audio e video</h3>
+          <p>Playlist e proiezioni gestite dalla stessa interfaccia. Tutto in uno.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDES (maillage interne) -->
+  <section data-guides="1" style="padding:64px 0;">
+    <div style="max-width:760px;margin:0 auto;padding:0 28px;">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;">Guide passo dopo passo</div>
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(26px,4vw,36px);margin-bottom:12px;">Per approfondire</h2>
+      <ul style="list-style:none;padding:0;margin:0;">
+          <li style="padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.07);"><a href="patcher-programmer-lyres-mystrow" style="color:var(--accent);text-decoration:none;font-weight:600;font-size:15px;">Fare il patch e programmare le teste mobili in pochi clic con MyStrow →</a></li>
+          <li style="padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.07);"><a href="importer-fixture-dmx-mystrow" style="color:var(--accent);text-decoration:none;font-weight:600;font-size:15px;">Importare una fixture DMX in MyStrow - libreria + QLC+ →</a></li>
+          <li style="padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.07);"><a href="manette-jeu-lyres-mystrow" style="color:var(--accent);text-decoration:none;font-weight:600;font-size:15px;">Puntare le teste mobili con un gamepad - guida MyStrow →</a></li>
+          <li style="padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.07);"><a href="logiciel-lumiere-theatre" style="color:var(--accent);text-decoration:none;font-weight:600;font-size:15px;">Software luci per il teatro: cue, dissolvenze e pianta luci →</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-main">
+    <a href="./" class="footer-logo">MY<em>STROW</em></a>
+    <nav class="footer-links" aria-label="Piè di pagina"><a href="download">Download</a><a href="whats-new">Novità</a><a href="/activate?lang=en">Attiva un prodotto</a><a href="#pricing">Prezzi</a><a href="terms">Condizioni di vendita</a><a href="legal-notice">Note legali</a><a href="privacy">Privacy</a><a href="contact">Contatti</a></nav>
+    <div class="footer-nl">
+      <form class="nl-form" onsubmit="handleNewsletter(event)">
+        <input type="email" id="nl-email" placeholder="Il tuo indirizzo email" required>
+        <button type="submit">Iscriviti</button>
+      </form>
+      <div class="nl-msg" id="nl-msg"></div>
+    </div>
+  </div>
+  <div style="display:flex;gap:20px;align-items:center;justify-content:center;padding:10px 0;">
+    <a href="https://www.instagram.com/niko_mystrow_dmx/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="color:#888;display:flex;align-items:center;gap:7px;font-size:12px;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:color .18s" onmouseover="this.style.color='#E1306C'" onmouseout="this.style.color='#888'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg> Instagram</a>
+    <a href="https://www.tiktok.com/@niko_mystrow" target="_blank" rel="noopener noreferrer" aria-label="TikTok" style="color:#888;display:flex;align-items:center;gap:7px;font-size:12px;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:color .18s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#888'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.2 8.2 0 004.79 1.53V6.75a4.85 4.85 0 01-1.02-.06z"/></svg> TikTok</a>
+  </div>
+  <div class="footer-copy">© 2026 MyStrow · Tutti i diritti riservati</div>
+</footer>
+
+
+<script>
+function handleNewsletter(e) {
+  e.preventDefault();
+  var email = document.getElementById('nl-email').value;
+  if (!email) return;
+  var btn = e.target.querySelector('button');
+  var msg = document.getElementById('nl-msg');
+  btn.disabled = true;
+  btn.style.opacity = '0.6';
+  fetch('https://us-central1-mystrow-907be.cloudfunctions.net/subscribe_newsletter', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: email, lang: 'en' })
+  }).then(function(r) {
+    if (r.ok || r.status === 204) { msg.textContent = '✓ Benvenuto!'; msg.className = 'nl-msg ok'; }
+    else { msg.textContent = 'Si è verificato un errore.'; msg.className = 'nl-msg err'; btn.disabled = false; btn.style.opacity = ''; }
+  }).catch(function() { msg.textContent = 'Si è verificato un errore.'; msg.className = 'nl-msg err'; btn.disabled = false; btn.style.opacity = ''; });
+}
+</script>
+<script src="../nav.js?v=12" defer></script>
+<script src="../mobile-nav.js?v=12"></script>
+<script src="/lang-suggest.js" defer></script>
+</body>
+</html>

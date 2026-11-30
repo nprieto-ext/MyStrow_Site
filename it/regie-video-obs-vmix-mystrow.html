@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Controllare le luci da OBS o vMix - guida MyStrow | MyStrow</title>
+  <meta name="description" content="Fai seguire OBS o vMix alle tue luci DMX: quando una scena o un input va in onda, MyStrow attiva la memoria, l'effetto o la cartuccia che hai scelto.">
+  <meta name="keywords" content="luci DMX OBS, luci DMX vMix, obs-websocket MyStrow, API TCP vMix, tally luci, luci regia video, scena OBS attiva le luci, luci automatiche streaming">
+  <link rel="canonical" href="https://mystrow.fr/it/regie-video-obs-vmix-mystrow">
+
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="fr" href="https://mystrow.fr/regie-video-obs-vmix-mystrow">
+  <link rel="alternate" hreflang="en" href="https://mystrow.fr/en/regie-video-obs-vmix-mystrow">
+  <link rel="alternate" hreflang="de" href="https://mystrow.fr/de/regie-video-obs-vmix-mystrow">
+  <link rel="alternate" hreflang="es" href="https://mystrow.fr/es/regie-video-obs-vmix-mystrow">
+  <link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/regie-video-obs-vmix-mystrow">
+  <link rel="alternate" hreflang="it" href="https://mystrow.fr/it/regie-video-obs-vmix-mystrow">
+  <link rel="alternate" hreflang="x-default" href="https://mystrow.fr/regie-video-obs-vmix-mystrow">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mystrow.fr/it/regie-video-obs-vmix-mystrow">
+  <meta property="og:title" content="Controllare le luci da OBS o vMix con MyStrow">
+  <meta property="og:description" content="Una scena OBS o un input vMix va in onda: MyStrow invia la luce corrispondente. Collegamento, impostazioni e risoluzione dei problemi.">
+  <meta property="og:image" content="https://mystrow.fr/og-image-en.webp">
+  <meta property="og:site_name" content="MyStrow">
+  <meta property="og:locale" content="it_IT">
+  <meta property="article:published_time" content="2026-08-06">
+  <meta property="article:author" content="MyStrow">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Controllare le luci da OBS o vMix con MyStrow">
+  <meta name="twitter:description" content="Una scena OBS o un input vMix va in onda: MyStrow invia la luce corrispondente. Collegamento, impostazioni e risoluzione dei problemi.">
+  <meta name="twitter:image" content="https://mystrow.fr/og-image-en.webp">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- JSON-LD BlogPosting -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Controllare le luci da OBS o vMix con MyStrow",
+  "description": "Fai seguire OBS o vMix alle tue luci DMX: quando una scena o un input va in onda, MyStrow attiva la memoria, l'effetto o la cartuccia che hai scelto.",
+  "image": "https://mystrow.fr/og-image-en.webp",
+  "author": {
+    "@type": "Organization",
+    "name": "MyStrow",
+    "url": "https://mystrow.fr"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MyStrow",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://mystrow.fr/favicon.ico"
+    }
+  },
+  "datePublished": "2026-08-06",
+  "dateModified": "2026-08-06",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://mystrow.fr/it/regie-video-obs-vmix-mystrow"
+  },
+  "url": "https://mystrow.fr/it/regie-video-obs-vmix-mystrow",
+  "keywords": [
+    "OBS",
+    "vMix",
+    "obs-websocket",
+    "API TCP vMix",
+    "tally",
+    "luci DMX",
+    "regia video",
+    "MyStrow"
+  ]
+}
+  </script>
+
+  <!-- FAQPage -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Serve un secondo computer per collegare OBS e MyStrow?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. OBS e MyStrow funzionano benissimo sulla stessa macchina: l'indirizzo da usare è allora 127.0.0.1, cioè il computer stesso. Una seconda macchina serve solo se separi fisicamente la regia video e la regia luci."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Perché OBS mostra un indirizzo 192.168.x.x quando 127.0.0.1 funziona?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OBS ascolta su tutte le interfacce di rete della macchina contemporaneamente. L'indirizzo mostrato nella finestra delle informazioni di connessione è quello da dare a UN ALTRO dispositivo: un telefono, un tablet, un secondo computer. Dallo stesso PC, 127.0.0.1 porta allo stesso posto e resta valido anche se il router cambia indirizzi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "vMix chiede una password?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. MyStrow usa l'API TCP di vMix sulla porta 8099, sempre attiva e senza autenticazione. Quindi nessun server da attivare e nessuna password da inserire, a differenza di OBS."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "MyStrow può cambiare scena in OBS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, ed è voluto. Il collegamento è a senso unico: la regia video guida lo show, la luce segue. Un collegamento bidirezionale creerebbe un circolo vizioso, in cui ogni azione di MyStrow provocherebbe un evento video che riattiverebbe MyStrow."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cosa succede se rinomino una scena OBS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "L'associazione si perde per quella scena: lato OBS, MyStrow identifica una scena dal suo NOME. Riordinare le scene invece non rompe nulla. Con vMix è il contrario, perché l'identificativo è il numero dell'input: riordinare gli input rompe l'associazione, rinominarli no."
+      }
+    }
+  ]
+}
+  </script>
+
+  <!-- BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://mystrow.fr/it/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://mystrow.fr/it/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Controllare le luci da OBS o vMix",
+      "item": "https://mystrow.fr/it/regie-video-obs-vmix-mystrow"
+    }
+  ]
+}
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #080807; --bg2: #0e0d09; --bg3: #141310;
+      --accent: #E2CE16; --accent-glow: rgba(226,206,22,0.16);
+      --accent-border: rgba(226,206,22,0.22);
+      --text: #f4f1e8; --muted: #7a7570;
+      --card: rgba(255,255,255,0.03); --border: rgba(226,206,22,0.14);
+      --green: #22c55e;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; overflow-x: hidden; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+    .wrap-narrow { max-width: 760px; margin: 0 auto; padding: 0 28px; }
+    header { position: sticky; top: 0; z-index: 100; background: rgba(6,6,5,0.88); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+    nav { display: flex; align-items: center; height: 68px; padding: 0 40px; max-width: 1280px; margin: 0 auto; gap: 32px; }
+    .nav-logo { display: flex; align-items: center; text-decoration: none; font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--text); letter-spacing: 1px; }
+    .nav-logo em { color: var(--accent); font-style: normal; }
+    .nav-links { display: flex; gap: 32px; align-items: center; flex: 1; justify-content: center; }
+    .nav-links a { color: rgba(255,255,255,0.75); font-size: 12px; font-weight: 600; text-decoration: none; letter-spacing: 0.8px; text-transform: uppercase; transition: color 0.18s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+    .btn-primary { background: var(--accent); color: #0c0b00; border: none; padding: 10px 24px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; text-decoration: none; transition: opacity 0.2s; display: inline-block; }
+    .btn-primary:hover { opacity: 0.86; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.2); padding: 10px 24px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; text-decoration: none; transition: border-color 0.2s, color 0.2s; display: inline-block; }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .section-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+    h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 6vw, 68px); line-height: 0.95; letter-spacing: 1px; margin-bottom: 24px; }
+    h1 em { font-style: normal; color: var(--accent); }
+    h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(26px, 4vw, 40px); margin-bottom: 16px; line-height: 1.05; }
+    h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 10px; color: var(--text); }
+    .hero-section { padding: 80px 0 60px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 7px; background: rgba(226,206,22,0.08); border: 1px solid rgba(226,206,22,0.2); border-radius: 999px; padding: 5px 14px; font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: 0.5px; margin-bottom: 20px; }
+    .hero-meta { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+    .hero-meta span { font-size: 12px; color: var(--muted); }
+    .hero-meta strong { color: var(--accent); }
+    .hero-sub { font-size: 17px; color: var(--muted); max-width: 640px; margin-bottom: 36px; line-height: 1.65; }
+    .section { padding: 72px 0; }
+    .section-bg { background: var(--bg2); padding: 72px 0; }
+    .prose { color: var(--muted); font-size: 15px; line-height: 1.85; }
+    .prose p { margin-bottom: 20px; }
+    .prose strong { color: var(--text); font-weight: 600; }
+    .prose a { color: var(--accent); text-decoration: none; }
+    .prose a:hover { text-decoration: underline; }
+    .breadcrumb { font-size: 12px; color: var(--muted); margin-bottom: 24px; }
+    .breadcrumb a { color: var(--muted); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb span { color: var(--accent); }
+    .feat-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; margin-top: 40px; }
+    .feat-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .feat-icon { font-size: 26px; margin-bottom: 10px; }
+    .step-list { display: flex; flex-direction: column; gap: 28px; margin-top: 36px; }
+    .step { display: flex; gap: 20px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 36px; height: 36px; background: var(--accent); color: #000; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .step-body h3 { margin-bottom: 6px; font-size: 17px; }
+    .step-body p { color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .check-list li { display: flex; gap: 10px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .check-list li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .highlight-box { background: rgba(226,206,22,0.05); border: 1px solid var(--accent-border); border-radius: 12px; padding: 28px 32px; margin-top: 32px; }
+    .highlight-box h3 { color: var(--accent); margin-bottom: 12px; font-size: 17px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .badge { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; padding: 4px 14px; font-size: 12px; color: var(--muted); }
+    .cta-block { text-align: center; padding: 80px 0; }
+    .cta-block h2 { margin-bottom: 16px; }
+    .cta-block p { color: var(--muted); margin-bottom: 32px; font-size: 16px; }
+    .related-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 32px; }
+    .related-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; text-decoration: none; transition: border-color 0.2s; display: block; }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card .rc-tag { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    .related-card h3 { font-size: 15px; color: var(--text); margin-bottom: 6px; }
+    .related-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .info-chip { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 6px 12px; font-size: 12px; color: var(--muted); }
+    .stat-row { display: flex; gap: 32px; margin: 40px 0; flex-wrap: wrap; }
+    .stat-block { flex: 1; min-width: 120px; text-align: center; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px 16px; }
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: var(--accent); line-height: 1; }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 6px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+    .callout { background: rgba(226,206,22,0.06); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; padding: 18px 22px; margin: 28px 0; }
+    .callout p { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0; }
+    .callout strong { color: var(--text); }
+    .lock-box { background: rgba(255,50,50,0.04); border: 1px solid rgba(255,80,80,0.18); border-radius: 12px; padding: 22px 26px; margin-top: 24px; }
+    .lock-box p { color: var(--muted); font-size: 14px; line-height: 1.65; margin: 0; }
+    .lock-box strong { color: #ff8080; }
+
+    /* Nav dropdown */
+    .nav-dropdown-wrap { position: relative; }
+    .nav-dropdown-wrap > a { display: flex; align-items: center; gap: 5px; }
+    .nav-dropdown-wrap > a .nav-chevron { font-size: 9px; opacity: 0.5; transition: transform 0.22s, opacity 0.22s; display: inline-block; }
+    .nav-dropdown-wrap:hover > a .nav-chevron { transform: rotate(180deg); opacity: 1; }
+    .nav-mega { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(-8px); width: 700px; padding: 10px; background: #0c0b08; border: 1px solid rgba(226,206,22,0.16); border-radius: 14px; display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 300; box-shadow: 0 24px 64px rgba(0,0,0,0.7); }
+    .nav-mega::before { content: ''; position: absolute; top: -16px; left: 0; right: 0; height: 16px; }
+    .nav-mega::after { content: ''; position: absolute; top: -5px; left: 50%; transform: translateX(-50%) rotate(45deg); width: 9px; height: 9px; background: #0c0b08; border-left: 1px solid rgba(226,206,22,0.16); border-top: 1px solid rgba(226,206,22,0.16); }
+    .nav-dropdown-wrap:hover .nav-mega { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(10px); }
+    .mega-item { display: flex; align-items: flex-start; gap: 11px; padding: 13px 14px; border-radius: 9px; text-decoration: none; color: var(--text); transition: background 0.15s; text-transform: none; letter-spacing: 0; font-size: 13px; }
+    .mega-item:hover { background: rgba(226,206,22,0.06); }
+    .mega-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; line-height: 1; }
+    .mega-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.3px; color: var(--text); margin-bottom: 3px; line-height: 1.2; }
+    .mega-desc { font-size: 11px; color: var(--muted); line-height: 1.45; }
+
+    footer { border-top: 1px solid var(--border); padding: 32px 32px 20px; display: flex; flex-direction: column; gap: 20px; }
+    .footer-main { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--text); text-decoration: none; letter-spacing: 1px; flex-shrink: 0; }
+    .footer-logo em { font-style: normal; color: var(--accent); }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text); }
+    .footer-nl { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .nl-form { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: border-color .2s; }
+    .nl-form:focus-within { border-color: var(--accent); }
+    .nl-form input[type="email"] { background: #111; border: none; padding: 10px 16px; color: var(--text); font-size: 13px; outline: none; width: 200px; }
+    .nl-form input[type="email"]::placeholder { color: #555; }
+    .nl-form button { background: var(--accent); color: #000; border: none; padding: 10px 18px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 14px; letter-spacing: .5px; text-transform: uppercase; cursor: pointer; white-space: nowrap; transition: background .18s; }
+    .nl-form button:hover { background: #ffd700; }
+    .nl-msg { font-size: 11px; min-height: 14px; }
+    .nl-msg.ok  { color: var(--accent); }
+    .nl-msg.err { color: #ff5555; }
+    .footer-copy { color: var(--muted); font-size: 11px; text-align: center; border-top: 1px solid var(--border); padding-top: 16px; }
+
+    @media (max-width: 680px) {
+      nav { padding: 0 14px; gap: 8px; }
+      .nav-links { display: none; }
+      .feat-grid { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+      .related-grid { grid-template-columns: 1fr; }
+      .stat-row { gap: 16px; }
+    }
+
+    /* Tableau comparatif (repris de synchroniser-mystrow-logiciel-dj) */
+    .cmp-wrap { overflow-x: auto; margin-top: 32px; border: 1px solid var(--border); border-radius: 14px; }
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px; }
+    table.cmp th, table.cmp td { text-align: left; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    table.cmp thead th { background: var(--bg3); color: var(--text); font-family: 'Barlow Condensed', sans-serif; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; font-size: 13px; }
+    table.cmp tbody td { color: var(--muted); vertical-align: top; }
+    table.cmp tbody td strong { color: var(--text); }
+    table.cmp tr:last-child td { border-bottom: none; }
+    .note-box { background: rgba(255,255,255,0.03); border-left: 3px solid var(--accent); border-radius: 8px; padding: 18px 22px; margin-top: 24px; }
+    .note-box p { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0; }
+    .note-box strong { color: var(--text); }
+  </style>
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <!-- Google tag (gtag.js) - Consent Mode v2 RGPD -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("consent","default",{"analytics_storage":"denied","ad_storage":"denied","wait_for_update":500});
+    gtag("js", new Date());
+    gtag("config", "G-4G9MXM0ENS");
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4G9MXM0ENS"></script>
+  <script src="/cookie-consent.js?v=4" defer></script>
+<link rel="stylesheet" href="../mobile-nav.css?v=6">
+</head>
+<body>
+
+
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero-section">
+    <div class="wrap-narrow">
+      <nav class="breadcrumb" aria-label="Percorso">
+        <a href="./">Home</a> &nbsp;/&nbsp;
+        <a href="blog">Blog</a> &nbsp;/&nbsp;
+        <span>Controllare le luci da OBS o vMix</span>
+      </nav>
+      <div class="hero-badge">🎬 Guida pratica · Regia video</div>
+      <h1>Le tue luci seguono<br>la regia <em>video</em></h1>
+      <p class="hero-sub">Quando una scena va in onda in OBS, o una telecamera passa in programma in vMix, MyStrow invia la luce corrispondente. Il regista guida, la luce segue, senza nessuno dietro la console.</p>
+      <div class="hero-meta">
+        <span>Di <strong>MyStrow</strong></span>
+        <span>·</span>
+        <span>Pubblicato il <strong>6 agosto 2026</strong></span>
+        <span>·</span>
+        <span>⏱ Tempo di lettura: <strong>7 min</strong></span>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="#obs" class="btn-primary">Configura OBS →</a>
+        <a href="#vmix" class="btn-outline">Configura vMix →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPE -->
+  <section class="section">
+    <div class="wrap-narrow">
+      <div class="section-tag">Come funziona</div>
+      <h2>Un evento video, un'azione sulle luci</h2>
+      <div class="prose">
+        <p>OBS o vMix, il principio è lo stesso, e MyStrow si collega a entrambi allo stesso modo. Il tuo mixer video comunica di continuo <strong>cosa è in onda</strong>: la scena attiva in OBS, l'input in programma in vMix. MyStrow ascolta questo segnale e attiva l'azione che hai associato a quella sorgente.</p>
+        <p>In pratica: il campo largo va in onda → sale la luce frontale. Passi alla telecamera del batterista → i controluce diventano blu. Partono i titoli di coda → la cartuccia «fine set» parte da sola. Niente da cliccare durante lo show.</p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-block">
+          <div class="stat-num">1</div>
+          <div class="stat-label">A senso unico</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Tipi di azione</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">0</div>
+          <div class="stat-label">Cavi da stendere</div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>Il collegamento è <strong>a senso unico</strong>: il mixer video guida MyStrow, mai il contrario. È una scelta di progetto. Il regista conduce lo show, e un collegamento bidirezionale aprirebbe un circolo vizioso - MyStrow cambia una memoria, il mixer rimanda un evento, MyStrow riattiva l'azione - che dovresti poi domare.</p>
+        <p>Tutto passa dalla rete. Se il mixer video e MyStrow girano sullo stesso computer, non c'è assolutamente nulla da collegare.</p>
+      </div>
+
+      <div class="badge-row">
+        <span class="badge">🎬 OBS 28 e successivi</span>
+        <span class="badge">📺 vMix, tutte le edizioni</span>
+        <span class="badge">🖥 Stesso PC o rete locale</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LES TROIS ACTIONS -->
+  <section class="section-bg">
+    <div class="wrap">
+      <div class="section-tag">Cosa può attivare MyStrow</div>
+      <h2>Tre tipi di azione</h2>
+      <div class="feat-grid">
+        <div class="feat-item">
+          <div class="feat-icon">🎚</div>
+          <h3>Una memoria</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;">Uno stato luminoso completo, salvato su un pad MEM. È la scelta più comune: ogni telecamera ha il suo look. La memoria viene richiamata esattamente come se avessi premuto il pad.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">✨</div>
+          <h3>Un effetto</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;">Uno degli effetti sui pulsanti da E1 a E9: chase, strobo, arcobaleno, movimento delle teste mobili. Comodo per un'inquadratura d'atmosfera o un momento forte che ritorna ogni volta.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">🔊</div>
+          <h3>Una cartuccia</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;">Un suono, riprodotto insieme all'inquadratura. Jingle d'apertura, stacco sonoro, tappeto d'ambiente: attivato dal video, senza staccare gli occhi dalle luci.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">⏸</div>
+          <h3>Niente</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;">Una sorgente può non avere alcuna azione. Scene di transizione, mire, inquadrature tecniche: lasciale su «Niente» e la luce in corso non si muoverà.</p>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:36px;">
+        <p><strong>L'attivazione avviene sul fronte di salita.</strong> L'azione parte solo nel momento in cui la sorgente <em>diventa</em> attiva. Finché resta in onda non viene ripetuto nulla: puoi quindi riprendere in mano la console durante l'inquadratura senza che MyStrow ti sovrascriva un secondo dopo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OBS -->
+  <section id="obs" class="section">
+    <div class="wrap-narrow">
+      <div class="section-tag">OBS Studio</div>
+      <h2>Collegare OBS a MyStrow</h2>
+      <div class="prose">
+        <p>Dalla versione 28, OBS include un server <strong>obs-websocket</strong>, senza plugin da installare. È integrato, ma <strong>disattivato di default</strong>: è ciò che blocca quasi tutte le prime configurazioni.</p>
+      </div>
+
+      <div class="step-list" style="margin-top:40px;">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Attiva il server in OBS</h3>
+            <p>In OBS: <strong>Strumenti → Impostazioni server WebSocket</strong>. Spunta <strong>«Abilita server WebSocket»</strong>, poi Applica. Annota la porta, <code>4455</code> di default. Senza questa casella spuntata, MyStrow non raggiunge nulla.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Recupera la password</h3>
+            <p>Nella stessa finestra, fai clic su <strong>«Mostra informazioni di connessione»</strong>. OBS mostra una password generata automaticamente. Copiala. Se preferisci farne a meno, togli la spunta da <strong>«Abilita autenticazione»</strong>: su una rete di produzione chiusa è una scelta ragionevole.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Apri la finestra OBS di MyStrow</h3>
+            <p>In MyStrow: <strong>Connessione → 🎮 Controllo → 🎬 OBS Studio</strong>. Lascia l'host su <code>127.0.0.1</code> se OBS gira sullo stesso computer, e incolla la password. Il pulsante <strong>Rileva</strong> trova da solo l'indirizzo se il mixer video è su un'altra macchina della rete.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>Testa la connessione</h3>
+            <p>Fai clic su <strong>Testa la connessione</strong>. La tabella si riempie con l'elenco delle tue scene OBS, nello stesso ordine di OBS. Se non compare nulla, guarda la tabella di risoluzione dei problemi qui sotto: il messaggio mostrato indica la causa.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h3>Associa le scene alle azioni</h3>
+            <p>Per ogni scena, scegli il tipo di azione e poi il suo bersaglio: memoria <code>3.2</code>, effetto <code>E4</code>, cartuccia 1… Le scene che non devono attivare nulla restano su <strong>«- Niente -»</strong>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">6</div>
+          <div class="step-body">
+            <h3>Spunta «Attiva il collegamento OBS»</h3>
+            <p>In fondo alla finestra, poi <strong>Salva</strong>. È questa casella che accende il collegamento: le impostazioni da sole non attivano nulla. MyStrow si ricollegherà da solo al prossimo avvio.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lock-box">
+        <p><strong>💡 L'indirizzo mostrato da OBS non è quello da copiare.</strong> La finestra delle informazioni di connessione mostra un indirizzo tipo <code>192.168.1.x</code>: è pensato per <em>un altro</em> dispositivo, un telefono o una seconda macchina. Dallo stesso computer, <code>127.0.0.1</code> porta allo stesso OBS, e questo indirizzo non cambierà quando il router ne assegna di nuovi.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VMIX -->
+  <section id="vmix" class="section-bg">
+    <div class="wrap-narrow">
+      <div class="section-tag">vMix</div>
+      <h2>Collegare vMix a MyStrow</h2>
+      <div class="prose">
+        <p>Con vMix è più rapido: MyStrow usa l'<strong>API TCP</strong> sulla porta <code>8099</code>, sempre attiva. <strong>Nessun server da attivare e nessuna password da inserire</strong>.</p>
+        <p>Questa porta è stata scelta al posto dell'API web (8088) proprio per questo motivo: il Web Controller può essere stato disattivato, la porta 8099 no. Una cosa in meno da controllare la sera dello show.</p>
+      </div>
+
+      <div class="step-list" style="margin-top:40px;">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Apri la finestra vMix di MyStrow</h3>
+            <p>In MyStrow: <strong>Connessione → 🎮 Controllo → 🎥 vMix</strong>. L'host è <code>127.0.0.1</code> se vMix gira sullo stesso PC, la porta è <code>8099</code>. Il pulsante <strong>Rileva</strong> cerca vMix sulla rete locale se il tuo mixer video è altrove.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Testa la connessione</h3>
+            <p>Fai clic su <strong>Testa la connessione</strong>: MyStrow legge l'elenco dei tuoi input vMix e riempie la tabella. Ogni riga mostra il numero e il nome dell'input, come li indica vMix.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Associa gli input alle azioni</h3>
+            <p>Stesso principio di OBS: per ogni input, un tipo di azione e un bersaglio. MyStrow segue il <strong>tally di programma</strong>: l'azione parte quando l'input va in onda, non quando arriva in anteprima.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>Spunta «Attiva il collegamento vMix»</h3>
+            <p>Poi <strong>Salva</strong>. Il collegamento si ripristina a ogni avvio e si ricollega da solo se vMix viene riavviato durante la preparazione.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <p><strong>Anteprima o programma?</strong> Solo il passaggio in <em>programma</em> attiva l'azione. Un input in anteprima non cambia nulla nella luce: puoi preparare con calma l'inquadratura successiva, il pubblico non vedrà arrivare nulla.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OBS vs VMIX -->
+  <section class="section">
+    <div class="wrap-narrow">
+      <div class="section-tag">Da sapere</div>
+      <h2>Una differenza che conta</h2>
+      <div class="prose">
+        <p>I due mixer video non identificano le sorgenti allo stesso modo, e questo ha un effetto molto concreto sulle tue associazioni.</p>
+      </div>
+
+      <div class="two-col" style="margin-top:32px;">
+        <div class="highlight-box">
+          <h3>OBS - identificata dal NOME</h3>
+          <p>Riordinare le scene non rompe nulla: spostale come vuoi. Invece <strong>rinominare una scena rompe l'associazione</strong>: l'azione non partirà più. Basta rifare l'assegnazione nella tabella.</p>
+        </div>
+        <div class="highlight-box">
+          <h3>vMix - identificato dal NUMERO</h3>
+          <p>È il contrario: rinomina liberamente gli input. Ma <strong>cambiarne l'ordine sposta le associazioni</strong>, e la luce del campo largo partirà sulla telecamera 2. Controlla la tabella dopo ogni modifica del set.</p>
+        </div>
+      </div>
+
+      <div class="note-box" style="margin-top:28px;">
+        <p><strong>L'abitudine che evita brutte sorprese:</strong> dopo aver cambiato ordine o nomi delle sorgenti, riapri la finestra del collegamento e rilancia «Testa la connessione». L'elenco si aggiorna e vedi subito le righe che non puntano più a nulla.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DÉPANNAGE -->
+  <section class="section-bg">
+    <div class="wrap">
+      <div class="section-tag">Risoluzione dei problemi</div>
+      <h2>Non si collega</h2>
+      <div class="prose">
+        <p>MyStrow mostra un messaggio preciso sotto i campi di connessione. Nell'app questi messaggi sono in francese: ecco cosa significa ciascuno.</p>
+      </div>
+
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <thead>
+            <tr><th>Messaggio</th><th>Cosa succede</th><th>La soluzione</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Rien n'écoute sur 127.0.0.1:4455</strong><br>(nessuno è in ascolto su 127.0.0.1:4455)</td>
+              <td>Nessuno risponde su questa porta. Di gran lunga il caso più frequente.</td>
+              <td>OBS è avviato? Il server WebSocket è spuntato in Strumenti → Impostazioni server WebSocket?</td>
+            </tr>
+            <tr>
+              <td><strong>Aucune réponse de…</strong><br>(nessuna risposta da…)</td>
+              <td>La macchina non risponde affatto, la connessione va in timeout.</td>
+              <td>Mixer video su un'altra macchina: controlla l'indirizzo e il firewall che blocca la porta.</td>
+            </tr>
+            <tr>
+              <td><strong>Mot de passe refusé par OBS</strong><br>(password rifiutata da OBS)</td>
+              <td>La connessione passa, ma OBS rifiuta l'autenticazione.</td>
+              <td>Copia di nuovo la password da «Mostra informazioni di connessione», <strong>senza spazio finale nella selezione</strong>. Se l'hai appena cambiata, fai clic su Applica in OBS.</td>
+            </tr>
+            <tr>
+              <td><strong>OBS demande un mot de passe</strong><br>(OBS richiede una password)</td>
+              <td>L'autenticazione è attiva in OBS, ma il campo di MyStrow è vuoto.</td>
+              <td>Inserisci la password, oppure togli la spunta dall'autenticazione in OBS.</td>
+            </tr>
+            <tr>
+              <td><strong>Hôte introuvable</strong><br>(host non trovato)</td>
+              <td>Il nome inserito non corrisponde a nessuna macchina.</td>
+              <td>Inserisci un indirizzo IP invece del nome di un computer, oppure usa il pulsante Rileva.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prose" style="margin-top:40px;">
+        <h3 style="font-size:20px;margin-bottom:12px;">Si collega, ma non parte nulla</h3>
+      </div>
+      <ul class="check-list">
+        <li><span><strong>La casella «Attiva il collegamento» è spuntata?</strong> Le associazioni sono salvate, ma non fanno nulla finché il collegamento non è acceso.</span></li>
+        <li><span><strong>Hai fatto clic su Salva?</strong> Chiudere la finestra in un altro modo annulla le modifiche.</span></li>
+        <li><span><strong>Le righe puntano ancora a qualcosa?</strong> Una scena rinominata in OBS, input vMix riordinati: rilancia «Testa la connessione» per aggiornare l'elenco.</span></li>
+        <li><span><strong>La memoria di destinazione esiste ancora?</strong> Un'azione che punta a una memoria eliminata non fa nulla.</span></li>
+        <li><span><strong>Ti aspetti un'attivazione in anteprima?</strong> Ha effetto solo il passaggio in programma.</span></li>
+      </ul>
+
+      <div class="note-box" style="margin-top:28px;">
+        <p><strong>Ancora bloccato?</strong> Scrivici dalla pagina <a href="contact" style="color:var(--accent);text-decoration:none;">contatti</a> con il messaggio esatto mostrato da MyStrow, la tua versione di OBS o vMix, e se i due programmi girano sulla stessa macchina. Queste tre informazioni bastano quasi sempre a risolvere.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-block">
+    <div class="wrap-narrow">
+      <div class="section-tag">Pronto ad andare in onda?</div>
+      <h2>Una luce al servizio dell'immagine</h2>
+      <p>Scarica MyStrow e lascia che il tuo mixer video guidi la danza. Le inquadrature cambiano, la luce segue.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="/it/download" class="btn-primary">Scarica MyStrow ↓</a>
+        <a href="tutoriel-debuter-mystrow" class="btn-outline">Guida per principianti: iniziare con MyStrow →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTICLES LIÉS -->
+  <section class="section-bg">
+    <div class="wrap">
+      <div class="section-tag">Continua</div>
+      <h2>Articoli e risorse correlati</h2>
+      <div class="related-grid">
+        <a href="synchroniser-mystrow-logiciel-dj" class="related-card">
+          <div class="rc-tag">Tutorial · Intermedio</div>
+          <h3>Sincronizzare MyStrow con il software DJ</h3>
+          <p>Cattura audio o MIDI Clock: fai seguire alle luci il ritmo della musica, su PC e Mac.</p>
+        </a>
+        <a href="automatisation-lumieres-dmx-mystrow" class="related-card">
+          <div class="rc-tag">Tutorial · Intermedio</div>
+          <h3>Automatizzare le luci DMX - REC Luci</h3>
+          <p>Registra le tue azioni dal vivo e trasformale in sequenze riproducibili all'infinito.</p>
+        </a>
+        <a href="tutoriel-debuter-mystrow" class="related-card">
+          <div class="rc-tag">Tutorial · Principianti</div>
+          <h3>Iniziare con MyStrow - patch, gruppi e primo show</h3>
+          <p>Una guida passo dopo passo per accendere i tuoi primi proiettori DMX, dall'installazione al primo look.</p>
+        </a>
+        <a href="light-programming" class="related-card">
+          <div class="rc-tag">Funzione</div>
+          <h3>Programmazione luci e timeline</h3>
+          <p>Costruisci i tuoi show in anticipo su una timeline visiva con keyframe e clip modificabili.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-main">
+    <a href="./" class="footer-logo">MY<em>STROW</em></a>
+    <nav class="footer-links" aria-label="Piè di pagina"><a href="download">Download</a><a href="whats-new">Novità</a><a href="/activate?lang=en">Attiva un prodotto</a><a href="#pricing">Prezzi</a><a href="terms">Condizioni di vendita</a><a href="legal-notice">Note legali</a><a href="privacy">Privacy</a><a href="contact">Contatti</a></nav>
+    <div class="footer-nl">
+      <form class="nl-form" onsubmit="handleNewsletter(event)">
+        <input type="email" id="nl-email" placeholder="Il tuo indirizzo email" required>
+        <button type="submit">Iscriviti</button>
+      </form>
+      <div class="nl-msg" id="nl-msg"></div>
+    </div>
+  </div>
+  <div style="display:flex;gap:20px;align-items:center;justify-content:center;padding:10px 0;">
+    <a href="https://www.instagram.com/niko_mystrow_dmx/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="color:#888;display:flex;align-items:center;gap:7px;font-size:12px;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:color .18s" onmouseover="this.style.color='#E1306C'" onmouseout="this.style.color='#888'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg> Instagram</a>
+    <a href="https://www.tiktok.com/@niko_mystrow" target="_blank" rel="noopener noreferrer" aria-label="TikTok" style="color:#888;display:flex;align-items:center;gap:7px;font-size:12px;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:color .18s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#888'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.2 8.2 0 004.79 1.53V6.75a4.85 4.85 0 01-1.02-.06z"/></svg> TikTok</a>
+  </div>
+  <div class="footer-copy">© 2026 MyStrow · Tutti i diritti riservati</div>
+</footer>
+
+<script>
+function handleNewsletter(e) {
+  e.preventDefault();
+  var email = document.getElementById('nl-email').value;
+  if (!email) return;
+  var btn = e.target.querySelector('button');
+  var msg = document.getElementById('nl-msg');
+  btn.disabled = true;
+  btn.style.opacity = '0.6';
+  fetch('https://us-central1-mystrow-907be.cloudfunctions.net/subscribe_newsletter', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: email, lang: 'en' })
+  }).then(function(r) {
+    if (r.ok || r.status === 204) { msg.textContent = '✓ Benvenuto!'; msg.className = 'nl-msg ok'; }
+    else { msg.textContent = 'Si è verificato un errore.'; msg.className = 'nl-msg err'; btn.disabled = false; btn.style.opacity = ''; }
+  }).catch(function() { msg.textContent = 'Si è verificato un errore.'; msg.className = 'nl-msg err'; btn.disabled = false; btn.style.opacity = ''; });
+}
+</script>
+<script src="../nav.js?v=12" defer></script>
+<script src="../mobile-nav.js?v=12"></script>
+<script src="/lang-suggest.js" defer></script>
+</body>
+</html>
+

@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Sincronizzare MyStrow con il software DJ e la musica (PC e Mac) | MyStrow</title>
+  <meta name="description" content="Sincronizza MyStrow con il tuo software DJ tramite cattura audio o MIDI Clock: Traktor, rekordbox, Serato, VirtualDJ. PC e Mac in un'unica guida.">
+  <meta name="keywords" content="sincronizzare MyStrow musica, MIDI Clock luci DJ, loopback audio luci, MIDI clock Traktor, luci rekordbox, luci Serato, luci DDJ-400, BlackHole Mac, loopMIDI, IAC Driver">
+  <link rel="canonical" href="https://mystrow.fr/it/synchroniser-mystrow-logiciel-dj">
+
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="fr" href="https://mystrow.fr/synchroniser-mystrow-logiciel-dj">
+  <link rel="alternate" hreflang="en" href="https://mystrow.fr/en/synchroniser-mystrow-logiciel-dj">
+  <link rel="alternate" hreflang="de" href="https://mystrow.fr/de/synchroniser-mystrow-logiciel-dj">
+  <link rel="alternate" hreflang="es" href="https://mystrow.fr/es/synchroniser-mystrow-logiciel-dj">
+  <link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/synchroniser-mystrow-logiciel-dj">
+  <link rel="alternate" hreflang="it" href="https://mystrow.fr/it/synchroniser-mystrow-logiciel-dj">
+  <link rel="alternate" hreflang="x-default" href="https://mystrow.fr/synchroniser-mystrow-logiciel-dj">
+<!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mystrow.fr/it/synchroniser-mystrow-logiciel-dj">
+  <meta property="og:title" content="Sincronizzare MyStrow con il software DJ e la musica (PC e Mac)">
+  <meta property="og:description" content="Cattura audio o MIDI Clock: fai seguire alle luci il ritmo della tua musica. Traktor, rekordbox, Serato, VirtualDJ - PC e Mac.">
+  <meta property="og:image" content="https://mystrow.fr/og-image-en.webp">
+  <meta property="og:site_name" content="MyStrow">
+  <meta property="og:locale" content="it_IT">
+  <meta property="article:published_time" content="2026-06-01">
+  <meta property="article:author" content="MyStrow">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sincronizzare MyStrow con il software DJ e la musica (PC e Mac)">
+  <meta name="twitter:description" content="Cattura audio o MIDI Clock: fai seguire alle luci il ritmo della tua musica. Traktor, rekordbox, Serato, VirtualDJ.">
+  <meta name="twitter:image" content="https://mystrow.fr/og-image-en.webp">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- JSON-LD BlogPosting -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Sincronizzare MyStrow con il software DJ e la musica (PC e Mac)",
+  "description": "La guida completa per sincronizzare MyStrow con la tua musica: cattura audio o MIDI Clock. Traktor, rekordbox, Serato, VirtualDJ - versioni PC (Windows) e Mac.",
+  "image": "https://mystrow.fr/og-image-en.webp",
+  "author": {
+    "@type": "Organization",
+    "name": "MyStrow",
+    "url": "https://mystrow.fr"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MyStrow",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://mystrow.fr/favicon.ico"
+    }
+  },
+  "datePublished": "2026-06-01",
+  "dateModified": "2026-06-01",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://mystrow.fr/it/synchroniser-mystrow-logiciel-dj"
+  },
+  "url": "https://mystrow.fr/it/synchroniser-mystrow-logiciel-dj",
+  "keywords": [
+    "sincronizzare MyStrow musica",
+    "MIDI Clock luci DJ",
+    "loopback audio luci",
+    "MIDI clock Traktor",
+    "luci rekordbox",
+    "luci Serato",
+    "luci DDJ-400",
+    "BlackHole Mac",
+    "loopMIDI",
+    "IAC Driver"
+  ],
+  "video": {
+    "@type": "VideoObject",
+    "name": "Sincronizzare musica e luci DMX con MyStrow - la guida completa",
+    "description": "Come far reagire le tue luci DMX al ritmo della musica con MyStrow: cattura audio e MIDI Clock, con VirtualDJ, rekordbox, Spotify e Traktor.",
+    "embedUrl": "https://www.youtube.com/embed/QG2NN5wVLWU",
+    "url": "https://youtu.be/QG2NN5wVLWU",
+    "thumbnailUrl": "https://img.youtube.com/vi/QG2NN5wVLWU/maxresdefault.jpg",
+    "uploadDate": "2026-06-01T00:00:00+02:00"
+  }
+}
+  </script>
+
+  <!-- BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://mystrow.fr/it/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tutorial",
+      "item": "https://mystrow.fr/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Sincronizzare MyStrow con il software DJ e la musica",
+      "item": "https://mystrow.fr/it/synchroniser-mystrow-logiciel-dj"
+    }
+  ]
+}
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #080807; --bg2: #0e0d09; --bg3: #141310;
+      --accent: #E2CE16; --accent-glow: rgba(226,206,22,0.16);
+      --accent-border: rgba(226,206,22,0.22);
+      --text: #f4f1e8; --muted: #7a7570;
+      --card: rgba(255,255,255,0.03); --border: rgba(226,206,22,0.14);
+      --green: #22c55e; --red: #ff5555;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; overflow-x: hidden; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+    .wrap-narrow { max-width: 820px; margin: 0 auto; padding: 0 28px; }
+    header { position: sticky; top: 0; z-index: 100; background: rgba(6,6,5,0.88); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+    nav { display: flex; align-items: center; height: 68px; padding: 0 40px; max-width: 1280px; margin: 0 auto; gap: 32px; }
+    .nav-logo { display: flex; align-items: center; text-decoration: none; font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--text); letter-spacing: 1px; }
+    .nav-logo em { color: var(--accent); font-style: normal; }
+    .nav-links { display: flex; gap: 32px; align-items: center; flex: 1; justify-content: center; }
+    .nav-links a { color: rgba(255,255,255,0.75); font-size: 12px; font-weight: 600; text-decoration: none; letter-spacing: 0.8px; text-transform: uppercase; transition: color 0.18s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+    .btn-primary { background: var(--accent); color: #0c0b00; border: none; padding: 10px 24px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; text-decoration: none; transition: opacity 0.2s; display: inline-block; }
+    .btn-primary:hover { opacity: 0.86; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.2); padding: 10px 24px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; text-decoration: none; transition: border-color 0.2s, color 0.2s; display: inline-block; }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .section-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+    h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 6vw, 68px); line-height: 0.95; letter-spacing: 1px; margin-bottom: 24px; }
+    h1 em { font-style: normal; color: var(--accent); }
+    h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(26px, 4vw, 40px); margin-bottom: 16px; line-height: 1.05; }
+    h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 10px; color: var(--text); }
+    .hero-section { padding: 80px 0 50px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 7px; background: rgba(226,206,22,0.08); border: 1px solid rgba(226,206,22,0.2); border-radius: 999px; padding: 5px 14px; font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: 0.5px; margin-bottom: 20px; }
+    .hero-meta { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+    .hero-meta span { font-size: 12px; color: var(--muted); }
+    .hero-meta strong { color: var(--accent); }
+    .hero-sub { font-size: 17px; color: var(--muted); max-width: 660px; margin-bottom: 36px; line-height: 1.65; }
+    .section { padding: 56px 0; }
+    .section-bg { background: var(--bg2); padding: 56px 0; }
+    .prose { color: var(--muted); font-size: 15px; line-height: 1.85; }
+    .prose p { margin-bottom: 20px; }
+    .prose strong { color: var(--text); font-weight: 600; }
+    .prose a { color: var(--accent); text-decoration: none; }
+    .prose a:hover { text-decoration: underline; }
+    .breadcrumb { font-size: 12px; color: var(--muted); margin-bottom: 24px; }
+    .breadcrumb a { color: var(--muted); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb span { color: var(--accent); }
+
+    /* Two method cards */
+    .method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 36px; }
+    .method-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 26px 28px; }
+    .method-card .m-icon { font-size: 28px; margin-bottom: 12px; }
+    .method-card h3 { font-size: 19px; margin-bottom: 8px; }
+    .method-card p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .method-card .m-tag { display:inline-block; font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--accent); background:rgba(226,206,22,0.10); border:1px solid var(--accent-border); padding:2px 10px; border-radius:20px; margin-bottom:14px; }
+
+    /* OS toggle */
+    .os-tabs { display: flex; gap: 12px; justify-content: center; margin: 0 auto 8px; flex-wrap: wrap; }
+    .os-tab { display: inline-flex; align-items: center; gap: 9px; background: var(--bg3); border: 1px solid var(--border); color: var(--text); font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: 0.5px; padding: 13px 30px; border-radius: 999px; cursor: pointer; transition: all 0.18s; }
+    .os-tab:hover { border-color: rgba(226,206,22,0.45); }
+    .os-tab.active { background: var(--accent); color: #0c0b00; border-color: var(--accent); }
+    .os-panel { display: none; }
+    .os-panel.active { display: block; animation: fade 0.25s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    /* Software chooser */
+    .chooser-label { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+    .sw-tabs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .sw-tab { background: var(--bg3); border: 1px solid var(--border); color: var(--text); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.4px; padding: 10px 20px; border-radius: 999px; cursor: pointer; transition: all 0.18s; }
+    .sw-tab:hover { border-color: rgba(226,206,22,0.45); }
+    .sw-tab.active { background: var(--accent); color: #0c0b00; border-color: var(--accent); }
+    .sw-panel { display: none; }
+    .sw-panel.active { display: block; animation: fade 0.25s ease; }
+    .sub-method { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 21px; color: var(--accent); margin: 40px 0 4px; }
+    .os-pc .mac-only { display: none !important; }
+    .os-mac .pc-only { display: none !important; }
+
+    /* Steps */
+    .step-list { display: flex; flex-direction: column; gap: 24px; margin-top: 28px; }
+    .step { display: flex; gap: 18px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 34px; height: 34px; background: var(--accent); color: #000; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 17px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .step-body h3 { margin-bottom: 6px; font-size: 17px; }
+    .step-body p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .step-body code { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 5px; padding: 1px 7px; font-size: 13px; color: var(--accent); font-family: 'Barlow Condensed', monospace; }
+
+    .highlight-box { background: rgba(226,206,22,0.05); border: 1px solid var(--accent-border); border-radius: 12px; padding: 26px 30px; margin-top: 30px; }
+    .highlight-box h3 { color: var(--accent); margin-bottom: 12px; font-size: 17px; }
+    .highlight-box p { color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .note-box { background: rgba(255,255,255,0.03); border-left: 3px solid var(--accent); border-radius: 8px; padding: 18px 22px; margin-top: 24px; }
+    .note-box p { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0; }
+    .note-box strong { color: var(--text); }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; }
+    .check-list li { display: flex; gap: 10px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .check-list li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .check-list li strong { color: var(--text); }
+
+    /* Video embed (responsive 16:9) */
+    .video-embed { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 14px; border: 1px solid var(--border); margin: 36px 0 0; }
+    .video-embed iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; border-radius: 14px; }
+    .video-lang-note { display: flex; gap: 12px; align-items: flex-start; background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 10px; padding: 14px 16px; margin: -22px 0 40px; }
+    .video-lang-note svg { width: 24px; height: 16px; border-radius: 2px; display: block; flex-shrink: 0; margin-top: 3px; }
+    .video-lang-note p { color: var(--muted); font-size: 13.5px; line-height: 1.65; margin: 0; }
+    .video-lang-note strong { color: var(--text); font-weight: 600; }
+    .video-lang-note em { color: var(--text); font-style: normal; }
+
+    /* Comparison table */
+    .cmp-wrap { overflow-x: auto; margin-top: 32px; border: 1px solid var(--border); border-radius: 14px; }
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 680px; }
+    table.cmp th, table.cmp td { text-align: left; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    table.cmp thead th { background: var(--bg3); color: var(--text); font-family: 'Barlow Condensed', sans-serif; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; font-size: 13px; }
+    table.cmp tbody td { color: var(--muted); vertical-align: top; }
+    table.cmp tbody td strong { color: var(--text); }
+    table.cmp tr:last-child td { border-bottom: none; }
+    .yes { color: var(--green); font-weight: 700; }
+    .no { color: var(--red); font-weight: 700; }
+
+    .cta-block { text-align: center; padding: 70px 0; }
+    .cta-block h2 { margin-bottom: 16px; }
+    .cta-block p { color: var(--muted); margin-bottom: 32px; font-size: 16px; }
+    .article-nav { display: flex; justify-content: space-between; align-items: center; padding: 32px 0; border-top: 1px solid var(--border); margin-top: 8px; gap: 16px; flex-wrap: wrap; }
+    .article-nav a { color: var(--muted); font-size: 13px; text-decoration: none; transition: color 0.18s; }
+    .article-nav a:hover { color: var(--accent); }
+    .related-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 32px; }
+    .related-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; text-decoration: none; transition: border-color 0.2s; display: block; }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card .rc-tag { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    .related-card h3 { font-size: 15px; color: var(--text); margin-bottom: 6px; }
+    .related-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    /* Nav dropdown */
+    .nav-dropdown-wrap { position: relative; }
+    .nav-dropdown-wrap > a { display: flex; align-items: center; gap: 5px; }
+    .nav-dropdown-wrap > a .nav-chevron { font-size: 9px; opacity: 0.5; transition: transform 0.22s, opacity 0.22s; display: inline-block; }
+    .nav-dropdown-wrap:hover > a .nav-chevron { transform: rotate(180deg); opacity: 1; }
+    .nav-mega { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(-8px); width: 700px; padding: 10px; background: #0c0b08; border: 1px solid rgba(226,206,22,0.16); border-radius: 14px; display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 300; box-shadow: 0 24px 64px rgba(0,0,0,0.7); }
+    .nav-mega::before { content: ''; position: absolute; top: -16px; left: 0; right: 0; height: 16px; }
+    .nav-mega::after { content: ''; position: absolute; top: -5px; left: 50%; transform: translateX(-50%) rotate(45deg); width: 9px; height: 9px; background: #0c0b08; border-left: 1px solid rgba(226,206,22,0.16); border-top: 1px solid rgba(226,206,22,0.16); }
+    .nav-dropdown-wrap:hover .nav-mega { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(10px); }
+    .mega-item { display: flex; align-items: flex-start; gap: 11px; padding: 13px 14px; border-radius: 9px; text-decoration: none; color: var(--text); transition: background 0.15s; text-transform: none; letter-spacing: 0; font-size: 13px; }
+    .mega-item:hover { background: rgba(226,206,22,0.06); }
+    .mega-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; line-height: 1; }
+    .mega-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.3px; color: var(--text); margin-bottom: 3px; line-height: 1.2; }
+    .mega-desc { font-size: 11px; color: var(--muted); line-height: 1.45; }
+
+    /* Lang dropdown */
+    .lang-selector { position: relative; display: inline-flex; }
+    .lang-selector-btn { display: flex; align-items: center; gap: 6px; background: transparent; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; padding: 5px 10px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 1px; cursor: pointer; transition: all 0.18s; white-space: nowrap; font-family: inherit; }
+    .lang-selector-btn:hover, .lang-selector:focus-within .lang-selector-btn { border-color: var(--accent); color: var(--accent); }
+    .lang-chevron { font-size:9px; opacity:.5; margin-left:2px; transition: transform .18s; display:inline-block; }
+    .lang-selector:hover .lang-chevron, .lang-selector:focus-within .lang-chevron { transform: rotate(180deg); opacity:.8; }
+    .lang-dropdown { display: none; position: absolute; top: calc(100% + 7px); right: 0; background: #141414; border: 1px solid #2a2a2a; border-radius: 8px; padding: 6px 0; min-width: 110px; z-index: 999; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+    .lang-selector:hover .lang-dropdown, .lang-selector:focus-within .lang-dropdown { display: block; }
+    .lang-dropdown a, .lang-dropdown span { display: flex; align-items: center; gap: 8px; padding: 7px 14px; font-size: 12px; font-weight: 600; color: var(--muted); text-decoration: none; letter-spacing: 1px; transition: color .15s, background .15s; white-space: nowrap; }
+    .lang-dropdown a:hover { color: var(--accent); background: rgba(255,215,0,.05); }
+    .lang-dropdown span { color: var(--accent); cursor: default; }
+
+    footer { border-top: 1px solid var(--border); padding: 40px 0 24px; }
+    .footer-main { max-width: 1080px; margin: 0 auto; padding: 0 28px 28px; display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--text); text-decoration: none; letter-spacing: 1px; flex-shrink: 0; }
+    .footer-logo em { font-style: normal; color: var(--accent); }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text); }
+    .footer-nl { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .nl-form { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: border-color .2s; }
+    .nl-form:focus-within { border-color: var(--accent); }
+    .nl-form input[type="email"] { background: #111; border: none; padding: 10px 16px; color: var(--text); font-size: 13px; outline: none; width: 200px; }
+    .nl-form input[type="email"]::placeholder { color: #555; }
+    .nl-form button { background: var(--accent); color: #000; border: none; padding: 10px 18px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 14px; letter-spacing: .5px; text-transform: uppercase; cursor: pointer; white-space: nowrap; transition: background .18s; }
+    .nl-form button:hover { background: #ffd700; }
+    .nl-msg { font-size: 11px; min-height: 14px; }
+    .nl-msg.ok  { color: var(--accent); }
+    .nl-msg.err { color: #ff5555; }
+    .footer-copy { color: var(--muted); font-size: 11px; text-align: center; border-top: 1px solid var(--border); padding-top: 16px; max-width: 1080px; margin: 0 auto; padding-left: 28px; padding-right: 28px; }
+
+    @media (max-width: 680px) {
+      nav { padding: 0 14px; gap: 8px; }
+      .nav-links { display: none; }
+      .method-grid { grid-template-columns: 1fr; }
+      .related-grid { grid-template-columns: 1fr; }
+      .footer-main { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .footer-nl { align-items: flex-start; }
+    }
+  </style>
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <!-- Google tag (gtag.js) - Consent Mode v2 RGPD -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("consent","default",{"analytics_storage":"denied","ad_storage":"denied","wait_for_update":500});
+    gtag("js", new Date());
+    gtag("config", "G-4G9MXM0ENS");
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4G9MXM0ENS"></script>
+  <script src="/cookie-consent.js?v=4" defer></script>
+<link rel="stylesheet" href="../mobile-nav.css?v=6">
+</head>
+<body>
+
+
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero-section">
+    <div class="wrap-narrow">
+      <nav class="breadcrumb" aria-label="Percorso">
+        <a href="./">Home</a> &nbsp;/&nbsp;
+        <a href="blog">Tutorial</a> &nbsp;/&nbsp;
+        <span>Sincronizzare MyStrow con il software DJ e la musica</span>
+      </nav>
+      <div class="hero-badge">🎚️ Guida · DJ e sincronizzazione</div>
+      <h1>Sincronizzare MyStrow con il tuo <em>software DJ</em> e la tua musica</h1>
+      <p class="hero-sub">Fai seguire alle tue luci il ritmo esatto della musica. Due metodi semplici - cattura audio e MIDI Clock - spiegati per <strong>PC (Windows)</strong> e per <strong>Mac</strong> : Traktor, VirtualDJ, rekordbox, Serato… o semplicemente un'app come Spotify o KaraFun.</p>
+      <div class="hero-meta">
+        <span>Di <strong>MyStrow</strong></span>
+        <span>·</span>
+        <span>Pubblicato il <strong>1 giugno 2026</strong></span>
+        <span>·</span>
+        <span>⏱ Tempo di lettura: <strong>7 min</strong></span>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="#guide" class="btn-primary">Vai alla guida ↓</a>
+        <a href="download" class="btn-outline">Scarica MyStrow ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO : LES 2 MÉTHODES -->
+  <section class="section">
+    <div class="wrap-narrow">
+      <div class="section-tag">Il principio</div>
+      <h2>Due modi per far seguire le luci</h2>
+      <div class="prose">
+        <p>In modalità <strong>LIVE</strong> (IA Luci), MyStrow può guidare automaticamente tutto il palco a ritmo di musica: flash sulla cassa, crescendo sulle salite, esplosione di colori sul drop. Per farlo deve «capire» cosa stai suonando. Ci sono due modi per dargli questa informazione:</p>
+      </div>
+
+      <div class="method-grid">
+        <div class="method-card">
+          <div class="m-icon">🔊</div>
+          <span class="m-tag">Il più semplice</span>
+          <h3>Cattura audio</h3>
+          <p>MyStrow «ascolta» l'uscita audio del computer e rileva da solo battiti, energia e sezioni del brano. Nessuna impostazione del tempo, e funziona con qualsiasi sorgente - <strong>Spotify, KaraFun</strong>, YouTube o un semplice file audio.</p>
+        </div>
+        <div class="method-card">
+          <div class="m-icon">🎛️</div>
+          <span class="m-tag">Il più preciso</span>
+          <h3>MIDI Clock</h3>
+          <p>Il tuo software DJ invia il suo clock di tempo (i BPM) direttamente a MyStrow. Tempi perfetti e solidissimi, ideale in club o sul palco. Serve un piccolo ponte software per collegare le due applicazioni.</p>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <p>💡 <strong>Quale scegliere? Dipende dal tuo software.</strong> Alcuni possono inviare il loro tempo a MyStrow, altri no:</p>
+        <ul class="check-list" style="margin-top:14px;">
+          <li><strong>Traktor e VirtualDJ</strong> - inviano il loro tempo → <strong>MIDI Clock</strong>, sincronizzazione perfetta.</li>
+          <li><strong>rekordbox e Serato</strong> - non inviano il tempo → <strong>cattura audio</strong> (o un ponte «Ableton Link → MIDI»).</li>
+          <li><strong>Spotify, KaraFun, YouTube…</strong> - sono semplici player, senza tempo da inviare → <strong>cattura audio</strong>.</li>
+        </ul>
+        <p style="margin-top:14px;margin-bottom:0;">Niente paura: qui sotto scegli il tuo computer e poi il tuo software, e MyStrow ti mostra direttamente i passaggi giusti.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="section">
+    <div class="wrap-narrow">
+      <div class="section-tag">In video</div>
+      <h2>La guida in video</h2>
+      <div class="prose"><p>Preferisci guardare? Ti mostriamo tutto sullo schermo: cattura audio e MIDI Clock, con VirtualDJ, rekordbox, Spotify e Traktor.</p></div>
+      <div id="video" class="video-embed">
+        <iframe
+          src="https://www.youtube.com/embed/QG2NN5wVLWU?cc_load_policy=1&amp;cc_lang_pref=en&amp;hl=en"
+          title="Sincronizzare musica e luci DMX con MyStrow - la guida completa"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+      </div>
+      <div class="video-lang-note">
+        <span aria-hidden="true"><svg viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="10" height="20" fill="#002654"/><rect x="20" width="10" height="20" fill="#ce1126"/></svg></span>
+        <p><strong>Nota: questo video è commentato in francese.</strong> Nessun problema: YouTube offre <strong>sottotitoli in inglese</strong>, che puoi tradurre automaticamente in italiano, e una <strong>traccia audio doppiata in inglese</strong>. Attiva i sottotitoli e scegli l'italiano da ⚙️ → <em>Sottotitoli → Traduzione automatica</em>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDE : SÉLECTEUR ORDINATEUR + LOGICIEL -->
+  <section class="section-bg" id="guide">
+    <div class="wrap-narrow">
+      <div style="text-align:center;margin-bottom:36px;">
+        <div class="section-tag" style="margin-bottom:8px;">La guida passo dopo passo</div>
+        <h2 style="margin-bottom:10px;">Scegli il tuo sistema e il tuo software</h2>
+        <p class="prose" style="margin-bottom:26px;">Seleziona il tuo computer, poi il software che usi: MyStrow ti mostra direttamente i passaggi giusti.</p>
+
+        <div class="chooser-label">1 · Il tuo computer</div>
+        <div class="os-tabs">
+          <button class="os-tab active" data-os="pc">💻 PC / Windows</button>
+          <button class="os-tab" data-os="mac">🍎 Mac</button>
+        </div>
+
+        <div class="chooser-label" style="margin-top:24px;">2 · Il tuo software</div>
+        <div class="sw-tabs">
+          <button class="sw-tab active" data-sw="traktor">Traktor</button>
+          <button class="sw-tab" data-sw="virtualdj">VirtualDJ</button>
+          <button class="sw-tab" data-sw="rekordbox">rekordbox / Serato</button>
+          <button class="sw-tab" data-sw="player">Spotify · KaraFun · altro</button>
+        </div>
+      </div>
+
+      <div id="guide-content" class="os-pc">
+
+        <!-- ============ TRAKTOR ============ -->
+        <div class="sw-panel active" id="sw-traktor">
+          <h3 style="font-size:24px;color:var(--accent);margin-bottom:4px;">Traktor - sincronizzazione perfetta via MIDI Clock</h3>
+          <p class="prose" style="margin-bottom:0;">Traktor invia il suo tempo in modo nativo: è la via più precisa. Lo colleghiamo a MyStrow tramite una piccola porta MIDI virtuale.</p>
+          <div class="step-list">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <h3>Crea la porta MIDI virtuale «MyStrow»</h3>
+                <p class="pc-only">Installa <strong>loopMIDI</strong> (gratuito, di Tobias Erichsen) e crea una porta chiamata <code>MyStrow</code>. MyStrow può anche configurarla per te.</p>
+                <p class="mac-only">Su Mac è integrato: apri <strong>Configurazione MIDI Audio</strong> → menu <em>Finestra</em> → <em>Mostra MIDI Studio</em> → doppio clic su <strong>Driver IAC</strong> → spunta <em>«Il dispositivo è online»</em> e chiama un bus <code>MyStrow</code>.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <h3>Attiva il MIDI Clock in Traktor</h3>
+                <p>Preferences → <em>Controller Manager</em> → <em>Add → Generic MIDI</em>, imposta l'<em>Out-Port</em> su <code class="pc-only">MyStrow</code><code class="mac-only">IAC - MyStrow</code>. Poi Preferences → <em>External Sync</em> → spunta <em>Enable MIDI Clock</em>. Infine, nel pannello <strong>MASTER CLOCK</strong> (l'icona del metronomo in alto a sinistra), fai clic sul pulsante <em>MIDI Start</em> (diventa blu).</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <h3>Scegli «MIDI Clock» in MyStrow</h3>
+                <p>Passa MyStrow in modalità <strong>LIVE</strong> e seleziona la sorgente <strong>MIDI Clock</strong>. È agganciato ai BPM di Traktor: battiti e tempo perfettamente sincronizzati.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ VIRTUALDJ ============ -->
+        <div class="sw-panel" id="sw-virtualdj">
+          <h3 style="font-size:24px;color:var(--accent);margin-bottom:4px;">VirtualDJ - MIDI Clock (testato e funzionante)</h3>
+          <p class="prose" style="margin-bottom:0;">VirtualDJ invia il suo tempo a MyStrow tramite una porta MIDI virtuale. Tre passaggi e sei operativo.</p>
+          <div class="step-list">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <h3>Crea la porta MIDI virtuale «MyStrow»</h3>
+                <p class="pc-only">Installa <strong>loopMIDI</strong> (gratuito) e crea una porta chiamata <code>MyStrow</code>.</p>
+                <p class="mac-only">Su Mac è integrato: <strong>Configurazione MIDI Audio</strong> → <em>Finestra</em> → <em>Mostra MIDI Studio</em> → doppio clic su <strong>Driver IAC</strong> → spunta <em>«Il dispositivo è online»</em> e chiama un bus <code>MyStrow</code>.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <h3>Attiva l'uscita del clock in VirtualDJ</h3>
+                <p>Apri le impostazioni di VirtualDJ → scheda <strong>Controllers</strong> → seleziona <strong>MyStrow</strong> nell'elenco → attiva <strong>MIDI Clock Output</strong>. Fatto: VirtualDJ invia il suo tempo.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <h3>Scegli «MIDI Clock» in MyStrow</h3>
+                <p>Passa MyStrow in modalità <strong>LIVE</strong> e seleziona il <strong>MIDI Clock</strong>. I BPM di VirtualDJ guidano direttamente le tue luci.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ REKORDBOX / SERATO ============ -->
+        <div class="sw-panel" id="sw-rekordbox">
+          <h3 style="font-size:24px;color:var(--accent);margin-bottom:4px;">rekordbox / Serato</h3>
+          <p class="prose" style="margin-bottom:0;">Queste due applicazioni <strong>non inviano</strong> il tempo (MIDI Clock). Due opzioni: la più semplice è catturare l'audio; la più precisa è aggiungere un piccolo ponte «Ableton Link → MIDI».</p>
+
+          <div class="sub-method">Opzione A - Catturare l'audio (consigliata)</div>
+          <div class="step-list">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <h3>Configura la cattura audio</h3>
+                <p class="pc-only">Su Windows non c'è nulla da installare: MyStrow cattura l'uscita audio tramite il <strong>loopback WASAPI</strong> integrato.</p>
+                <p class="mac-only">Su Mac, installa il driver audio virtuale gratuito <strong>BlackHole 2ch</strong>, poi crea un <em>Dispositivo a uscita multipla</em> (Configurazione MIDI Audio) che raggruppa <strong>altoparlanti + BlackHole</strong>. Invia l'audio del software a quel dispositivo: lo senti E va anche a BlackHole.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <h3>Scegli la sorgente in MyStrow</h3>
+                <p>In <strong>LIVE</strong>, seleziona <span class="pc-only">la tua uscita (o direttamente il tuo controller) come sorgente</span><span class="mac-only"><strong>BlackHole 2ch</strong> come sorgente di ingresso</span>. MyStrow rileva i battiti da solo.</p>
+              </div>
+            </div>
+          </div>
+          <div class="note-box">
+            <p>🎧 <strong>Scheda audio come un DDJ-400:</strong> l'audio esce dal controller, non dall'uscita predefinita del computer. Seleziona quindi <span class="pc-only">il <strong>DDJ-400 come sorgente</strong> in MyStrow (se il tuo software funziona in <strong>ASIO esclusivo</strong>, la cattura diventa impossibile: in quel caso usa l'opzione B)</span><span class="mac-only">il controller, oppure instrada il suo master verso BlackHole tramite il dispositivo a uscita multipla</span>.</p>
+          </div>
+
+          <div class="sub-method">Opzione B - MIDI Clock tramite un ponte Ableton Link</div>
+          <div class="step-list">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <h3>Crea la porta MIDI virtuale «MyStrow»</h3>
+                <p class="pc-only">Installa <strong>loopMIDI</strong> e crea una porta chiamata <code>MyStrow</code>.</p>
+                <p class="mac-only">Attiva il bus <strong>IAC</strong> integrato in macOS e chiama un bus <code>MyStrow</code> (da Configurazione MIDI Audio → MIDI Studio → Driver IAC).</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <h3>Attiva Ableton Link + il ponte</h3>
+                <p>Attiva <strong>Ableton Link</strong> in rekordbox / Serato, poi avvia un ponte «Link → MIDI Clock» (ad es. lo strumento della community <em>Rekordbox-Midi-Clock</em>) e fagli inviare il clock alla porta <code class="pc-only">MyStrow</code><code class="mac-only">IAC - MyStrow</code>.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <h3>Scegli «MIDI Clock» in MyStrow</h3>
+                <p>In <strong>LIVE</strong>, seleziona la sorgente <strong>MIDI Clock</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ SPOTIFY / KARAFUN / AUTRE ============ -->
+        <div class="sw-panel" id="sw-player">
+          <h3 style="font-size:24px;color:var(--accent);margin-bottom:4px;">Spotify, KaraFun, YouTube… o qualsiasi altro player</h3>
+          <p class="prose" style="margin-bottom:0;">Queste app producono semplicemente audio, senza tempo da inviare. MyStrow <strong>ascolta quell'audio</strong> e rileva i battiti da solo. È il metodo più semplice: nessuna impostazione del tempo.</p>
+          <div class="step-list">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <h3>Riproduci la musica come al solito</h3>
+                <p>Riproduci il brano in Spotify, KaraFun, YouTube o nel tuo player abituale, sull'uscita audio normale del computer.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <h3>Configura la cattura audio</h3>
+                <p class="pc-only">Su Windows non c'è nulla da installare: MyStrow cattura l'uscita audio tramite il <strong>loopback WASAPI</strong> integrato.</p>
+                <p class="mac-only">Su Mac, installa il driver audio virtuale gratuito <strong>BlackHole 2ch</strong>, poi crea un <em>Dispositivo a uscita multipla</em> (altoparlanti + BlackHole) in Configurazione MIDI Audio e invia lì l'audio di sistema.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <h3>Scegli la sorgente in MyStrow</h3>
+                <p>In <strong>LIVE</strong>, seleziona <span class="pc-only">la tua uscita audio come sorgente</span><span class="mac-only"><strong>BlackHole 2ch</strong> come sorgente di ingresso</span>. Le luci seguono la musica automaticamente.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TABLEAU RÉCAP PAR LOGICIEL -->
+  <section class="section">
+    <div class="wrap-narrow">
+      <div class="section-tag">Riepilogo</div>
+      <h2>Quale metodo per quale software?</h2>
+      <div class="prose"><p>La tabella qui sotto riassume l'approccio migliore per ogni applicazione DJ comune. Vale sia su PC sia su Mac.</p></div>
+
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th>Software</th>
+              <th>Compatibile?</th>
+              <th>MIDI Clock nativo?</th>
+              <th>Metodo consigliato</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Traktor Pro</strong></td>
+              <td><span class="yes">✅ Sì</span></td>
+              <td><span class="yes">✅ Sì</span></td>
+              <td>MIDI Clock diretto: il più stabile e il più preciso.</td>
+            </tr>
+            <tr>
+              <td><strong>rekordbox</strong></td>
+              <td><span class="yes">✅ Sì</span></td>
+              <td><span class="no">✕ No</span></td>
+              <td>Cattura audio, o un ponte Ableton Link → MIDI Clock.</td>
+            </tr>
+            <tr>
+              <td><strong>Serato DJ</strong></td>
+              <td><span class="yes">✅ Sì</span></td>
+              <td><span class="no">✕ No</span></td>
+              <td>Cattura audio, o un ponte Ableton Link → MIDI Clock.</td>
+            </tr>
+            <tr>
+              <td><strong>VirtualDJ</strong></td>
+              <td><span class="yes">✅ Sì</span></td>
+              <td><span class="yes">✅ Sì</span></td>
+              <td>MIDI Clock tramite loopMIDI (testato e funzionante), oppure cattura audio.</td>
+            </tr>
+            <tr>
+              <td><strong>Spotify, KaraFun, YouTube…</strong></td>
+              <td><span class="yes">✅ Sì</span></td>
+              <td><span class="no">-</span></td>
+              <td>Uscita audio normale: <strong>cattura audio</strong>. MyStrow rileva tutto senza configurazione.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight-box">
+        <h3>In breve</h3>
+        <p><strong>Per partire in fretta (festa, matrimonio, bar):</strong> cattura audio. Zero configurazione, funziona con qualsiasi musica, anche Spotify, KaraFun o YouTube sull'uscita normale.<br>
+        <strong>Per tempi perfetti (club, palco, grande show):</strong> MIDI Clock, con <strong>Traktor</strong> o <strong>VirtualDJ</strong> (entrambi lo inviano senza problemi tramite loopMIDI). Su Mac è ancora più semplice grazie al bus IAC integrato.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-bg">
+    <div class="wrap cta-block">
+      <h2>Pronto a far ballare le tue luci?</h2>
+      <p>Scarica MyStrow e fai partire il tuo primo show sincronizzato in pochi minuti.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="download" class="btn-primary">Scarica MyStrow ↓</a>
+        <a href="ai-lighting" class="btn-outline">Scopri IA Luci →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED -->
+  <section class="section">
+    <div class="wrap-narrow">
+      <div class="section-tag">Da leggere dopo</div>
+      <h2>Per approfondire</h2>
+      <div class="related-grid">
+        <a href="ai-lighting" class="related-card">
+          <div class="rc-tag">IA Luci</div>
+          <h3>Luci che reagiscono alla musica</h3>
+          <p>Come l'IA di MyStrow analizza il suono e guida tutto il palco in tempo reale.</p>
+        </a>
+        <a href="tutoriel-debuter-mystrow" class="related-card">
+          <div class="rc-tag">Principianti · DMX</div>
+          <h3>Iniziare con MyStrow</h3>
+          <p>Dall'installazione al tuo primo show luci, passo dopo passo e senza gergo.</p>
+        </a>
+        <a href="shop" class="related-card">
+          <div class="rc-tag">Hardware</div>
+          <h3>Controller AKAI APC mini</h3>
+          <p>Il controller consigliato per guidare a mano colori e livelli.</p>
+        </a>
+        <a href="blog" class="related-card">
+          <div class="rc-tag">Tutorial</div>
+          <h3>Tutte le guide MyStrow</h3>
+          <p>Trova tutti i nostri video tutorial e gli articoli passo dopo passo.</p>
+        </a>
+      </div>
+
+      <div class="article-nav">
+        <a href="blog">← Torna ai tutorial</a>
+        <a href="download">Scarica MyStrow →</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-main">
+    <a href="./" class="footer-logo">MY<em>STROW</em></a>
+    <nav class="footer-links" aria-label="Piè di pagina"><a href="download">Download</a><a href="whats-new">Novità</a><a href="/activate?lang=en">Attiva un prodotto</a><a href="#pricing">Prezzi</a><a href="terms">Condizioni di vendita</a><a href="legal-notice">Note legali</a><a href="privacy">Privacy</a><a href="contact">Contatti</a></nav>
+    <div class="footer-nl">
+      <form class="nl-form" onsubmit="handleNewsletter(event)">
+        <input type="email" id="nl-email" placeholder="Il tuo indirizzo email" required>
+        <button type="submit">Iscriviti</button>
+      </form>
+      <div class="nl-msg" id="nl-msg"></div>
+    </div>
+  </div>
+  <div style="display:flex;gap:20px;align-items:center;justify-content:center;padding:10px 0;">
+    <a href="https://www.instagram.com/niko_mystrow_dmx/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="color:#888;display:flex;align-items:center;gap:7px;font-size:12px;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:color .18s" onmouseover="this.style.color='#E1306C'" onmouseout="this.style.color='#888'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg> Instagram</a>
+    <a href="https://www.tiktok.com/@niko_mystrow" target="_blank" rel="noopener noreferrer" aria-label="TikTok" style="color:#888;display:flex;align-items:center;gap:7px;font-size:12px;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:color .18s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#888'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.2 8.2 0 004.79 1.53V6.75a4.85 4.85 0 01-1.02-.06z"/></svg> TikTok</a>
+  </div>
+  <div class="footer-copy">© 2026 MyStrow · Tutti i diritti riservati</div>
+</footer>
+
+<script>
+function handleNewsletter(e) {
+  e.preventDefault();
+  var email = document.getElementById('nl-email').value;
+  if (!email) return;
+  var btn = e.target.querySelector('button');
+  var msg = document.getElementById('nl-msg');
+  btn.disabled = true;
+  btn.style.opacity = '0.6';
+  fetch('https://us-central1-mystrow-907be.cloudfunctions.net/subscribe_newsletter', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: email, lang: 'en' })
+  }).then(function(r) {
+    if (r.ok || r.status === 204) { msg.textContent = '✓ Benvenuto!'; msg.className = 'nl-msg ok'; }
+    else { msg.textContent = 'Si è verificato un errore.'; msg.className = 'nl-msg err'; btn.disabled = false; btn.style.opacity = ''; }
+  }).catch(function() { msg.textContent = 'Si è verificato un errore.'; msg.className = 'nl-msg err'; btn.disabled = false; btn.style.opacity = ''; });
+}
+
+// Sélecteurs : ordinateur (PC/Mac) + logiciel
+(function () {
+  var content = document.getElementById('guide-content');
+
+  // 1 · Ordinateur → bascule la classe os-pc / os-mac sur le conteneur
+  var osTabs = document.querySelectorAll('.os-tab');
+  osTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var os = tab.getAttribute('data-os');
+      osTabs.forEach(function (t) { t.classList.toggle('active', t === tab); });
+      content.classList.toggle('os-pc', os === 'pc');
+      content.classList.toggle('os-mac', os === 'mac');
+    });
+  });
+
+  // 2 · Logiciel → affiche le panneau correspondant
+  var swTabs = document.querySelectorAll('.sw-tab');
+  swTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var sw = tab.getAttribute('data-sw');
+      swTabs.forEach(function (t) { t.classList.toggle('active', t === tab); });
+      document.querySelectorAll('.sw-panel').forEach(function (p) {
+        p.classList.toggle('active', p.id === 'sw-' + sw);
+      });
+    });
+  });
+})();
+</script>
+<script src="../nav.js?v=12" defer></script>
+<script src="../mobile-nav.js?v=12"></script>
+<script src="/lang-suggest.js" defer></script>
+</body>
+</html>

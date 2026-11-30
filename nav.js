@@ -142,13 +142,13 @@
       feat: "Funzionalità", featHref: "index.html#features",
       mega: [
         ["⚡", "Software luci DMX", "PC + nodo DMX. Controllo totale del palco in tempo reale.", "dmx-lighting-software.html"],
-        ["📱", "App mobile", "MyStrow su tablet Android o iPad: controlla i tuoi proiettori con un dito.", "../en/application-tablette.html"],
-        ["✨", "Luci con IA", "L'IA prende il controllo del palco o ti aiuta a programmare i tuoi show.", "../en/ai-lighting.html"],
-        ["🎬", "Programmazione luci", "Timeline visiva, keyframe, clip modificabili. Componi i tuoi show in anticipo.", "../en/light-programming.html"],
-        ["🎵", "Player audio e video", "Playlist e proiezioni gestite dalla stessa interfaccia.", "../en/audio-video-player.html"],
-        ["🗺️", "Pianta del palco interattiva", "Visualizza e controlla i gruppi di proiettori con un clic o un fader.", "../en/stage-plot.html"]
+        ["📱", "App mobile", "MyStrow su tablet Android o iPad: controlla i tuoi proiettori con un dito.", "application-tablette.html"],
+        ["✨", "Luci con IA", "L'IA prende il controllo del palco o ti aiuta a programmare i tuoi show.", "ai-lighting.html"],
+        ["🎬", "Programmazione luci", "Timeline visiva, keyframe, clip modificabili. Componi i tuoi show in anticipo.", "light-programming.html"],
+        ["🎵", "Player audio e video", "Playlist e proiezioni gestite dalla stessa interfaccia.", "audio-video-player.html"],
+        ["🗺️", "Pianta del palco interattiva", "Visualizza e controlla i gruppi di proiettori con un clic o un fader.", "stage-plot.html"]
       ],
-      top: [["Prezzi", "index.html#pricing"], ["Shop", "../en/shop.html"], ["FAQ", "index.html#faq"], ["Tutorial", "../en/blog.html"]],
+      top: [["Prezzi", "index.html#pricing"], ["Shop", "shop.html"], ["FAQ", "index.html#faq"], ["Tutorial", "blog.html"]],
       langLabel: "Scegli la lingua", signin: "Accedi", dl: "Scarica ↓", dlHref: "download.html"
     }
   };

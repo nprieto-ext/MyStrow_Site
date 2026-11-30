@@ -1,0 +1,532 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Contattaci - Supporto e FAQ MyStrow</title>
+  <meta name="description" content="Una domanda su MyStrow, sulla tua licenza o un bug? Usa il modulo di contatto o scrivi a nicolas@mystrow.fr. Rispondiamo entro 48 ore.">
+  <link rel="canonical" href="https://mystrow.fr/it/contact">
+
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="fr" href="https://mystrow.fr/contact">
+  <link rel="alternate" hreflang="en" href="https://mystrow.fr/en/contact">
+  <link rel="alternate" hreflang="de" href="https://mystrow.fr/de/contact">
+  <link rel="alternate" hreflang="es" href="https://mystrow.fr/es/contact">
+  <link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/contact">
+  <link rel="alternate" hreflang="it" href="https://mystrow.fr/it/contact">
+  <link rel="alternate" hreflang="x-default" href="https://mystrow.fr/contact">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mystrow.fr/it/contact">
+  <meta property="og:title" content="Contattaci - Supporto e FAQ MyStrow">
+  <meta property="og:description" content="Contatta il team MyStrow per qualsiasi domanda sul software, sulla tua licenza o per segnalare un bug. Risposta entro 48 ore.">
+  <meta property="og:image" content="https://mystrow.fr/og-image-en.webp">
+  <meta property="og:site_name" content="MyStrow">
+  <meta property="og:locale" content="it_IT">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contattaci - Supporto e FAQ MyStrow">
+  <meta name="twitter:description" content="Contatta il supporto MyStrow per domande sul software, sulla tua licenza o per segnalare un bug. Risposta entro 48 ore.">
+  <meta name="twitter:image" content="https://mystrow.fr/og-image-en.webp">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #080807; --bg2: #0e0d09; --bg3: #141310; --accent: #E2CE16; --accent-glow: rgba(226,206,22,0.16); --accent-border: rgba(226,206,22,0.22); --text: #f4f1e8; --muted: #7a7570; --card: rgba(255,255,255,0.03); --border: rgba(226,206,22,0.14); --green: #22c55e; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; overflow-x: hidden; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+    header { position: sticky; top: 0; z-index: 100; background: rgba(6,6,5,0.88); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+    nav { display: flex; align-items: center; height: 68px; padding: 0 40px; max-width: 1280px; margin: 0 auto; gap: 32px; }
+    .nav-logo { display: flex; align-items: center; text-decoration: none; font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--text); letter-spacing: 1px; }
+    .nav-logo em { color: var(--accent); font-style: normal; }
+    .nav-links { display: flex; gap: 32px; align-items: center; flex: 1; justify-content: center; }
+    .nav-links a { color: rgba(255,255,255,0.75); font-size: 12px; font-weight: 600; text-decoration: none; letter-spacing: 0.8px; text-transform: uppercase; transition: color 0.18s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+    .btn-primary { background: var(--accent); color: #0c0b00; border: none; padding: 10px 24px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; text-decoration: none; transition: opacity 0.2s; display: inline-block; }
+    .btn-primary:hover { opacity: 0.86; }
+    .section-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+    h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(44px, 6vw, 76px); line-height: 0.95; letter-spacing: 1px; margin-bottom: 24px; }
+    h1 em { font-style: normal; color: var(--accent); }
+    h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(28px, 4vw, 44px); margin-bottom: 16px; line-height: 1.05; }
+    h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 8px; }
+    .hero-section { padding: 100px 0 80px; }
+    .hero-sub { font-size: 17px; color: var(--muted); max-width: 560px; margin-bottom: 36px; line-height: 1.65; }
+    .section { padding: 80px 0; }
+    .section-bg { background: var(--bg2); padding: 80px 0; }
+
+    .breadcrumb { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+    .breadcrumb a { color: var(--muted); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb span { color: var(--accent); }
+    .contact-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 32px; }
+    .contact-card h3 { font-size: 16px; color: var(--text); margin-bottom: 12px; }
+    .contact-card p { font-size: 14px; color: var(--muted); line-height: 1.65; margin-bottom: 16px; }
+    .contact-card a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 15px; }
+    .contact-card a:hover { text-decoration: underline; }
+    .contact-icon { font-size: 28px; margin-bottom: 14px; }
+    .faq-list { max-width: 720px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q { padding: 20px 0; font-size: 15px; font-weight: 500; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; transition: color 0.2s; user-select: none; }
+    .faq-q:hover { color: var(--accent); }
+    .faq-arrow { color: var(--muted); font-size: 22px; transition: transform 0.25s; flex-shrink: 0; line-height: 1; }
+    .faq-item.open .faq-arrow { transform: rotate(45deg); color: var(--accent); }
+    .faq-a { color: var(--muted); font-size: 14px; line-height: 1.75; padding-bottom: 20px; display: none; }
+    .faq-item.open .faq-a { display: block; }
+    .form-wrap { display: grid; grid-template-columns: 1fr 1.6fr; gap: 32px; align-items: start; margin-top: 48px; }
+    .contact-form { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 36px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+    .form-group label { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; font-family: 'Barlow Condensed', sans-serif; }
+    .form-group input, .form-group select, .form-group textarea { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 12px 16px; color: var(--text); font-family: 'Inter', sans-serif; font-size: 14px; outline: none; transition: border-color 0.18s, background 0.18s; width: 100%; }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: var(--muted); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); background: rgba(226,206,22,0.04); }
+    .form-group select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%237a7570' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; cursor: pointer; }
+    .form-group select option { background: #1a1810; color: var(--text); }
+    .form-group textarea { resize: vertical; min-height: 130px; line-height: 1.6; }
+    .form-submit { width: 100%; background: var(--accent); color: #0c0b00; border: none; padding: 14px 28px; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; transition: opacity 0.2s, transform 0.15s; margin-top: 4px; }
+    .form-submit:hover { opacity: 0.88; transform: translateY(-1px); }
+    .form-submit:active { transform: translateY(0); }
+    .form-submit:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+    .form-success { display: none; text-align: center; padding: 48px 24px; }
+    .form-success .success-icon { font-size: 48px; margin-bottom: 16px; }
+    .form-success h3 { font-size: 22px; margin-bottom: 8px; }
+    .form-success p { font-size: 14px; color: var(--muted); }
+    .form-error { background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.25); border-radius: 8px; padding: 12px 16px; font-size: 13px; color: #f87171; margin-top: 12px; display: none; }
+    .lang-switch { display: flex; align-items: center; gap: 5px; }
+    .lang-btn { font-size: 11px; font-weight: 700; color: var(--muted); text-decoration: none; letter-spacing: 1px; transition: color 0.18s; padding: 3px 6px; }
+    .lang-btn:hover { color: var(--accent); }
+    .lang-btn.active { color: var(--accent); }
+    .lang-sep { color: rgba(255,255,255,0.15); font-size: 10px; }
+    @media (max-width: 900px) { .form-wrap { grid-template-columns: 1fr; } }
+    @media (max-width: 680px) { nav { padding: 0 14px; gap: 8px; } .nav-links { display: none; } .form-row { grid-template-columns: 1fr; } }
+    .nav-dropdown-wrap { position: relative; }
+    .nav-dropdown-wrap > a { display: flex; align-items: center; gap: 5px; }
+    .nav-dropdown-wrap > a .nav-chevron { font-size: 9px; opacity: 0.5; transition: transform 0.22s, opacity 0.22s; display: inline-block; }
+    .nav-dropdown-wrap:hover > a .nav-chevron { transform: rotate(180deg); opacity: 1; }
+    .nav-mega { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(-8px); width: 700px; padding: 10px; background: #0c0b08; border: 1px solid rgba(226,206,22,0.16); border-radius: 14px; display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 300; box-shadow: 0 24px 64px rgba(0,0,0,0.7); }
+    .nav-mega::before { content: ''; position: absolute; top: -16px; left: 0; right: 0; height: 16px; }
+    .nav-mega::after { content: ''; position: absolute; top: -5px; left: 50%; transform: translateX(-50%) rotate(45deg); width: 9px; height: 9px; background: #0c0b08; border-left: 1px solid rgba(226,206,22,0.16); border-top: 1px solid rgba(226,206,22,0.16); }
+    .nav-dropdown-wrap:hover .nav-mega { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(10px); }
+    .mega-item { display: flex; align-items: flex-start; gap: 11px; padding: 13px 14px; border-radius: 9px; text-decoration: none; color: var(--text); transition: background 0.15s; text-transform: none; letter-spacing: 0; font-size: 13px; }
+    .mega-item:hover { background: rgba(226,206,22,0.06); }
+    .mega-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; line-height: 1; }
+    .mega-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.3px; color: var(--text); margin-bottom: 3px; line-height: 1.2; }
+    .mega-desc { font-size: 11px; color: var(--muted); line-height: 1.45; }
+  
+    /* Lang dropdown */
+    .lang-selector { position: relative; display: inline-flex; }
+    .lang-selector-btn {
+      display: flex; align-items: center; gap: 6px;
+      background: transparent; border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 6px; padding: 5px 10px; color: var(--muted);
+      font-size: 11px; font-weight: 700; letter-spacing: 1px;
+      cursor: pointer; transition: all 0.18s; white-space: nowrap;
+      font-family: inherit;
+    }
+    .lang-selector-btn:hover,
+    .lang-selector:focus-within .lang-selector-btn { border-color: var(--accent); color: var(--accent); }
+    .lang-chevron { font-size:9px; opacity:.5; margin-left:2px; transition: transform .18s; display:inline-block; }
+    .lang-selector:hover .lang-chevron,
+    .lang-selector:focus-within .lang-chevron { transform: rotate(180deg); opacity:.8; }
+    .lang-dropdown {
+      display: none; position: absolute; top: calc(100% + 7px); right: 0;
+      background: #141414; border: 1px solid #2a2a2a; border-radius: 8px;
+      padding: 6px 0; min-width: 110px; z-index: 999;
+      box-shadow: 0 8px 24px rgba(0,0,0,.5);
+    }
+    .lang-selector:hover .lang-dropdown,
+    .lang-selector:focus-within .lang-dropdown { display: block; }
+    .lang-dropdown a, .lang-dropdown span {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 14px; font-size: 12px; font-weight: 600;
+      color: var(--muted); text-decoration: none; letter-spacing: 1px;
+      transition: color .15s, background .15s; white-space: nowrap;
+    }
+    .lang-dropdown a:hover { color: var(--accent); background: rgba(255,215,0,.05); }
+    .lang-dropdown span { color: var(--accent); cursor: default; }
+
+    /* Footer newsletter */
+        
+    @media (max-width: 700px) {
+      .nl-strip { flex-direction: column; align-items: flex-start; padding: 36px 20px; }
+      .nl-form input[type="email"] { width: 160px; }
+    }
+    /* ── Footer ─────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 32px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .footer-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 1px;
+      flex-shrink: 0;
+    }
+    .footer-logo em { font-style: normal; color: var(--accent); }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--text); }
+    .footer-nl { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .nl-form {
+      display: flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color .2s;
+    }
+    .nl-form:focus-within { border-color: var(--accent); }
+    .nl-form input[type="email"] {
+      background: #111;
+      border: none;
+      padding: 10px 16px;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      width: 200px;
+    }
+    .nl-form input[type="email"]::placeholder { color: #555; }
+    .nl-form button {
+      background: var(--accent);
+      color: #000;
+      border: none;
+      padding: 10px 18px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .18s;
+    }
+    .nl-form button:hover { background: #ffd700; }
+    .nl-msg { font-size: 11px; min-height: 14px; }
+    .nl-msg.ok  { color: var(--accent); }
+    .nl-msg.err { color: #ff5555; }
+    .footer-copy {
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+    @media (max-width: 780px) {
+      .footer-main { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .footer-nl { align-items: flex-start; }
+      .nl-form input[type="email"] { width: 150px; }
+    }
+    </style>
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <!-- Google tag (gtag.js) - Consent Mode v2 RGPD -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("consent","default",{"analytics_storage":"denied","ad_storage":"denied","wait_for_update":500});
+    gtag("js", new Date());
+    gtag("config", "G-4G9MXM0ENS");
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4G9MXM0ENS"></script>
+  <script src="/cookie-consent.js?v=4" defer></script>
+  <link rel="stylesheet" href="../mobile-nav.css?v=6">
+</head>
+<body>
+
+
+
+<main>
+  <!-- HERO + FORM -->
+  <section class="hero-section">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Percorso">
+        <a href="./">Home</a>
+        &nbsp;/&nbsp;
+        <span>Contatti</span>
+      </nav>
+      <div class="section-tag">Supporto</div>
+      <h1><em>Contattaci</em></h1>
+      <p class="hero-sub">Una domanda, un problema di licenza o un bug da segnalare? Due canali a disposizione secondo le tue esigenze: rispondiamo sempre.</p>
+
+      <div class="form-wrap">
+        <!-- EMAIL SUPPORT -->
+        <div class="contact-card" style="align-self:start">
+          <div class="contact-icon">✉️</div>
+          <h3>Supporto via email</h3>
+          <p>Per domande su licenza, attivazione o configurazione. Risposta entro 48 ore nei giorni feriali.</p>
+          <a href="mailto:nicolas@mystrow.fr">nicolas@mystrow.fr</a>
+        </div>
+
+        <!-- FORM -->
+        <div class="contact-form">
+          <div>
+            <div class="contact-icon" style="font-size:22px;margin-bottom:10px">🐛 &nbsp;Bug / Suggerimento / Idea</div>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.6">Un bug riproducibile o un'idea di miglioramento? Descrivila qui: leggiamo ogni messaggio.</p>
+          </div>
+          <div id="form-fields">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="f-name">Nome</label>
+                <input type="text" id="f-name" name="name" placeholder="Il tuo nome" required>
+              </div>
+              <div class="form-group">
+                <label for="f-email">Email</label>
+                <input type="email" id="f-email" name="email" placeholder="tu@esempio.it" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="f-sujet">Tipo</label>
+              <select id="f-sujet" name="sujet" required>
+                <option value="" disabled selected>Scegli…</option>
+                <option value="Bug">🐛 Bug</option>
+                <option value="Suggestion">💡 Suggerimento</option>
+                <option value="Feature idea">✨ Idea di funzione</option>
+                <option value="Other">Altro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="f-version">Versione di MyStrow <span style="color:var(--muted);font-weight:400">(facoltativo)</span></label>
+              <input type="text" id="f-version" name="version" placeholder="e.g. 3.0.63">
+            </div>
+            <div class="form-group">
+              <label for="f-message">Descrizione</label>
+              <textarea id="f-message" name="message" placeholder="Per un bug: passaggi per riprodurlo, comportamento atteso…&#10;Per un'idea: contesto, caso d'uso…" required></textarea>
+            </div>
+            <div class="form-error" id="form-error">Si è verificato un errore. Riprova o scrivi direttamente a nicolas@mystrow.fr</div>
+            <button type="button" class="form-submit" id="form-btn" onclick="submitForm()">Invia →</button>
+          </div>
+          <div class="form-success" id="form-success">
+            <div class="success-icon">✅</div>
+            <h3>Grazie!</h3>
+            <p>Messaggio ricevuto. Ti risponderemo a breve.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section-bg">
+    <div class="wrap">
+      <div class="section-tag" style="text-align:center">FAQ</div>
+      <h2 style="text-align:center">Domande frequenti</h2>
+      <p style="text-align:center;color:var(--muted);font-size:15px;margin:0 auto 48px;max-width:560px">Tutto quello che c'è da sapere prima di iniziare.</p>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q">Di quale hardware ho bisogno per usare MyStrow?<span class="faq-arrow" aria-hidden="true">+</span></div>
+          <div class="faq-a">Un PC Windows 10/11 o macOS (Intel 11+, Apple Silicon 13+) con una porta USB o di rete, un nodo DMX Art-Net (configurato sull'IP 2.0.0.15) collegato al PC con un cavo ethernet, e i tuoi proiettori DMX. Il controller AKAI APC mini mk2 è consigliato per il live: un simulatore integrato lo rende del tutto facoltativo.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Come configuro il nodo DMX?<span class="faq-arrow" aria-hidden="true">+</span></div>
+          <div class="faq-a">MyStrow usa il protocollo Art-Net, uno standard aperto (porta UDP 6454) supportato dalla grande maggioranza dei nodi DMX in commercio. Qualsiasi nodo compatibile Art-Net funziona: Enttec ODE, LumenRadio, Artnet4 e molti altri. Basta configurare il nodo sull'IP 2.0.0.15 e collegarlo al PC via ethernet. MyStrow lo rileva automaticamente all'avvio.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Il mio PC non ha una porta RJ45: cosa faccio?<span class="faq-arrow" aria-hidden="true">+</span></div>
+          <div class="faq-a">Nessun problema: la soluzione più semplice è la nostra interfaccia USB Node DMX ArtNet, che si collega direttamente a una porta USB, senza scheda di rete né driver. E se preferisci un nodo Ethernet, va bene anche un semplice adattatore USB-RJ45, riconosciuto automaticamente da Windows e macOS.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Come analizza l'IA la mia musica?<span class="faq-arrow" aria-hidden="true">+</span></div>
+          <div class="faq-a">In modalità IA Luci, MyStrow analizza in tempo reale ritmo, frequenze ed energia della tua musica e genera automaticamente colori, intensità e transizioni sui tuoi 6 gruppi di proiettori. Nessuna programmazione necessaria: colleghi, avvii la riproduzione e le luci si adattano.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">C'è latenza tra musica e luci?<span class="faq-arrow" aria-hidden="true">+</span></div>
+          <div class="faq-a">Non percepibile. MyStrow invia i frame DMX a 25 fps tramite un timer dedicato. La latenza tra audio e comandi DMX è inferiore a 5 ms grazie al motore Qt Multimedia.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Quali formati audio e video sono supportati?<span class="faq-arrow" aria-hidden="true">+</span></div>
+          <div class="faq-a">Audio: MP3, WAV, FLAC, AAC, OGG. Video: MP4, MOV, AVI, MKV, proiettati a tutto schermo su un secondo monitor. Puoi anche inserire pause manuali o tempi temporizzati nella playlist.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Il controller AKAI APC mini è obbligatorio?<span class="faq-arrow" aria-hidden="true">+</span></div>
+          <div class="faq-a">No. MyStrow si controlla interamente con tastiera (Spazio per play/pausa, PagSu/PagGiù per navigare) e mouse. Nell'interfaccia è incluso un simulatore AKAI. Il controller fisico offre la migliore esperienza live, ma resta facoltativo.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Quanti proiettori posso controllare?<span class="faq-arrow" aria-hidden="true">+</span></div>
+          <div class="faq-a">MyStrow organizza i tuoi proiettori in 6 gruppi controllabili in modo indipendente (da A a F). Supporta fino a 4 universi DMX Art-Net, 2.048 canali in totale. L'indirizzamento è automatico (canali 1, 11, 21…) e completamente personalizzabile.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Posso salvare e riutilizzare i miei show?<span class="faq-arrow" aria-hidden="true">+</span></div>
+          <div class="faq-a">Sì. MyStrow salva i tuoi show in un file .tui: playlist, sequenze luci, keyframe della timeline e impostazioni del patch inclusi. Trasferiscilo su un altro computer e ottieni esattamente lo stesso risultato.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">MyStrow funziona offline?<span class="faq-arrow" aria-hidden="true">+</span></div>
+          <div class="faq-a">Sì. MyStrow funziona interamente in locale: la comunicazione DMX passa dalla rete locale in Art-Net (UDP). Durante uno show non serve alcuna connessione a internet. La connessione serve solo per la prima attivazione della licenza e per gli aggiornamenti automatici.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- NEWSLETTER -->
+<section aria-labelledby="newsletter-title-contact-en" style="padding:80px 28px;text-align:center;background:var(--bg);border-top:1px solid var(--border);">
+  <div class="wrap" style="max-width:580px">
+    <div style="display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;
+                background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:14px;
+                font-size:24px;margin-bottom:22px;">✉</div>
+    <p class="section-tag">Newsletter</p>
+    <h2 id="newsletter-title-contact-en" style="font-size:clamp(26px,4vw,40px);margin-bottom:14px;line-height:1.2">Resta aggiornato</h2>
+    <p style="color:var(--muted);font-size:16px;margin-bottom:40px;line-height:1.75;max-width:460px;margin-left:auto;margin-right:auto">
+      Nuove funzioni, consigli sulle luci e aggiornamenti di MyStrow,<br>direttamente nella tua casella. Niente spam, disiscrizione in qualsiasi momento.
+    </p>
+    <form id="nl-form-contact-en" novalidate style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:16px;max-width:500px;margin-left:auto;margin-right:auto;">
+      <input id="nl-email-contact-en" type="email" placeholder="tua@email.com" autocomplete="email" required
+        style="flex:1;min-width:220px;padding:14px 18px;background:#111;color:var(--text);
+               border:1px solid #2a2a2a;border-radius:10px;font-size:15px;outline:none;
+               font-family:inherit;transition:border-color 0.2s,box-shadow 0.2s;"
+        onfocus="this.style.borderColor='var(--accent)';this.style.boxShadow='0 0 0 3px var(--accent-dim)'"
+        onblur="this.style.borderColor='#2a2a2a';this.style.boxShadow='none'">
+      <button type="submit"
+        style="padding:14px 30px;background:var(--accent);color:#0c0b00;border:none;border-radius:10px;
+               font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;
+               transition:opacity 0.2s,transform 0.1s;"
+        onmouseover="this.style.opacity='0.88'" onmouseout="this.style.opacity='1'"
+        onmousedown="this.style.transform='scale(0.97)'" onmouseup="this.style.transform='scale(1)'">
+        Iscriviti →
+      </button>
+    </form>
+    <p id="nl-msg-contact-en" style="min-height:24px;font-size:14px;font-weight:500;"></p>
+    <p style="color:#444;font-size:12px;margin-top:16px">
+      Iscrivendoti accetti la nostra <a href="privacy" style="color:#555;text-decoration:underline;text-underline-offset:3px;">informativa sulla privacy</a>.
+    </p>
+  </div>
+  <script>
+  (function(){
+    var form=document.getElementById('nl-form-contact-en'),msg=document.getElementById('nl-msg-contact-en'),input=document.getElementById('nl-email-contact-en');
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var email=input.value.trim();
+      if(!email||!email.includes('@')){msg.style.color='#ff5555';msg.textContent='Indirizzo email non valido.';return;}
+      var btn=form.querySelector('button');btn.disabled=true;btn.textContent='…';msg.textContent='';
+      fetch('https://us-central1-mystrow-907be.cloudfunctions.net/subscribe_newsletter',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,lang: 'en'})})
+      .then(function(r){return r.json();})
+      .then(function(d){
+        if(d.ok){msg.style.color='var(--accent)';msg.textContent='✓  Iscrizione confermata, a presto!';input.value='';btn.textContent='✓ Iscritto';}
+        else{msg.style.color='#ff5555';msg.textContent=d.error||'Si è verificato un errore.';btn.disabled=false;btn.textContent='Iscriviti →';}
+      })
+      .catch(function(){msg.style.color='#ff5555';msg.textContent='Errore di rete, riprova.';btn.disabled=false;btn.textContent='Iscriviti →';});
+    });
+  })();
+  </script>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-main">
+    <a href="./" class="footer-logo">MY<em>STROW</em></a>
+    <nav class="footer-links" aria-label="Piè di pagina"><a href="download">Download</a><a href="whats-new">Novità</a><a href="/activate?lang=en">Attiva un prodotto</a><a href="#pricing">Prezzi</a><a href="terms">Condizioni di vendita</a><a href="legal-notice">Note legali</a><a href="privacy">Privacy</a><a href="contact">Contatti</a></nav>
+    <div class="footer-nl">
+      <form class="nl-form" onsubmit="handleNewsletter(event)">
+        <input type="email" id="nl-email" placeholder="Il tuo indirizzo email" required>
+        <button type="submit">Iscriviti</button>
+      </form>
+      <div class="nl-msg" id="nl-msg"></div>
+    </div>
+  </div>
+  <div style="display:flex;gap:20px;align-items:center;justify-content:center;padding:10px 0;">
+    <a href="https://www.instagram.com/niko_mystrow_dmx/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="color:#888;display:flex;align-items:center;gap:7px;font-size:12px;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:color .18s" onmouseover="this.style.color='#E1306C'" onmouseout="this.style.color='#888'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg> Instagram</a>
+    <a href="https://www.tiktok.com/@niko_mystrow" target="_blank" rel="noopener noreferrer" aria-label="TikTok" style="color:#888;display:flex;align-items:center;gap:7px;font-size:12px;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:color .18s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#888'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.2 8.2 0 004.79 1.53V6.75a4.85 4.85 0 01-1.02-.06z"/></svg> TikTok</a>
+  </div>
+  <div class="footer-copy">© 2026 MyStrow · Tutti i diritti riservati</div>
+</footer>
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  async function submitForm() {
+    const btn = document.getElementById('form-btn');
+    const errEl = document.getElementById('form-error');
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const sujet = document.getElementById('f-sujet').value;
+    const version = document.getElementById('f-version').value.trim();
+    const message = document.getElementById('f-message').value.trim();
+
+    if (!name || !email || !sujet || !message) return;
+
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    errEl.style.display = 'none';
+
+    try {
+      const body = new URLSearchParams({ name, email, sujet, version, message });
+      const res = await fetch('https://formspree.io/f/xdkooqka', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString()
+      });
+      if (res.ok) {
+        document.getElementById('form-fields').style.display = 'none';
+        document.getElementById('form-success').style.display = 'block';
+      } else {
+        throw new Error('Server error');
+      }
+    } catch (err) {
+      console.error('[Formspree] Error:', err);
+      errEl.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Send →';
+    }
+  }
+</script>
+
+<script>
+function handleNewsletter(e) {
+  e.preventDefault();
+  var email = document.getElementById('nl-email').value;
+  if (!email) return;
+  var btn = e.target.querySelector('button');
+  var msg = document.getElementById('nl-msg');
+  btn.disabled = true;
+  btn.style.opacity = '0.6';
+  fetch('https://us-central1-mystrow-907be.cloudfunctions.net/subscribe_newsletter', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: email, lang: 'en' })
+  }).then(function(r) {
+    if (r.ok || r.status === 204) { msg.textContent = '✓ Benvenuto!'; msg.className = 'nl-msg ok'; }
+    else { msg.textContent = 'Si è verificato un errore.'; msg.className = 'nl-msg err'; btn.disabled = false; btn.style.opacity = ''; }
+  }).catch(function() { msg.textContent = 'Si è verificato un errore.'; msg.className = 'nl-msg err'; btn.disabled = false; btn.style.opacity = ''; });
+}
+</script>
+<script src="../nav.js?v=12" defer></script>
+<script src="../mobile-nav.js?v=12"></script>
+<script src="/lang-suggest.js" defer></script>
+</body>
+</html>
