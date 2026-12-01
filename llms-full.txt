@@ -249,7 +249,7 @@ Zones : les téléphones sont répartis au hasard entre les zones à leur arriv�
 
 Capacité : 50 téléphones simultanés avec une licence active ; essai gratuit = aperçu sur 1 téléphone ; pass événement (paiement unique, depuis la fenêtre MyStrow Light, l'article ou la boutique) = 500 téléphones pour 99 € TTC ou 1000 téléphones pour 299 € TTC, pendant 24 h à partir du lancement de la session suivante. Au-delà de 1000 : sur devis. Le 51e téléphone (ou 501e, 1001e) reçoit « le show est complet ».
 
-QR code : avec une licence, permanent (toujours le même, imprimable sur flyers ou cartons de table ; scanné avant le show, le téléphone patiente puis s'allume au démarrage). Pendant l'essai, il change à chaque session.
+QR code : avec une licence, permanent (toujours le même, imprimable sur flyers ou cartons de table ; scanné avant le show, le téléphone patiente puis s'allume au démarrage).
 
 Public : page dans la langue du téléphone, avertissement épilepsie, jamais plus de 3 flashs par seconde, écran maintenu allumé, bouton « Quitter ». iPhone : pas de plein écran possible pour une page web (la couleur remplit la page et teinte les barres). La luminosité du téléphone ne peut pas être réglée à distance : demander au public de la monter.
 
