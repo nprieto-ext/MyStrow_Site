@@ -66,8 +66,8 @@
     "@type": "FAQPage",
     "mainEntity": [
       {"@type": "Question", "name": "O público tem de instalar uma aplicação?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O código QR abre uma simples página web no navegador do telemóvel (Safari, Chrome…). Basta uma ligação à Internet, em 4G ou Wi-Fi."}},
-      {"@type": "Question", "name": "Quantos telemóveis se podem ligar?", "acceptedAnswer": {"@type": "Answer", "text": "Até 50 telemóveis ao mesmo tempo com uma licença MyStrow ativa, e uma pré-visualização em 1 telemóvel durante o teste gratuito. Para um grande evento, o passe de evento sobe para 500 telemóveis durante 24 horas."}},
-      {"@type": "Question", "name": "E se precisar de mais de 50 telemóveis?", "acceptedAnswer": {"@type": "Answer", "text": "Adquira um passe de evento (72 € IVA incl.): até 500 telemóveis ao mesmo tempo durante 24 horas. Compra-se na janela MyStrow Light ou na loja, fica associado à sua conta, e as 24 horas começam quando iniciar a sua próxima sessão. Mais de 500? Contacte-nos em nicolas@mystrow.fr."}},
+      {"@type": "Question", "name": "Quantos telemóveis se podem ligar?", "acceptedAnswer": {"@type": "Answer", "text": "Até 50 telemóveis ao mesmo tempo com uma licença MyStrow ativa, e uma pré-visualização em 1 telemóvel durante o teste gratuito. Para um grande evento, o passe de evento sobe para 1000 telemóveis durante 24 horas."}},
+      {"@type": "Question", "name": "E se precisar de mais de 50 telemóveis?", "acceptedAnswer": {"@type": "Answer", "text": "Adquira um passe de evento: 500 telemóveis por 99 € IVA incl. ou 1000 telemóveis por 299 € IVA incl., durante 24 horas. Compra-se na janela MyStrow Light, nesta página ou na loja, fica associado à sua conta e as 24 horas começam quando iniciar a próxima sessão. Mais de 1000 telemóveis? Contacte-nos em nicolas@mystrow.fr."}},
       {"@type": "Question", "name": "Qual é a diferença em relação às pulseiras LED?", "acceptedAnswer": {"@type": "Answer", "text": "Não há nada para comprar, distribuir nem recolher: cada convidado usa o seu próprio telemóvel. A luz segue os seus projetores em direto, controlada a partir do MyStrow como qualquer outro grupo de luzes."}},
       {"@type": "Question", "name": "É preciso uma interface DMX para o MyStrow Light?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Os telemóveis não passam pelo DMX: o MyStrow envia-lhes a cor diretamente pela Internet. A fixture MyStrow Light não ocupa nenhum endereço DMX. Pode fazer um espetáculo apenas com os telemóveis do público, ou misturá-los com os seus projetores reais."}},
       {"@type": "Question", "name": "Funciona no iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, no iPhone como no Android. No iPhone, a Apple não permite que uma página web passe a ecrã inteiro: a cor ocupa toda a página e tinge também as barras do navegador."}},
@@ -240,6 +240,19 @@
     table.cmp tbody td { color: var(--muted); vertical-align: top; }
     table.cmp tbody td strong { color: var(--text); }
     table.cmp tr:last-child td { border-bottom: none; }
+    .pass-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+    .pass-card { position: relative; background: rgba(226,206,22,0.05); border: 1px solid var(--accent-border); border-radius: 12px; padding: 26px 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .pass-card.top { border-color: var(--accent); background: rgba(226,206,22,0.10); }
+    .pass-badge { position: absolute; top: -11px; left: 20px; background: var(--accent); color: #0c0b00; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; }
+    .pass-n { font-family: 'Bebas Neue', sans-serif; font-size: 52px; line-height: 0.9; color: var(--accent); }
+    .pass-n span { font-family: 'Inter', sans-serif; font-size: 14px; color: var(--muted); margin-left: 6px; letter-spacing: 0; }
+    .pass-price { font-size: 28px; font-weight: 800; }
+    .pass-price small { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .pass-card ul { list-style: none; padding: 0; margin: 4px 0 8px; }
+    .pass-card li { font-size: 14px; color: var(--muted); padding: 3px 0; }
+    .pass-card li::before { content: "✓ "; color: var(--accent); font-weight: 800; }
+    .pass-card .btn-primary { margin-top: auto; text-align: center; }
+    @media (max-width: 640px) { .pass-grid { grid-template-columns: 1fr; } }
     .note-box { background: rgba(255,255,255,0.03); border-left: 3px solid var(--accent); border-radius: 8px; padding: 18px 22px; margin-top: 24px; }
     .note-box p { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0; }
     .note-box strong { color: var(--text); }
@@ -525,19 +538,25 @@
       <div class="section-tag">Grande evento</div>
       <h2>Mais de 50 telemóveis? O passe de evento</h2>
       <div class="prose">
-        <p>Para um concerto, um festival ou um grande casamento, o <strong>passe de evento</strong> abre o MyStrow Light a <strong>500 telemóveis ao mesmo tempo durante 24 horas</strong>, por <strong>72 € IVA incl.</strong>, num pagamento único.</p>
-        <p>Compra-se diretamente na janela MyStrow Light (botão <strong>Passe de evento</strong>) ou na <a href="../shop#pass-light">loja</a>, e fica associado à sua conta MyStrow. Compre-o com antecedência: as 24 horas só começam quando iniciar a sua próxima sessão.</p>
+        <p>Um grande evento? Até <strong>1000 telemóveis ao mesmo tempo durante 24 horas</strong>, sem mudar de licença. Concerto, festival, grande casamento: escolha o passe adequado ao seu público, num pagamento único.</p>
+        <p>Encomende-o aqui, na janela MyStrow Light do software ou na <a href="../shop#pass-light">loja</a>. Use <strong>o e-mail da sua conta MyStrow</strong>: o passe fica associado automaticamente. Compre-o com antecedência: as 24 horas só começam quando iniciar a sua próxima sessão.</p>
       </div>
-      <div class="highlight-box">
-        <h3>🎟 Passe de evento MyStrow Light</h3>
-        <ul class="check-list">
-          <li><span><strong>500 telemóveis</strong> ao mesmo tempo, em vez de 50</span></li>
-          <li><span><strong>24 horas</strong> a partir do início da sessão</span></li>
-          <li><span><strong>72 € IVA incl.</strong>, sem subscrição, com fatura</span></li>
-        </ul>
+      <div class="pass-grid">
+        <div class="pass-card">
+          <div class="pass-n">500<span>telemóveis</span></div>
+          <div class="pass-price">99 € <small>IVA incl., pagamento único</small></div>
+          <ul><li>Até 500 telemóveis ao mesmo tempo</li><li>24 horas a partir do início da sessão</li><li>Sem subscrição, com fatura</li></ul>
+          <a class="btn-primary" href="https://buy.stripe.com/bJefZ90WxgbKeNq04k08g0h" target="_blank" rel="noopener" data-ga-event="light_pass_500">Encomendar o passe 500 →</a>
+        </div>
+        <div class="pass-card top"><div class="pass-badge">Grande evento</div>
+          <div class="pass-n">1000<span>telemóveis</span></div>
+          <div class="pass-price">299 € <small>IVA incl., pagamento único</small></div>
+          <ul><li>Até 1000 telemóveis ao mesmo tempo</li><li>24 horas a partir do início da sessão</li><li>Sem subscrição, com fatura</li></ul>
+          <a class="btn-primary" href="https://buy.stripe.com/bJe28j9t34t27kY18o08g0i" target="_blank" rel="noopener" data-ga-event="light_pass_1000">Encomendar o passe 1000 →</a>
+        </div>
       </div>
       <div class="note-box">
-        <p><strong>Precisa de mais de 500 telemóveis?</strong> É possível: podemos ir mais além. Escreva-nos para <a href="mailto:nicolas@mystrow.fr" style="color:var(--accent);">nicolas@mystrow.fr</a> e encontraremos juntos uma solução adaptada ao seu evento, para evitar sobrecarregar a rede.</p>
+        <p><strong>Precisa de mais de 1000 telemóveis?</strong> É possível: escreva-nos para <a href="mailto:nicolas@mystrow.fr" style="color:var(--accent);">nicolas@mystrow.fr</a> e encontraremos juntos uma solução adaptada ao seu evento, para evitar qualquer sobrecarga da rede.</p>
       </div>
     </div>
   </section>
@@ -567,7 +586,7 @@
         <h3>Quantos telemóveis se podem ligar?</h3>
         <p>Até 50 ao mesmo tempo com uma licença ativa; durante o teste, uma pré-visualização em 1 telemóvel. Acima disso, o telemóvel seguinte é avisado de que o espetáculo está completo.</p>
         <h3>E se precisar de mais de 50 telemóveis?</h3>
-        <p>Adquira um <a href="#pass-evenement">passe de evento</a> (72 € IVA incl.): até 500 telemóveis durante 24 horas, a partir do início da sua próxima sessão. Mais de 500? Contacte-nos em <a href="mailto:nicolas@mystrow.fr">nicolas@mystrow.fr</a>.</p>
+        <p>Adquira um <a href="#pass-evenement">passe de evento</a>: 500 telemóveis por 99 € IVA incl. ou 1000 telemóveis por 299 € IVA incl., durante 24 horas a partir do início da sua próxima sessão. Mais de 1000? Contacte-nos em <a href="mailto:nicolas@mystrow.fr">nicolas@mystrow.fr</a>.</p>
         <h3>Qual é a diferença em relação às pulseiras LED?</h3>
         <p>Nada para comprar, distribuir nem recolher: cada convidado usa o seu próprio telemóvel, e a luz segue os seus projetores em direto.</p>
         <h3>É preciso uma interface DMX?</h3>

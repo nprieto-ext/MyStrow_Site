@@ -66,8 +66,8 @@
     "@type": "FAQPage",
     "mainEntity": [
       {"@type": "Question", "name": "Le public doit-il installer une application ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Le QR code ouvre une simple page web dans le navigateur du téléphone (Safari, Chrome…). Il suffit d'une connexion Internet, en 4G ou en Wi-Fi."}},
-      {"@type": "Question", "name": "Combien de téléphones peut-on connecter ?", "acceptedAnswer": {"@type": "Answer", "text": "Jusqu'à 50 téléphones en même temps avec une licence MyStrow active, et un aperçu sur 1 téléphone pendant l'essai gratuit. Pour un gros événement, le pass événement monte à 500 téléphones pendant 24 heures."}},
-      {"@type": "Question", "name": "Que faire pour plus de 50 téléphones ?", "acceptedAnswer": {"@type": "Answer", "text": "Prenez un pass événement (72 € TTC) : jusqu'à 500 téléphones en même temps pendant 24 heures. Il s'achète depuis la fenêtre MyStrow Light ou sur la boutique, se rattache à votre compte, et ses 24 heures démarrent au lancement de votre prochaine session."}},
+      {"@type": "Question", "name": "Combien de téléphones peut-on connecter ?", "acceptedAnswer": {"@type": "Answer", "text": "Jusqu'à 50 téléphones en même temps avec une licence MyStrow active, et un aperçu sur 1 téléphone pendant l'essai gratuit. Pour un gros événement, le pass événement monte à 1000 téléphones pendant 24 heures."}},
+      {"@type": "Question", "name": "Que faire pour plus de 50 téléphones ?", "acceptedAnswer": {"@type": "Answer", "text": "Prenez un pass événement : 500 téléphones pour 99 € TTC ou 1000 téléphones pour 299 € TTC, pendant 24 heures. Il s'achète depuis la fenêtre MyStrow Light, sur cette page ou sur la boutique, se rattache à votre compte, et ses 24 heures démarrent au lancement de votre prochaine session. Plus de 1000 téléphones ? Contactez-nous à nicolas@mystrow.fr."}},
       {"@type": "Question", "name": "Quelle différence avec des bracelets LED ?", "acceptedAnswer": {"@type": "Answer", "text": "Il n'y a rien à acheter, distribuer ni récupérer : chaque invité utilise son propre téléphone. La lumière suit vos projecteurs en direct, pilotée depuis MyStrow comme n'importe quel groupe de lumières."}},
       {"@type": "Question", "name": "Faut-il une interface DMX pour MyStrow Light ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Les téléphones ne passent pas par le DMX : MyStrow leur envoie directement la couleur par Internet. La fixture MyStrow Light n'occupe aucune adresse DMX. Vous pouvez faire un show uniquement avec les téléphones du public, ou les mélanger à vos vrais projecteurs."}},
       {"@type": "Question", "name": "Est-ce que ça marche sur iPhone ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, sur iPhone comme sur Android. Sur iPhone, Apple n'autorise pas une page web à passer en plein écran : la couleur occupe toute la page et teinte aussi les barres du navigateur."}},
@@ -240,6 +240,19 @@
     table.cmp tbody td { color: var(--muted); vertical-align: top; }
     table.cmp tbody td strong { color: var(--text); }
     table.cmp tr:last-child td { border-bottom: none; }
+    .pass-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+    .pass-card { position: relative; background: rgba(226,206,22,0.05); border: 1px solid var(--accent-border); border-radius: 12px; padding: 26px 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .pass-card.top { border-color: var(--accent); background: rgba(226,206,22,0.10); }
+    .pass-badge { position: absolute; top: -11px; left: 20px; background: var(--accent); color: #0c0b00; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; }
+    .pass-n { font-family: 'Bebas Neue', sans-serif; font-size: 52px; line-height: 0.9; color: var(--accent); }
+    .pass-n span { font-family: 'Inter', sans-serif; font-size: 14px; color: var(--muted); margin-left: 6px; letter-spacing: 0; }
+    .pass-price { font-size: 28px; font-weight: 800; }
+    .pass-price small { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .pass-card ul { list-style: none; padding: 0; margin: 4px 0 8px; }
+    .pass-card li { font-size: 14px; color: var(--muted); padding: 3px 0; }
+    .pass-card li::before { content: "✓ "; color: var(--accent); font-weight: 800; }
+    .pass-card .btn-primary { margin-top: auto; text-align: center; }
+    @media (max-width: 640px) { .pass-grid { grid-template-columns: 1fr; } }
     .note-box { background: rgba(255,255,255,0.03); border-left: 3px solid var(--accent); border-radius: 8px; padding: 18px 22px; margin-top: 24px; }
     .note-box p { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0; }
     .note-box strong { color: var(--text); }
@@ -525,19 +538,25 @@
       <div class="section-tag">Gros événement</div>
       <h2>Plus de 50 téléphones ? Le pass événement</h2>
       <div class="prose">
-        <p>Pour un concert, un festival ou un grand mariage, le <strong>pass événement</strong> ouvre MyStrow Light à <strong>500 téléphones en même temps pendant 24 heures</strong>, pour <strong>72 € TTC</strong>, en paiement unique.</p>
-        <p>Il s'achète directement depuis la fenêtre MyStrow Light (bouton <strong>Pass événement</strong>) ou sur la <a href="shop#pass-light">boutique</a>, et se rattache à votre compte MyStrow. Achetez-le à l'avance : ses 24 heures ne démarrent qu'au lancement de votre prochaine session.</p>
+        <p>Un gros événement ? Jusqu'à <strong>1000 téléphones en même temps pendant 24 heures</strong>, sans changer de licence. Concert, festival, grand mariage : choisissez le pass adapté à votre public, en paiement unique.</p>
+        <p>Commandez-le ici, depuis la fenêtre MyStrow Light du logiciel ou sur la <a href="shop#pass-light">boutique</a>. Utilisez <strong>l'adresse e-mail de votre compte MyStrow</strong> : le pass s'y rattache tout seul. Achetez-le à l'avance : ses 24 heures ne démarrent qu'au lancement de votre prochaine session.</p>
       </div>
-      <div class="highlight-box">
-        <h3>🎟 Pass événement MyStrow Light</h3>
-        <ul class="check-list">
-          <li><span><strong>500 téléphones</strong> en même temps, au lieu de 50</span></li>
-          <li><span><strong>24 heures</strong> à partir du démarrage de la session</span></li>
-          <li><span><strong>72 € TTC</strong>, sans abonnement, facture fournie</span></li>
-        </ul>
+      <div class="pass-grid">
+        <div class="pass-card">
+          <div class="pass-n">500<span>téléphones</span></div>
+          <div class="pass-price">99 € <small>TTC, une fois</small></div>
+          <ul><li>Jusqu'à 500 téléphones en même temps</li><li>24 heures à partir du démarrage de la session</li><li>Sans abonnement, facture fournie</li></ul>
+          <a class="btn-primary" href="https://buy.stripe.com/bJefZ90WxgbKeNq04k08g0h" target="_blank" rel="noopener" data-ga-event="light_pass_500">Commander le pass 500 →</a>
+        </div>
+        <div class="pass-card top"><div class="pass-badge">Gros événement</div>
+          <div class="pass-n">1000<span>téléphones</span></div>
+          <div class="pass-price">299 € <small>TTC, une fois</small></div>
+          <ul><li>Jusqu'à 1000 téléphones en même temps</li><li>24 heures à partir du démarrage de la session</li><li>Sans abonnement, facture fournie</li></ul>
+          <a class="btn-primary" href="https://buy.stripe.com/bJe28j9t34t27kY18o08g0i" target="_blank" rel="noopener" data-ga-event="light_pass_1000">Commander le pass 1000 →</a>
+        </div>
       </div>
       <div class="note-box">
-        <p><strong>Besoin de plus de 500 téléphones ?</strong> C'est possible : nous pouvons aller au-delà. Écrivez-nous à <a href="mailto:nicolas@mystrow.fr" style="color:var(--accent);">nicolas@mystrow.fr</a> et nous trouverons ensemble une solution adaptée à votre événement, pour éviter toute surcharge du réseau.</p>
+        <p><strong>Besoin de plus de 1000 téléphones ?</strong> C'est possible : écrivez-nous à <a href="mailto:nicolas@mystrow.fr" style="color:var(--accent);">nicolas@mystrow.fr</a> et nous trouverons ensemble une solution adaptée à votre événement, pour éviter toute surcharge du réseau.</p>
       </div>
     </div>
   </section>
@@ -567,7 +586,7 @@
         <h3>Combien de téléphones peut-on connecter ?</h3>
         <p>Jusqu'à 50 en même temps avec une licence active ; pendant l'essai, un aperçu sur 1 téléphone. Au-delà, le téléphone suivant est prévenu que le show est complet.</p>
         <h3>Que faire pour plus de 50 téléphones ?</h3>
-        <p>Prenez un <a href="#pass-evenement">pass événement</a> (72 € TTC) : jusqu'à 500 téléphones pendant 24 heures, à partir du lancement de votre prochaine session.</p>
+        <p>Prenez un <a href="#pass-evenement">pass événement</a> : 500 téléphones pour 99 € TTC ou 1000 téléphones pour 299 € TTC, pendant 24 heures à partir du lancement de votre prochaine session. Plus de 1000 ? Écrivez-nous à <a href="mailto:nicolas@mystrow.fr">nicolas@mystrow.fr</a>.</p>
         <h3>Quelle différence avec des bracelets LED ?</h3>
         <p>Rien à acheter, distribuer ni récupérer : chaque invité utilise son propre téléphone, et la lumière suit vos projecteurs en direct.</p>
         <h3>Faut-il une interface DMX ?</h3>

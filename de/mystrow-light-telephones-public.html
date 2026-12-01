@@ -66,8 +66,8 @@
     "@type": "FAQPage",
     "mainEntity": [
       {"@type": "Question", "name": "Muss das Publikum eine App installieren?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Der QR-Code öffnet eine einfache Webseite im Browser des Handys (Safari, Chrome…). Es genügt eine Internetverbindung, per 4G oder WLAN."}},
-      {"@type": "Question", "name": "Wie viele Handys lassen sich verbinden?", "acceptedAnswer": {"@type": "Answer", "text": "Bis zu 50 Handys gleichzeitig mit einer aktiven MyStrow-Lizenz und eine Vorschau auf 1 Handy während der kostenlosen Testphase. Für ein großes Event erhöht der Event-Pass auf 500 Handys für 24 Stunden."}},
-      {"@type": "Question", "name": "Was tun bei mehr als 50 Handys?", "acceptedAnswer": {"@type": "Answer", "text": "Nehmen Sie einen Event-Pass (72 € inkl. MwSt.): bis zu 500 Handys gleichzeitig für 24 Stunden. Er wird im Fenster MyStrow Light oder im Shop gekauft, mit Ihrem Konto verknüpft, und seine 24 Stunden beginnen beim Start Ihrer nächsten Session. Mehr als 500? Schreiben Sie an nicolas@mystrow.fr."}},
+      {"@type": "Question", "name": "Wie viele Handys lassen sich verbinden?", "acceptedAnswer": {"@type": "Answer", "text": "Bis zu 50 Handys gleichzeitig mit einer aktiven MyStrow-Lizenz und eine Vorschau auf 1 Handy während der kostenlosen Testphase. Für ein großes Event erhöht der Event-Pass auf 1000 Handys für 24 Stunden."}},
+      {"@type": "Question", "name": "Was tun bei mehr als 50 Handys?", "acceptedAnswer": {"@type": "Answer", "text": "Nehmen Sie einen Event-Pass: 500 Handys für 99 € inkl. MwSt. oder 1000 Handys für 299 € inkl. MwSt., für 24 Stunden. Er wird im Fenster MyStrow Light, auf dieser Seite oder im Shop gekauft, mit Ihrem Konto verknüpft, und die 24 Stunden beginnen beim Start Ihrer nächsten Session. Mehr als 1000 Handys? Schreiben Sie an nicolas@mystrow.fr."}},
       {"@type": "Question", "name": "Was ist der Unterschied zu LED-Armbändern?", "acceptedAnswer": {"@type": "Answer", "text": "Es gibt nichts zu kaufen, zu verteilen oder einzusammeln: Jeder Gast nutzt sein eigenes Handy. Das Licht folgt Ihren Scheinwerfern live, gesteuert von MyStrow wie jede andere Lichtgruppe."}},
       {"@type": "Question", "name": "Braucht man für MyStrow Light ein DMX-Interface?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die Handys laufen nicht über DMX: MyStrow schickt ihnen die Farbe direkt über das Internet. Die Fixture MyStrow Light belegt keine DMX-Adresse. Sie können eine Show nur mit den Handys des Publikums machen oder sie mit Ihren echten Scheinwerfern mischen."}},
       {"@type": "Question", "name": "Funktioniert das auf dem iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, auf dem iPhone wie auf Android. Auf dem iPhone erlaubt Apple einer Webseite keinen Vollbildmodus: Die Farbe füllt die ganze Seite und färbt auch die Leisten des Browsers."}},
@@ -240,6 +240,19 @@
     table.cmp tbody td { color: var(--muted); vertical-align: top; }
     table.cmp tbody td strong { color: var(--text); }
     table.cmp tr:last-child td { border-bottom: none; }
+    .pass-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+    .pass-card { position: relative; background: rgba(226,206,22,0.05); border: 1px solid var(--accent-border); border-radius: 12px; padding: 26px 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .pass-card.top { border-color: var(--accent); background: rgba(226,206,22,0.10); }
+    .pass-badge { position: absolute; top: -11px; left: 20px; background: var(--accent); color: #0c0b00; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; }
+    .pass-n { font-family: 'Bebas Neue', sans-serif; font-size: 52px; line-height: 0.9; color: var(--accent); }
+    .pass-n span { font-family: 'Inter', sans-serif; font-size: 14px; color: var(--muted); margin-left: 6px; letter-spacing: 0; }
+    .pass-price { font-size: 28px; font-weight: 800; }
+    .pass-price small { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .pass-card ul { list-style: none; padding: 0; margin: 4px 0 8px; }
+    .pass-card li { font-size: 14px; color: var(--muted); padding: 3px 0; }
+    .pass-card li::before { content: "✓ "; color: var(--accent); font-weight: 800; }
+    .pass-card .btn-primary { margin-top: auto; text-align: center; }
+    @media (max-width: 640px) { .pass-grid { grid-template-columns: 1fr; } }
     .note-box { background: rgba(255,255,255,0.03); border-left: 3px solid var(--accent); border-radius: 8px; padding: 18px 22px; margin-top: 24px; }
     .note-box p { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0; }
     .note-box strong { color: var(--text); }
@@ -525,19 +538,25 @@
       <div class="section-tag">Großes Event</div>
       <h2>Mehr als 50 Handys? Der Event-Pass</h2>
       <div class="prose">
-        <p>Für ein Konzert, ein Festival oder eine große Hochzeit öffnet der <strong>Event-Pass</strong> MyStrow Light für <strong>500 Handys gleichzeitig für 24 Stunden</strong>, für <strong>72 € inkl. MwSt.</strong>, als Einmalzahlung.</p>
-        <p>Er wird direkt im Fenster MyStrow Light (Schaltfläche <strong>Event-Pass</strong>) oder im <a href="../shop#pass-light">Shop</a> gekauft und mit Ihrem MyStrow-Konto verknüpft. Kaufen Sie ihn im Voraus: Seine 24 Stunden beginnen erst beim Start Ihrer nächsten Session.</p>
+        <p>Ein großes Event? Bis zu <strong>1000 Handys gleichzeitig für 24 Stunden</strong>, ohne Lizenzwechsel. Konzert, Festival, große Hochzeit: Wählen Sie den passenden Pass für Ihr Publikum, als Einmalzahlung.</p>
+        <p>Bestellen Sie ihn hier, im Fenster MyStrow Light der Software oder im <a href="../shop#pass-light">Shop</a>. Verwenden Sie <strong>die E-Mail-Adresse Ihres MyStrow-Kontos</strong>: Der Pass wird automatisch damit verknüpft. Kaufen Sie ihn im Voraus: Die 24 Stunden beginnen erst beim Start Ihrer nächsten Session.</p>
       </div>
-      <div class="highlight-box">
-        <h3>🎟 Event-Pass MyStrow Light</h3>
-        <ul class="check-list">
-          <li><span><strong>500 Handys</strong> gleichzeitig statt 50</span></li>
-          <li><span><strong>24 Stunden</strong> ab dem Start der Session</span></li>
-          <li><span><strong>72 € inkl. MwSt.</strong>, kein Abo, mit Rechnung</span></li>
-        </ul>
+      <div class="pass-grid">
+        <div class="pass-card">
+          <div class="pass-n">500<span>Handys</span></div>
+          <div class="pass-price">99 € <small>inkl. MwSt., einmalig</small></div>
+          <ul><li>Bis zu 500 Handys gleichzeitig</li><li>24 Stunden ab dem Start der Session</li><li>Kein Abo, mit Rechnung</li></ul>
+          <a class="btn-primary" href="https://buy.stripe.com/bJefZ90WxgbKeNq04k08g0h" target="_blank" rel="noopener" data-ga-event="light_pass_500">Pass 500 bestellen →</a>
+        </div>
+        <div class="pass-card top"><div class="pass-badge">Großes Event</div>
+          <div class="pass-n">1000<span>Handys</span></div>
+          <div class="pass-price">299 € <small>inkl. MwSt., einmalig</small></div>
+          <ul><li>Bis zu 1000 Handys gleichzeitig</li><li>24 Stunden ab dem Start der Session</li><li>Kein Abo, mit Rechnung</li></ul>
+          <a class="btn-primary" href="https://buy.stripe.com/bJe28j9t34t27kY18o08g0i" target="_blank" rel="noopener" data-ga-event="light_pass_1000">Pass 1000 bestellen →</a>
+        </div>
       </div>
       <div class="note-box">
-        <p><strong>Mehr als 500 Handys nötig?</strong> Das ist möglich: Wir können darüber hinausgehen. Schreiben Sie uns an <a href="mailto:nicolas@mystrow.fr" style="color:var(--accent);">nicolas@mystrow.fr</a>, und wir finden gemeinsam eine Lösung für Ihr Event, damit das Netz nicht überlastet wird.</p>
+        <p><strong>Mehr als 1000 Handys nötig?</strong> Das ist möglich: Schreiben Sie uns an <a href="mailto:nicolas@mystrow.fr" style="color:var(--accent);">nicolas@mystrow.fr</a>, und wir finden gemeinsam eine Lösung für Ihr Event, damit das Netz nie überlastet wird.</p>
       </div>
     </div>
   </section>
@@ -567,7 +586,7 @@
         <h3>Wie viele Handys lassen sich verbinden?</h3>
         <p>Bis zu 50 gleichzeitig mit einer aktiven Lizenz; während der Testphase eine Vorschau auf 1 Handy. Darüber hinaus erfährt das nächste Handy, dass die Show voll ist.</p>
         <h3>Was tun bei mehr als 50 Handys?</h3>
-        <p>Nehmen Sie einen <a href="#pass-evenement">Event-Pass</a> (72 € inkl. MwSt.): bis zu 500 Handys für 24 Stunden ab dem Start Ihrer nächsten Session. Mehr als 500? Schreiben Sie an <a href="mailto:nicolas@mystrow.fr">nicolas@mystrow.fr</a>.</p>
+        <p>Nehmen Sie einen <a href="#pass-evenement">Event-Pass</a>: 500 Handys für 99 € inkl. MwSt. oder 1000 Handys für 299 € inkl. MwSt., für 24 Stunden ab dem Start Ihrer nächsten Session. Mehr als 1000? Schreiben Sie an <a href="mailto:nicolas@mystrow.fr">nicolas@mystrow.fr</a>.</p>
         <h3>Was ist der Unterschied zu LED-Armbändern?</h3>
         <p>Nichts zu kaufen, zu verteilen oder einzusammeln: Jeder Gast nutzt sein eigenes Handy, und das Licht folgt Ihren Scheinwerfern live.</p>
         <h3>Braucht man ein DMX-Interface?</h3>
