@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow">
   <title>Automatiser ses lumières DMX : enregistrer et rejouer un show</title>
-  <meta name="description" content="Enregistrez vos mouvements de lumière en direct avec le Rec Lumière, puis rejouez-les à l'identique, synchronisés sur votre musique.">
+  <meta name="description" content="Glissez vos blocs de lumière sur la timeline de vos morceaux ou capturez vos looks avec le Rec Lumière, puis rejouez le show à l'identique, synchronisé sur votre musique.">
   <meta name="keywords" content="automatisation lumières DMX, rec lumière MyStrow, enregistrement séquences lumière, programmer lumières automatiquement, timeline lumière synchronisée, séquenceur DMX">
   <link rel="canonical" href="https://mystrow.fr/automatisation-lumieres-dmx-mystrow">
 
@@ -46,7 +46,7 @@
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": "Automatiser ses Lumières DMX avec MyStrow - Rec Lumière",
-    "description": "Guide complet pour automatiser vos lumières DMX avec la fonction Rec Lumière de MyStrow. Enregistrement live, édition sur timeline, synchronisation musicale.",
+    "description": "Glissez vos blocs de lumière sur la timeline de vos morceaux ou capturez vos looks avec le Rec Lumière, puis rejouez le show à l'identique, synchronisé sur votre musique.",
     "image": "https://mystrow.fr/og-image.webp",
     "author": { "@type": "Organization", "name": "MyStrow", "url": "https://mystrow.fr" },
     "publisher": { "@type": "Organization", "name": "MyStrow", "logo": { "@type": "ImageObject", "url": "https://mystrow.fr/favicon.ico" } },
@@ -58,7 +58,7 @@
     "video": {
       "@type": "VideoObject",
       "name": "AUTOMATISER SES LUMIÈRES DMX - Rec Lumière avec MYSTROW",
-      "description": "Guide complet pour automatiser vos lumières DMX avec la fonction Rec Lumière de MyStrow. Enregistrement live, édition sur timeline, synchronisation musicale.",
+      "description": "Glissez vos blocs de lumière sur la timeline de vos morceaux ou capturez vos looks avec le Rec Lumière, puis rejouez le show à l'identique, synchronisé sur votre musique.",
       "embedUrl": "https://www.youtube.com/embed/2ko7SrMDM3s",
       "url": "https://youtu.be/2ko7SrMDM3s",
       "thumbnailUrl": "https://img.youtube.com/vi/2ko7SrMDM3s/maxresdefault.jpg",
@@ -239,6 +239,25 @@
       .two-col { grid-template-columns: 1fr; }
       .related-grid { grid-template-columns: 1fr; }
     }
+
+    /* Démo animée façon Loom : vraies captures de MyStrow + curseur animé */
+    .loom { margin: 36px 0 8px; }
+    .loom-box { position: relative; aspect-ratio: 1600 / 950; overflow: hidden; border-radius: 12px; border: 1px solid #2a2a2a; background: #0b0b0b;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55); container-type: inline-size; }
+    .loom-bar { height: 28px; background: #202020; display: flex; align-items: center; gap: 8px; padding: 0 12px; font: 600 12px 'Inter', sans-serif; color: #ddd; border-radius: 12px 12px 0 0; border: 1px solid #2a2a2a; border-bottom: 0; }
+    .loom-bar i { width: 10px; height: 10px; border-radius: 50%; background: #E2CE16; display: inline-block; }
+    .loom-bar + .loom-box { border-radius: 0 0 12px 12px; }
+    .lm-cam { position: absolute; inset: 0; transform-origin: 0 0; transition: transform 0.9s cubic-bezier(.4,0,.2,1); }
+    .lm-cam img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.12s; }
+    .lm-cam img.on { opacity: 1; }
+    .lm-cur { position: absolute; width: 1.7%; left: 60%; top: 62%; transition: left 0.75s cubic-bezier(.4,0,.2,1), top 0.75s cubic-bezier(.4,0,.2,1); z-index: 5;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.7)); }
+    .lm-click { position: absolute; width: 3.6%; aspect-ratio: 1; margin: -1.8% 0 0 -1.8%; border-radius: 50%; background: rgba(226,206,22,0.45); opacity: 0; z-index: 4; pointer-events: none; }
+    .lm-click.go { animation: lmclick 0.5s ease-out; }
+    @keyframes lmclick { from { opacity: 1; transform: scale(0.3); } to { opacity: 0; transform: scale(1.5); } }
+    .lm-cap { position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); background: rgba(0,0,0,0.85); color: #fff; padding: 0.45em 1.1em; border-radius: 2em;
+      font: 700 clamp(11px, 2.1cqw, 15px) 'Inter', sans-serif; white-space: nowrap; z-index: 6; border: 1px solid rgba(226,206,22,0.35); }
+    .lm-cap em { font-style: normal; color: #E2CE16; }
   </style>
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <meta name="twitter:image" content="https://mystrow.fr/og-image.webp">
@@ -270,7 +289,7 @@
       </nav>
       <div class="hero-badge">📹 Tutoriel vidéo · Intermédiaire</div>
       <h1>Automatiser ses<br><em>Lumières DMX</em></h1>
-      <p class="hero-sub">Jouez en live avec vos projecteurs, appuyez sur Rec - et MyStrow transforme chaque geste en une séquence lumière reproductible, parfaitement synchronisée avec votre musique.</p>
+      <p class="hero-sub">Glissez vos couleurs sur la timeline du morceau, ou capturez vos looks avec REC - et MyStrow rejoue votre séquence à l'identique, parfaitement synchronisée avec votre musique.</p>
       <div class="hero-meta">
         <span>Par <strong>MyStrow</strong></span>
         <span>·</span>
@@ -292,7 +311,7 @@
       <h2>Programmer des lumières à la main, c'est long. Rec Lumière, c'est instantané.</h2>
       <div class="prose">
         <p>La programmation lumière traditionnelle, c'est souvent des heures passées à créer des keyframes un à un, à estimer les timings sur une timeline, à essayer de reproduire l'intuition artistique que vous avez eue en répétition. C'est laborieux, et le résultat manque souvent de la spontanéité d'un show joué en live.</p>
-        <p><strong>Le Rec Lumière de MyStrow inverse complètement ce workflow.</strong> Au lieu de programmer puis de jouer, vous jouez d'abord - en mode Manuel avec votre AKAI APC mini, votre tablette ou la souris - et MyStrow enregistre chaque action en keyframes sur la timeline. Vous obtenez une séquence issue de vraies décisions artistiques, pas d'une grille de chiffres.</p>
+        <p>L'éditeur <strong>Rec Lumière</strong> de MyStrow simplifie complètement ce workflow. Vous glissez des blocs prêts à l'emploi (couleurs, bicouleurs, mémoires, positions de lyres, gobos, effets) directement sur la timeline du morceau. Et pour un look plus fin, vous le composez sur le plan de feu et un appui sur <strong>REC</strong> le pose à son tour sur la timeline.</p>
         <p>Dans ce tutoriel, on vous montre en détail comment utiliser cette fonctionnalité pour automatiser votre show lumière, éditer les séquences enregistrées et les lire en spectacle sans toucher à rien.</p>
       </div>
 
@@ -323,8 +342,8 @@
       <h2>Comment fonctionne le Rec Lumière ?</h2>
       <div class="two-col">
         <div class="prose">
-          <p>Le Rec Lumière capture vos actions de contrôle en temps réel et les transcrit en <strong>keyframes</strong> sur la timeline du morceau en cours. Chaque changement de couleur, chaque variation de niveau, chaque nouveau groupe allumé devient un point de contrôle daté à la milliseconde.</p>
-          <p>Le résultat est une <strong>timeline prête à l'emploi</strong>, qui se rejoue identiquement à chaque fois que le morceau est lancé. Vous pouvez ensuite affiner les timings, ajuster les couleurs, allonger ou raccourcir des clips - exactement comme vous le feriez en programmation traditionnelle, mais en partant d'une base issue de votre propre jeu.</p>
+          <p>L'éditeur affiche votre morceau sous forme d'onde, avec <strong>une piste par groupe</strong>. Glissez un bloc de la bibliothèque sur une piste : il s'allume à cet endroit de la musique. Pour un look plus complexe, composez-le sur le plan de feu et appuyez sur <strong>REC</strong> : il devient un bloc de la ligne Séquence.</p>
+          <p>Le résultat est une <strong>timeline prête à l'emploi</strong>, qui se rejoue identiquement à chaque fois que le morceau est lancé. Vous pouvez ensuite déplacer, allonger ou raccourcir chaque bloc - exactement comme en programmation traditionnelle, mais en partant de looks que vous avez composés vous-même.</p>
           <p>Le Rec Lumière fonctionne quel que soit le contrôleur utilisé : <strong>AKAI APC mini</strong>, tablette tactile, Stream Deck, ou simplement votre souris sur le plan de scène.</p>
         </div>
         <div>
@@ -332,22 +351,22 @@
             <div style="font-size:11px;color:var(--muted);margin-bottom:16px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;">WORKFLOW REC LUMIÈRE</div>
             <div class="flow-step">
               <div class="flow-icon">🎵</div>
-              <div><div class="flow-label">Lancez votre morceau</div><div class="flow-desc">Dans le séquenceur MyStrow</div></div>
+              <div><div class="flow-label">Ajoutez votre morceau</div><div class="flow-desc">Dans la playlist MyStrow</div></div>
             </div>
             <div class="flow-arrow">↓</div>
             <div class="flow-step">
               <div class="flow-icon" style="color:#ff4444;">🔴</div>
-              <div><div class="flow-label">Appuyez sur Rec Lumière</div><div class="flow-desc">L'enregistrement démarre</div></div>
+              <div><div class="flow-label">Ouvrez le Rec Lumière</div><div class="flow-desc">Bouton DMX › ✦ Rec Lumière</div></div>
             </div>
             <div class="flow-arrow">↓</div>
             <div class="flow-step">
               <div class="flow-icon">🎹</div>
-              <div><div class="flow-label">Jouez en live</div><div class="flow-desc">AKAI, tablette, souris…</div></div>
+              <div><div class="flow-label">Glissez des blocs</div><div class="flow-desc">Bibliothèque › pistes</div></div>
             </div>
             <div class="flow-arrow">↓</div>
             <div class="flow-step">
               <div class="flow-icon">🎬</div>
-              <div><div class="flow-label">Timeline générée</div><div class="flow-desc">Keyframes sur chaque piste</div></div>
+              <div><div class="flow-label">Ou capturez avec REC</div><div class="flow-desc">Un look du plan de feu</div></div>
             </div>
             <div class="flow-arrow">↓</div>
             <div class="flow-step">
@@ -374,49 +393,220 @@
         <div class="step">
           <div class="step-num">1</div>
           <div class="step-body">
-            <h3>Préparez votre morceau dans le séquenceur</h3>
-            <p>Importez votre morceau dans la playlist MyStrow. Chaque entrée de la playlist est indépendante et peut avoir sa propre configuration lumière. Attribuez le mode <em>Rec Lumière</em> (ou Play Lumière pour la lecture) à l'entrée concernée. MyStrow associera la timeline enregistrée à ce morceau spécifiquement.</p>
+            <h3>Ajoutez votre morceau et ouvrez l'éditeur</h3>
+            <p>Importez votre morceau dans la playlist MyStrow. Cliquez ensuite sur le bouton de sa colonne <strong>DMX</strong> (« Manuel »), puis sur <strong>✦ Rec Lumière</strong> : l'éditeur s'ouvre, avec le plan de feu en haut et le morceau en dessous.</p>
           </div>
         </div>
+      <!-- Démo : ouvrir le Rec Lumière -->
+      <div class="loom" id="demo-sq1" aria-label="Démo : playlist, bouton DMX du morceau, Rec Lumière, ouverture de l’éditeur">
+        <div class="loom-bar"><i></i>MyStrow</div>
+        <div class="loom-box" id="sq1" style="aspect-ratio: 1600 / 880;">
+          <div class="lm-cam" id="sq1-cam"><img id="sq1-f0" src="img-blog/sequence-ouvrir-0.webp" alt="" loading="lazy" decoding="async" class="on"><img id="sq1-f1" src="img-blog/sequence-ouvrir-1.webp" alt="" loading="lazy" decoding="async"><img id="sq1-f2" src="img-blog/sequence-ouvrir-2.webp" alt="" loading="lazy" decoding="async">
+            <div class="lm-click" id="sq1-ck"></div>
+            <svg class="lm-cur" id="sq1-cur" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="lm-cap" id="sq1-cap"></div>
+        </div>
+      </div>
+      <script>
+      (function () {
+        var box = document.getElementById('sq1'); if (!box) return;
+        var $ = function (id) { return document.getElementById(id); };
+        var cam = $('sq1-cam'), cur = $('sq1-cur'), ck = $('sq1-ck'), cap = $('sq1-cap');
+        var P = {"dmx": [61.94, 18.86], "rec_menu": [65.38, 30.91], "look1": [62.06, 15.34], "look2": [56.06, 36.14], "rec": [85.38, 7.39], "bloc1": [29.12, 63.18], "bloc2": [44.75, 63.18], "lib_rouge": [6.81, 21.82], "piste": [58.81, 76.48]};
+        function frame(n) { for (var i = 0; i < 3; i++) $('sq1-f' + i).classList.toggle('on', i === n); }
+        function move(p) { cur.style.left = p[0] + '%'; cur.style.top = p[1] + '%'; }
+        function click(p) { ck.style.left = p[0] + '%'; ck.style.top = p[1] + '%'; ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); }
+        function zoom(z) { cam.style.transform = z ? 'scale(1.9)' : 'scale(1)'; }
+        function say(t) { cap.innerHTML = t; }
+        function reset() { frame(0); move([60, 50]); say('Bouton <em>DMX</em> du morceau'); }
+        var steps = [
+          [700, function () { move(P.dmx); }],
+          [900, function () { click(P.dmx); frame(1); say('<em>✦ Rec Lumière</em>'); }],
+          [700, function () { move(P.rec_menu); }],
+          [900, function () { click(P.rec_menu); }],
+          [400, function () { frame(2); say('L’éditeur s’ouvre'); }],
+          [3200, function () { reset(); }],
+          [900, null]
+        ];
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(2); say('L’éditeur s’ouvre'); return; }
+        var i = 0, timer = null, running = false;
+        function tick() { var s = steps[i]; if (s[1]) s[1](); i = (i + 1) % steps.length; timer = setTimeout(tick, steps[i][0]); }
+        function start() { if (running) return; running = true; reset(); i = 0; timer = setTimeout(tick, steps[0][0]); }
+        function stop() { running = false; clearTimeout(timer); }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(box);
+        } else start();
+      })();
+      </script>
         <div class="step">
           <div class="step-num">2</div>
           <div class="step-body">
-            <h3>Activez l'enregistrement</h3>
-            <p>Lancez la lecture du morceau, puis cliquez sur le bouton <strong>REC Lumière</strong> (ou appuyez sur le raccourci clavier dédié). Un indicateur rouge signale que l'enregistrement est actif. À partir de cet instant, chaque action sur vos projecteurs est capturée avec son timestamp précis.</p>
+            <h3>Glissez vos blocs sur la timeline</h3>
+            <p>À gauche, la <strong>bibliothèque</strong> : couleurs, bicouleurs, mémoires, positions de lyres, gobos, effets. Glissez un élément sur la piste d'un groupe : un bloc apparaît à cet endroit de la musique.</p>
           </div>
         </div>
+      <!-- Démo : bloc couleur sur la timeline -->
+      <div class="loom" id="demo-sq3" aria-label="Démo : glisser une couleur de la bibliothèque sur une piste">
+        <div class="loom-bar"><i></i>MyStrow</div>
+        <div class="loom-box" id="sq3" style="aspect-ratio: 1600 / 880;">
+          <div class="lm-cam" id="sq3-cam"><img id="sq3-f0" src="img-blog/sequence-bloc-0.webp" alt="" loading="lazy" decoding="async" class="on"><img id="sq3-f1" src="img-blog/sequence-bloc-1.webp" alt="" loading="lazy" decoding="async">
+            <div class="lm-click" id="sq3-ck"></div>
+            <svg class="lm-cur" id="sq3-cur" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="lm-cap" id="sq3-cap"></div>
+        </div>
+      </div>
+      <script>
+      (function () {
+        var box = document.getElementById('sq3'); if (!box) return;
+        var $ = function (id) { return document.getElementById(id); };
+        var cam = $('sq3-cam'), cur = $('sq3-cur'), ck = $('sq3-ck'), cap = $('sq3-cap');
+        var P = {"dmx": [61.94, 18.86], "rec_menu": [65.38, 30.91], "look1": [62.06, 15.34], "look2": [56.06, 36.14], "rec": [85.38, 7.39], "bloc1": [29.12, 63.18], "bloc2": [44.75, 63.18], "lib_rouge": [6.81, 21.82], "piste": [58.81, 76.48]};
+        function frame(n) { for (var i = 0; i < 2; i++) $('sq3-f' + i).classList.toggle('on', i === n); }
+        function move(p) { cur.style.left = p[0] + '%'; cur.style.top = p[1] + '%'; }
+        function click(p) { ck.style.left = p[0] + '%'; ck.style.top = p[1] + '%'; ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); }
+        function zoom(z) { cam.style.transform = z ? 'scale(1.9)' : 'scale(1)'; }
+        function say(t) { cap.innerHTML = t; }
+        function reset() { frame(0); move([30, 40]); say('Glissez <em>Rouge</em> sur une piste'); }
+        var steps = [
+          [700, function () { move(P.lib_rouge); }],
+          [700, function () { click(P.lib_rouge); }],
+          [1100, function () { move(P.piste); }],
+          [300, function () { click(P.piste); frame(1); say('Un <em>bloc couleur</em> à cet endroit'); }],
+          [3000, function () { reset(); }],
+          [900, null]
+        ];
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(1); move(P.piste); say('Un <em>bloc couleur</em> à cet endroit'); return; }
+        var i = 0, timer = null, running = false;
+        function tick() { var s = steps[i]; if (s[1]) s[1](); i = (i + 1) % steps.length; timer = setTimeout(tick, steps[i][0]); }
+        function start() { if (running) return; running = true; reset(); i = 0; timer = setTimeout(tick, steps[0][0]); }
+        function stop() { running = false; clearTimeout(timer); }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(box);
+        } else start();
+      })();
+      </script>
         <div class="step">
           <div class="step-num">3</div>
           <div class="step-body">
-            <h3>Jouez votre show en live</h3>
-            <p>Utilisez l'AKAI APC mini, votre tablette ou le plan de scène pour piloter vos lumières pendant que la musique joue. Changez de couleurs, montez et descendez les faders, allumez et éteignez des groupes - tout est enregistré. Faites comme si c'était un vrai concert : l'instinct donne souvent les meilleurs timings.</p>
+            <h3>Ajustez sur la musique</h3>
+            <p>Déplacez, étirez, coupez ou supprimez les blocs, puis lancez la lecture pour vérifier le rendu sur la musique. La forme d'onde aide à caler les changements sur les temps forts.</p>
           </div>
         </div>
         <div class="step">
           <div class="step-num">4</div>
           <div class="step-body">
-            <h3>Arrêtez l'enregistrement</h3>
-            <p>À la fin du morceau (ou à l'endroit voulu), cliquez à nouveau sur REC pour arrêter. MyStrow convertit toutes vos actions en clips et keyframes sur la timeline. Chaque groupe de projecteurs a sa propre piste, chaque changement est un keyframe placé exactement au bon moment dans la musique.</p>
+            <h3>Capturez un look avec REC</h3>
+            <p>Pour un look plus fin, placez le curseur, allumez vos projecteurs sur le plan de feu (AKAI APC mini, tablette ou souris), puis <strong>● REC</strong> : le look devient un bloc de la ligne Séquence, et le curseur avance d'un bloc (BLOC, 5 s par défaut).</p>
           </div>
         </div>
+      <!-- Démo : look puis REC -->
+      <div class="loom" id="demo-sq2" aria-label="Démo : composer un look sur le plan de feu puis REC, deux fois">
+        <div class="loom-bar"><i></i>MyStrow</div>
+        <div class="loom-box" id="sq2" style="aspect-ratio: 1600 / 880;">
+          <div class="lm-cam" id="sq2-cam"><img id="sq2-f0" src="img-blog/sequence-rec-0.webp" alt="" loading="lazy" decoding="async" class="on"><img id="sq2-f1" src="img-blog/sequence-rec-1.webp" alt="" loading="lazy" decoding="async"><img id="sq2-f2" src="img-blog/sequence-rec-2.webp" alt="" loading="lazy" decoding="async"><img id="sq2-f3" src="img-blog/sequence-rec-3.webp" alt="" loading="lazy" decoding="async"><img id="sq2-f4" src="img-blog/sequence-rec-4.webp" alt="" loading="lazy" decoding="async">
+            <div class="lm-click" id="sq2-ck"></div>
+            <svg class="lm-cur" id="sq2-cur" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="lm-cap" id="sq2-cap"></div>
+        </div>
+      </div>
+      <script>
+      (function () {
+        var box = document.getElementById('sq2'); if (!box) return;
+        var $ = function (id) { return document.getElementById(id); };
+        var cam = $('sq2-cam'), cur = $('sq2-cur'), ck = $('sq2-ck'), cap = $('sq2-cap');
+        var P = {"dmx": [61.94, 18.86], "rec_menu": [65.38, 30.91], "look1": [62.06, 15.34], "look2": [56.06, 36.14], "rec": [85.38, 7.39], "bloc1": [29.12, 63.18], "bloc2": [44.75, 63.18], "lib_rouge": [6.81, 21.82], "piste": [58.81, 76.48]};
+        function frame(n) { for (var i = 0; i < 5; i++) $('sq2-f' + i).classList.toggle('on', i === n); }
+        function move(p) { cur.style.left = p[0] + '%'; cur.style.top = p[1] + '%'; }
+        function click(p) { ck.style.left = p[0] + '%'; ck.style.top = p[1] + '%'; ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); }
+        function zoom(z) { cam.style.transform = z ? 'scale(1.9)' : 'scale(1)'; }
+        function say(t) { cap.innerHTML = t; }
+        function reset() { frame(0); move([50, 40]); say('Un look sur le <em>plan de feu</em>'); }
+        var steps = [
+          [700, function () { move(P.look1); }],
+          [800, function () { click(P.look1); frame(1); }],
+          [900, function () { move(P.rec); say('<em>● REC</em> : un bloc dans Séquence'); }],
+          [900, function () { click(P.rec); frame(2); }],
+          [700, function () { move(P.bloc1); }],
+          [1200, function () { move(P.look2); say('Look suivant… <em>REC</em>'); }],
+          [800, function () { click(P.look2); frame(3); }],
+          [900, function () { move(P.rec); }],
+          [900, function () { click(P.rec); frame(4); }],
+          [700, function () { move(P.bloc2); }],
+          [3000, function () { reset(); }],
+          [900, null]
+        ];
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(4); move(P.bloc2); say('<em>● REC</em> : un bloc dans Séquence'); return; }
+        var i = 0, timer = null, running = false;
+        function tick() { var s = steps[i]; if (s[1]) s[1](); i = (i + 1) % steps.length; timer = setTimeout(tick, steps[i][0]); }
+        function start() { if (running) return; running = true; reset(); i = 0; timer = setTimeout(tick, steps[0][0]); }
+        function stop() { running = false; clearTimeout(timer); }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(box);
+        } else start();
+      })();
+      </script>
         <div class="step">
           <div class="step-num">5</div>
           <div class="step-body">
-            <h3>Ouvrez l'éditeur de timeline</h3>
-            <p>Cliquez sur <em>Éditer la timeline</em> pour ouvrir l'éditeur visuel. Vous voyez vos pistes (une par groupe) avec les clips colorés représentant les séquences enregistrées. Zoomez jusqu'à la milliseconde pour ajuster les timings avec précision, repositionnez des keyframes, modifiez des couleurs ou supprimez des actions ratées.</p>
+            <h3>Mélangez les deux</h3>
+            <p>Blocs glissés et looks capturés cohabitent sur la même timeline. Un REC posé sur un bloc existant le remplace : pour reprendre un passage, replacez le curseur et recommencez.</p>
           </div>
         </div>
         <div class="step">
           <div class="step-num">6</div>
           <div class="step-body">
-            <h3>Lancez le mode Play Lumière</h3>
-            <p>Passez le morceau en mode <em>Play Lumière</em> dans le séquenceur. Désormais, chaque fois que ce morceau démarre, MyStrow charge automatiquement la timeline et la joue en synchronisation parfaite avec la musique. Vous n'avez plus rien à faire : le show se joue seul, identique à chaque représentation.</p>
+            <h3>Sauvegardez : le show se joue seul</h3>
+            <p>Cliquez sur <strong>Sauvegarder</strong> : le morceau passe automatiquement en mode <strong>▶ Séquence lumière</strong> (son bouton affiche « ▶ Seq »). À chaque lecture, MyStrow rejoue la séquence en synchronisation avec la musique.</p>
           </div>
         </div>
       </div>
+      <!-- Démo : sauvegarder la séquence -->
+      <div class="loom" id="demo-au3" aria-label="Démo : sauvegarder, le morceau passe en mode Séquence lumière">
+        <div class="loom-bar"><i></i>MyStrow</div>
+        <div class="loom-box" id="au3" style="aspect-ratio: 1600 / 880;">
+          <div class="lm-cam" id="au3-cam"><img id="au3-f0" src="img-blog/sequence-sauver-0.webp" alt="" loading="lazy" decoding="async" class="on"><img id="au3-f1" src="img-blog/sequence-sauver-1.webp" alt="" loading="lazy" decoding="async">
+            <div class="lm-click" id="au3-ck"></div>
+            <svg class="lm-cur" id="au3-cur" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="lm-cap" id="au3-cap"></div>
+        </div>
+      </div>
+      <script>
+      (function () {
+        var box = document.getElementById('au3'); if (!box) return;
+        var $ = function (id) { return document.getElementById(id); };
+        var cam = $('au3-cam'), cur = $('au3-cur'), ck = $('au3-ck'), cap = $('au3-cap');
+        var P = {"sauver": [85.12, 94.43], "mode": [61.88, 18.86]};
+        function frame(n) { for (var i = 0; i < 2; i++) $('au3-f' + i).classList.toggle('on', i === n); }
+        function move(p) { cur.style.left = p[0] + '%'; cur.style.top = p[1] + '%'; }
+        function click(p) { ck.style.left = p[0] + '%'; ck.style.top = p[1] + '%'; ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); }
+        function zoom(z) { cam.style.transform = z ? 'scale(1.9)' : 'scale(1)'; }
+        function say(t) { cap.innerHTML = t; }
+        function reset() { frame(0); move([60, 60]); say('<em>Sauvegarder</em>'); }
+        var steps = [
+          [700, function () { move(P.sauver); }],
+          [900, function () { click(P.sauver); }],
+          [300, function () { frame(1); say('Le morceau passe en <em>▶ Séquence lumière</em>'); }],
+          [700, function () { move(P.mode); }],
+          [3200, function () { reset(); }],
+          [900, null]
+        ];
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(1); move(P.mode); say('Le morceau passe en <em>▶ Séquence lumière</em>'); return; }
+        var i = 0, timer = null, running = false;
+        function tick() { var s = steps[i]; if (s[1]) s[1](); i = (i + 1) % steps.length; timer = setTimeout(tick, steps[i][0]); }
+        function start() { if (running) return; running = true; reset(); i = 0; timer = setTimeout(tick, steps[0][0]); }
+        function stop() { running = false; clearTimeout(timer); }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(box);
+        } else start();
+      })();
+      </script>
 
       <div class="info-box" style="margin-top:40px;">
-        <p><strong>Astuce pro :</strong> Vous pouvez cumuler plusieurs passes d'enregistrement. Enregistrez d'abord les faces et douches, puis re-enregistrez en ajoutant les latéraux par-dessus sans effacer l'existant. Idéal pour construire progressivement un show complexe sans tout rejouer d'un coup.</p>
+        <p><strong>Astuce pro :</strong> commencez par poser les grandes couleurs en glissant des blocs, puis gardez le REC pour les looks compliqués (lyres, plusieurs groupes à la fois). Réglez BLOC avant : 2 s pour un morceau rythmé, 8 s pour une ambiance lente.</p>
       </div>
     </div>
   </section>
@@ -427,7 +617,7 @@
       <div class="section-tag">La timeline après enregistrement</div>
       <h2>Ce que vous obtenez après un Rec Lumière</h2>
       <div class="prose">
-        <p>L'enregistrement génère une timeline multi-pistes complète. Chaque piste correspond à un groupe de projecteurs. Les clips représentent les périodes d'activité lumière, et les keyframes à l'intérieur encodent couleur et niveau à chaque instant.</p>
+        <p>Chaque REC ajoute un bloc dans la ligne Séquence, et les pistes de vos groupes accueillent les blocs glissés depuis la bibliothèque. Chaque bloc garde son look complet : couleurs, niveaux, positions et gobos des lyres.</p>
       </div>
 
       <div class="timeline-mock">
@@ -520,8 +710,8 @@
         </div>
         <div class="feat-item">
           <div class="feat-icon">🔁</div>
-          <h3>Passes d'enregistrement multiples</h3>
-          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;">Enregistrez en plusieurs fois, groupe par groupe. Lors d'une nouvelle passe, choisissez d'écraser uniquement certaines pistes ou de les ajouter par-dessus. Idéal pour construire un show complexe progressivement.</p>
+          <h3>Reprendre un passage</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;">Replacez le curseur sur un passage qui ne vous plaît pas, composez un autre look et appuyez sur REC : seule cette partie de la séquence est remplacée, le reste ne bouge pas.</p>
         </div>
         <div class="feat-item">
           <div class="feat-icon">💾</div>
@@ -587,7 +777,7 @@
       <div style="display:flex;flex-direction:column;gap:20px;margin-top:36px;">
         <div class="feat-item">
           <h3>Puis-je corriger une erreur après l'enregistrement ?</h3>
-          <p style="color:var(--muted);font-size:14px;line-height:1.65;margin-top:8px;">Oui, complètement. L'éditeur de timeline vous permet de supprimer des keyframes incorrects, de déplacer des clips, de modifier des couleurs et d'ajuster les timings avec une précision à la milliseconde. Vous pouvez aussi réenregistrer uniquement les pistes qui ne vous conviennent pas.</p>
+          <p style="color:var(--muted);font-size:14px;line-height:1.65;margin-top:8px;">Oui, complètement. Déplacez, étirez ou supprimez un bloc sur la timeline, ou replacez le curseur et refaites un REC : seul le passage concerné est remplacé. La précision va jusqu'à la milliseconde.</p>
         </div>
         <div class="feat-item">
           <h3>La lecture est-elle vraiment synchronisée avec la musique ?</h3>
@@ -595,7 +785,7 @@
         </div>
         <div class="feat-item">
           <h3>Est-ce que ça marche avec des lyres (Moving Heads) ?</h3>
-          <p style="color:var(--muted);font-size:14px;line-height:1.65;margin-top:8px;">Oui. Le Rec Lumière capture les mouvements pan/tilt, les changements de gobo, de couleur et d'intensité des lyres. Tout mouvement effectué pendant l'enregistrement - via le pad d'orientation ou le menu contextuel - est transcrit en keyframes sur la timeline.</p>
+          <p style="color:var(--muted);font-size:14px;line-height:1.65;margin-top:8px;">Oui. Le REC capture l'état complet de vos projecteurs, lyres comprises : couleur, intensité, position et gobo. Vous pouvez aussi poser des positions de lyres et des gobos depuis la bibliothèque, sur les pistes Position et Gobo.</p>
         </div>
         <div class="feat-item">
           <h3>Peut-on combiner Rec Lumière et IA Lumière ?</h3>
@@ -609,8 +799,8 @@
   <section class="cta-block">
     <div class="wrap-narrow">
       <div class="section-tag">À vous de jouer</div>
-      <h2>Votre prochain show lumière se programme en live</h2>
-      <p>Téléchargez MyStrow, lancez votre morceau, appuyez sur Rec - et laissez votre instinct musical créer votre show lumière.</p>
+      <h2>Votre prochain show lumière se programme look par look</h2>
+      <p>Téléchargez MyStrow, ouvrez l'éditeur sur votre morceau et glissez vos premiers blocs.</p>
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
         <a href="/telecharger" class="btn-primary">Télécharger MyStrow ↓</a>
         <a href="programmation-lumiere" class="btn-outline">Aller plus loin : la timeline →</a>

@@ -242,6 +242,25 @@
       .mode-grid { grid-template-columns: 1fr; }
       .related-grid { grid-template-columns: 1fr; }
     }
+
+    /* Démo animée façon Loom : vraies captures de MyStrow + curseur animé */
+    .loom { margin: 36px 0 8px; }
+    .loom-box { position: relative; aspect-ratio: 1600 / 950; overflow: hidden; border-radius: 12px; border: 1px solid #2a2a2a; background: #0b0b0b;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55); container-type: inline-size; }
+    .loom-bar { height: 28px; background: #202020; display: flex; align-items: center; gap: 8px; padding: 0 12px; font: 600 12px 'Inter', sans-serif; color: #ddd; border-radius: 12px 12px 0 0; border: 1px solid #2a2a2a; border-bottom: 0; }
+    .loom-bar i { width: 10px; height: 10px; border-radius: 50%; background: #E2CE16; display: inline-block; }
+    .loom-bar + .loom-box { border-radius: 0 0 12px 12px; }
+    .lm-cam { position: absolute; inset: 0; transform-origin: 0 0; transition: transform 0.9s cubic-bezier(.4,0,.2,1); }
+    .lm-cam img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.12s; }
+    .lm-cam img.on { opacity: 1; }
+    .lm-cur { position: absolute; width: 1.7%; left: 60%; top: 62%; transition: left 0.75s cubic-bezier(.4,0,.2,1), top 0.75s cubic-bezier(.4,0,.2,1); z-index: 5;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.7)); }
+    .lm-click { position: absolute; width: 3.6%; aspect-ratio: 1; margin: -1.8% 0 0 -1.8%; border-radius: 50%; background: rgba(226,206,22,0.45); opacity: 0; z-index: 4; pointer-events: none; }
+    .lm-click.go { animation: lmclick 0.5s ease-out; }
+    @keyframes lmclick { from { opacity: 1; transform: scale(0.3); } to { opacity: 0; transform: scale(1.5); } }
+    .lm-cap { position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); background: rgba(0,0,0,0.85); color: #fff; padding: 0.45em 1.1em; border-radius: 2em;
+      font: 700 clamp(11px, 2.1cqw, 15px) 'Inter', sans-serif; white-space: nowrap; z-index: 6; border: 1px solid rgba(226,206,22,0.35); }
+    .lm-cap em { font-style: normal; color: #E2CE16; }
   </style>
   <link rel="icon" href="../favicon.ico" type="image/x-icon">
   <!-- Google tag (gtag.js) - Consent Mode v2 RGPD -->
@@ -331,13 +350,13 @@
       <div class="mode-grid">
         <div class="mode-card">
           <div class="mode-tag">Approach 1</div>
-          <h3>🔴 Light Rec - Live recording</h3>
-          <p>You perform your show live while MyStrow records everything. Every color, every level change, every cue point is captured automatically and turned into clips on the timeline.</p>
+          <h3>🎬 Timeline - Precise programming</h3>
+          <p>You draw your sequences straight onto the timeline by placing color clips on a time grid. Ideal for repeat shows where every second has to be identical.</p>
         </div>
         <div class="mode-card">
           <div class="mode-tag">Approach 2</div>
-          <h3>🎬 Timeline - Precise programming</h3>
-          <p>You draw your sequences straight onto the timeline by placing color clips on a time grid. Ideal for repeat shows where every second has to be identical.</p>
+          <h3>🔴 Light REC - Look capture</h3>
+          <p>Build a look on the stage plan, press REC: it becomes a block on the track's timeline. Look after look, the sequence builds itself without any programming.</p>
         </div>
       </div>
     </div>
@@ -346,68 +365,106 @@
   <!-- GUIDE ÉTAPES REC LUMIÈRE -->
   <section class="section">
     <div class="wrap-narrow">
-      <div class="section-tag">Method 1 - Light Rec</div>
-      <h2>Recording your show live</h2>
-      <div class="step-list">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-body">
-            <h3>Start the music and enable Light Rec</h3>
-            <p>In the MyStrow playlist, select the track you want to build your sequence on. Press Play to start, then click the <strong>REC</strong> button in the light bar. MyStrow starts recording every move you make on the interface or on the AKAI APC mini.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <div class="step-body">
-            <h3>Perform your show in real time</h3>
-            <p>Everything you do while recording is captured: color changes on groups, faders going up and down, mode switches. Play freely - you are building your sequence without even realising it.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-body">
-            <h3>Stop the recording</h3>
-            <p>Click the REC button again to stop. MyStrow automatically turns all your actions into <strong>colored clips</strong> on the track's timeline. Each clip represents a light state at a precise moment.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">4</div>
-          <div class="step-body">
-            <h3>Edit and fine-tune the clips</h3>
-            <p>Open the timeline editor (the <strong>Edit</strong> button on the track). You can move, resize, cut or delete each clip. Adjust color, intensity and transitions. Precision is absolute - down to the millisecond.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">5</div>
-          <div class="step-body">
-            <h3>Switch to Light Play mode and replay</h3>
-            <p>With your sequence ready, change the track's mode to <strong>Light Play</strong>. From now on, every time the track plays, MyStrow automatically replays your recorded sequence - identical, precise, with nothing for you to do.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- GUIDE ÉTAPES TIMELINE -->
-  <section class="section-bg">
-    <div class="wrap-narrow">
-      <div class="section-tag">Method 2 - Timeline</div>
+      <div class="section-tag">Method 1 - Timeline</div>
       <h2>Programming your sequence on the timeline</h2>
       <div class="step-list">
         <div class="step">
           <div class="step-num">1</div>
           <div class="step-body">
             <h3>Open the timeline editor</h3>
-            <p>In the playlist, click the <strong>Edit</strong> button on a track. The timeline editor opens with a time grid where each row represents a fixture group (Front, Top 1, Top 2…).</p>
+            <p>In the playlist, click the button in the track's <strong>DMX</strong> column (“Manual”), then <strong>✦ Light REC</strong>. The editor opens: the stage plan at the top and, under the waveform, one lane per line: Sequence, Position, Gobo, then your groups and fixtures (A, Face 1, Face 2…).</p>
           </div>
         </div>
+      <!-- Demo: open Light REC -->
+      <div class="loom" id="demo-sq1" aria-label="Demo: playlist, the track’s DMX button, Light REC, the editor opens">
+        <div class="loom-bar"><i></i>MyStrow</div>
+        <div class="loom-box" id="sq1" style="aspect-ratio: 1600 / 880;">
+          <div class="lm-cam" id="sq1-cam"><img id="sq1-f0" src="img-blog/sequence-ouvrir-en-0.webp" alt="" loading="lazy" decoding="async" class="on"><img id="sq1-f1" src="img-blog/sequence-ouvrir-en-1.webp" alt="" loading="lazy" decoding="async"><img id="sq1-f2" src="img-blog/sequence-ouvrir-en-2.webp" alt="" loading="lazy" decoding="async">
+            <div class="lm-click" id="sq1-ck"></div>
+            <svg class="lm-cur" id="sq1-cur" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="lm-cap" id="sq1-cap"></div>
+        </div>
+      </div>
+      <script>
+      (function () {
+        var box = document.getElementById('sq1'); if (!box) return;
+        var $ = function (id) { return document.getElementById(id); };
+        var cam = $('sq1-cam'), cur = $('sq1-cur'), ck = $('sq1-ck'), cap = $('sq1-cap');
+        var P = {"dmx": [61.94, 18.86], "rec_menu": [64.88, 30.91], "look1": [62.06, 15.34], "look2": [56.06, 36.14], "rec": [85.38, 7.39], "bloc1": [29.12, 63.18], "bloc2": [44.75, 63.18], "lib_rouge": [6.81, 21.82], "piste": [58.81, 76.48]};
+        function frame(n) { for (var i = 0; i < 3; i++) $('sq1-f' + i).classList.toggle('on', i === n); }
+        function move(p) { cur.style.left = p[0] + '%'; cur.style.top = p[1] + '%'; }
+        function click(p) { ck.style.left = p[0] + '%'; ck.style.top = p[1] + '%'; ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); }
+        function zoom(z) { cam.style.transform = z ? 'scale(1.9)' : 'scale(1)'; }
+        function say(t) { cap.innerHTML = t; }
+        function reset() { frame(0); move([60, 50]); say('The track’s <em>DMX</em> button'); }
+        var steps = [
+          [700, function () { move(P.dmx); }],
+          [900, function () { click(P.dmx); frame(1); say('<em>✦ Light REC</em>'); }],
+          [700, function () { move(P.rec_menu); }],
+          [900, function () { click(P.rec_menu); }],
+          [400, function () { frame(2); say('The editor opens'); }],
+          [3200, function () { reset(); }],
+          [900, null]
+        ];
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(2); say('The editor opens'); return; }
+        var i = 0, timer = null, running = false;
+        function tick() { var s = steps[i]; if (s[1]) s[1](); i = (i + 1) % steps.length; timer = setTimeout(tick, steps[i][0]); }
+        function start() { if (running) return; running = true; reset(); i = 0; timer = setTimeout(tick, steps[0][0]); }
+        function stop() { running = false; clearTimeout(timer); }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(box);
+        } else start();
+      })();
+      </script>
         <div class="step">
           <div class="step-num">2</div>
           <div class="step-body">
-            <h3>Create color clips</h3>
-            <p>Click and drag on a track to create a clip. Choose the color, the intensity and, if you like, a secondary color (bi-color). Clips snap together and overlap freely on each group track.</p>
+            <h3>Create colour blocks</h3>
+            <p>Drag a colour from the <strong>library</strong> (on the left) onto a group's lane: a block appears there. Then adjust its duration and intensity. The library also offers two-colour blocks, memories, moving head positions, gobos and effects.</p>
           </div>
         </div>
+      <!-- Demo: colour block on the timeline -->
+      <div class="loom" id="demo-sq3" aria-label="Demo: drag a colour from the library onto a lane">
+        <div class="loom-bar"><i></i>MyStrow</div>
+        <div class="loom-box" id="sq3" style="aspect-ratio: 1600 / 880;">
+          <div class="lm-cam" id="sq3-cam"><img id="sq3-f0" src="img-blog/sequence-bloc-en-0.webp" alt="" loading="lazy" decoding="async" class="on"><img id="sq3-f1" src="img-blog/sequence-bloc-en-1.webp" alt="" loading="lazy" decoding="async">
+            <div class="lm-click" id="sq3-ck"></div>
+            <svg class="lm-cur" id="sq3-cur" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="lm-cap" id="sq3-cap"></div>
+        </div>
+      </div>
+      <script>
+      (function () {
+        var box = document.getElementById('sq3'); if (!box) return;
+        var $ = function (id) { return document.getElementById(id); };
+        var cam = $('sq3-cam'), cur = $('sq3-cur'), ck = $('sq3-ck'), cap = $('sq3-cap');
+        var P = {"dmx": [61.94, 18.86], "rec_menu": [64.88, 30.91], "look1": [62.06, 15.34], "look2": [56.06, 36.14], "rec": [85.38, 7.39], "bloc1": [29.12, 63.18], "bloc2": [44.75, 63.18], "lib_rouge": [6.81, 21.82], "piste": [58.81, 76.48]};
+        function frame(n) { for (var i = 0; i < 2; i++) $('sq3-f' + i).classList.toggle('on', i === n); }
+        function move(p) { cur.style.left = p[0] + '%'; cur.style.top = p[1] + '%'; }
+        function click(p) { ck.style.left = p[0] + '%'; ck.style.top = p[1] + '%'; ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); }
+        function zoom(z) { cam.style.transform = z ? 'scale(1.9)' : 'scale(1)'; }
+        function say(t) { cap.innerHTML = t; }
+        function reset() { frame(0); move([30, 40]); say('Drag <em>Red</em> onto a lane'); }
+        var steps = [
+          [700, function () { move(P.lib_rouge); }],
+          [700, function () { click(P.lib_rouge); }],
+          [1100, function () { move(P.piste); }],
+          [300, function () { click(P.piste); frame(1); say('A <em>colour block</em> right there'); }],
+          [3000, function () { reset(); }],
+          [900, null]
+        ];
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(1); move(P.piste); say('A <em>colour block</em> right there'); return; }
+        var i = 0, timer = null, running = false;
+        function tick() { var s = steps[i]; if (s[1]) s[1](); i = (i + 1) % steps.length; timer = setTimeout(tick, steps[i][0]); }
+        function start() { if (running) return; running = true; reset(); i = 0; timer = setTimeout(tick, steps[0][0]); }
+        function stop() { running = false; clearTimeout(timer); }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(box);
+        } else start();
+      })();
+      </script>
         <div class="step">
           <div class="step-num">3</div>
           <div class="step-body">
@@ -426,6 +483,98 @@
     </div>
   </section>
 
+  <!-- GUIDE ÉTAPES TIMELINE -->
+  <section class="section-bg">
+    <div class="wrap-narrow">
+      <div class="section-tag">Method 2 - Light Rec</div>
+      <h2>Capture your looks with REC</h2>
+      <div class="step-list">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Open the editor</h3>
+            <p>Same starting point as the timeline: button in the track's <strong>DMX</strong> column › <strong>✦ Light REC</strong>. The stage plan, at the top of the editor, is where you build your looks.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Build a look on the stage plan</h3>
+            <p>Click your fixtures on the stage plan (right-click to give them a colour), or use the AKAI APC mini pads. What you see on the plan is what REC will capture.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Press REC</h3>
+            <p>The <strong>● REC</strong> button turns the look into a <strong>block</strong> on the Sequence line, at the cursor position, then moves the cursor one block forward (5 s by default, set with BLOCK). Build the next look, REC, and so on.</p>
+          </div>
+        </div>
+      <!-- Demo: look then REC -->
+      <div class="loom" id="demo-sq2" aria-label="Demo: build a look on the stage plan, then REC, twice">
+        <div class="loom-bar"><i></i>MyStrow</div>
+        <div class="loom-box" id="sq2" style="aspect-ratio: 1600 / 880;">
+          <div class="lm-cam" id="sq2-cam"><img id="sq2-f0" src="img-blog/sequence-rec-en-0.webp" alt="" loading="lazy" decoding="async" class="on"><img id="sq2-f1" src="img-blog/sequence-rec-en-1.webp" alt="" loading="lazy" decoding="async"><img id="sq2-f2" src="img-blog/sequence-rec-en-2.webp" alt="" loading="lazy" decoding="async"><img id="sq2-f3" src="img-blog/sequence-rec-en-3.webp" alt="" loading="lazy" decoding="async"><img id="sq2-f4" src="img-blog/sequence-rec-en-4.webp" alt="" loading="lazy" decoding="async">
+            <div class="lm-click" id="sq2-ck"></div>
+            <svg class="lm-cur" id="sq2-cur" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="lm-cap" id="sq2-cap"></div>
+        </div>
+      </div>
+      <script>
+      (function () {
+        var box = document.getElementById('sq2'); if (!box) return;
+        var $ = function (id) { return document.getElementById(id); };
+        var cam = $('sq2-cam'), cur = $('sq2-cur'), ck = $('sq2-ck'), cap = $('sq2-cap');
+        var P = {"dmx": [61.94, 18.86], "rec_menu": [64.88, 30.91], "look1": [62.06, 15.34], "look2": [56.06, 36.14], "rec": [85.38, 7.39], "bloc1": [29.12, 63.18], "bloc2": [44.75, 63.18], "lib_rouge": [6.81, 21.82], "piste": [58.81, 76.48]};
+        function frame(n) { for (var i = 0; i < 5; i++) $('sq2-f' + i).classList.toggle('on', i === n); }
+        function move(p) { cur.style.left = p[0] + '%'; cur.style.top = p[1] + '%'; }
+        function click(p) { ck.style.left = p[0] + '%'; ck.style.top = p[1] + '%'; ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); }
+        function zoom(z) { cam.style.transform = z ? 'scale(1.9)' : 'scale(1)'; }
+        function say(t) { cap.innerHTML = t; }
+        function reset() { frame(0); move([50, 40]); say('A look on the <em>stage plan</em>'); }
+        var steps = [
+          [700, function () { move(P.look1); }],
+          [800, function () { click(P.look1); frame(1); }],
+          [900, function () { move(P.rec); say('<em>● REC</em>: a block in Sequence'); }],
+          [900, function () { click(P.rec); frame(2); }],
+          [700, function () { move(P.bloc1); }],
+          [1200, function () { move(P.look2); say('Next look… <em>REC</em>'); }],
+          [800, function () { click(P.look2); frame(3); }],
+          [900, function () { move(P.rec); }],
+          [900, function () { click(P.rec); frame(4); }],
+          [700, function () { move(P.bloc2); }],
+          [3000, function () { reset(); }],
+          [900, null]
+        ];
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(4); move(P.bloc2); say('<em>● REC</em>: a block in Sequence'); return; }
+        var i = 0, timer = null, running = false;
+        function tick() { var s = steps[i]; if (s[1]) s[1](); i = (i + 1) % steps.length; timer = setTimeout(tick, steps[i][0]); }
+        function start() { if (running) return; running = true; reset(); i = 0; timer = setTimeout(tick, steps[0][0]); }
+        function stop() { running = false; clearTimeout(timer); }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(box);
+        } else start();
+      })();
+      </script>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>Edit and refine the blocks</h3>
+            <p>Move, resize, cut or delete each block right on the timeline, then play the track to check the result against the music. Precision goes down to the millisecond.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h3>Save and play back</h3>
+            <p>Click <strong>Save</strong>: the track automatically switches to <strong>▶ Light sequence</strong> mode. From then on, every time it plays, MyStrow replays your sequence exactly, with nothing to do.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- FONCTIONNALITÉS -->
   <section class="section">
     <div class="wrap">
@@ -435,7 +584,7 @@
         <div class="feat-item">
           <div class="feat-icon">🔴</div>
           <h3>Light Rec</h3>
-          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;">Real-time recording of your live performance. Everything you do while recording becomes a clip on the timeline. No programming required.</p>
+          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;">Build a look on the stage plan, press REC: it becomes a block on the Sequence line, at the cursor position. No programming required.</p>
         </div>
         <div class="feat-item">
           <div class="feat-icon">🎬</div>

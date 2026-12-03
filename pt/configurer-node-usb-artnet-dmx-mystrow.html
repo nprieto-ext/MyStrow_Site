@@ -370,6 +370,25 @@
       .footer-nl { align-items: stretch; width: 100%; }
       .nl-form input[type="email"] { width: 100%; min-width: 0; }
     }
+
+    /* Démo animée façon Loom : vraies captures de MyStrow + curseur animé */
+    .loom { margin: 36px 0 8px; }
+    .loom-box { position: relative; aspect-ratio: 1600 / 950; overflow: hidden; border-radius: 12px; border: 1px solid #2a2a2a; background: #0b0b0b;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55); container-type: inline-size; }
+    .loom-bar { height: 28px; background: #202020; display: flex; align-items: center; gap: 8px; padding: 0 12px; font: 600 12px 'Inter', sans-serif; color: #ddd; border-radius: 12px 12px 0 0; border: 1px solid #2a2a2a; border-bottom: 0; }
+    .loom-bar i { width: 10px; height: 10px; border-radius: 50%; background: #E2CE16; display: inline-block; }
+    .loom-bar + .loom-box { border-radius: 0 0 12px 12px; }
+    .lm-cam { position: absolute; inset: 0; transform-origin: 0 0; transition: transform 0.9s cubic-bezier(.4,0,.2,1); }
+    .lm-cam img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.12s; }
+    .lm-cam img.on { opacity: 1; }
+    .lm-cur { position: absolute; width: 1.7%; left: 60%; top: 62%; transition: left 0.75s cubic-bezier(.4,0,.2,1), top 0.75s cubic-bezier(.4,0,.2,1); z-index: 5;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.7)); }
+    .lm-click { position: absolute; width: 3.6%; aspect-ratio: 1; margin: -1.8% 0 0 -1.8%; border-radius: 50%; background: rgba(226,206,22,0.45); opacity: 0; z-index: 4; pointer-events: none; }
+    .lm-click.go { animation: lmclick 0.5s ease-out; }
+    @keyframes lmclick { from { opacity: 1; transform: scale(0.3); } to { opacity: 0; transform: scale(1.5); } }
+    .lm-cap { position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); background: rgba(0,0,0,0.85); color: #fff; padding: 0.45em 1.1em; border-radius: 2em;
+      font: 700 clamp(11px, 2.1cqw, 15px) 'Inter', sans-serif; white-space: nowrap; z-index: 6; border: 1px solid rgba(226,206,22,0.35); }
+    .lm-cap em { font-style: normal; color: #E2CE16; }
   </style>
   <link rel="icon" href="../favicon.ico" type="image/x-icon">
   <!-- Google tag (gtag.js) - Consent Mode v2 RGPD -->
@@ -433,8 +452,50 @@
           <div class="section-tag">A sua instalação</div>
           <h2><span class="h2-num">01</span> Configurador&nbsp;: o seu material, o seu procedimento</h2>
           <div class="prose">
-            <p>Duas perguntas e depois o procedimento exato. Tudo passa a seguir por uma única janela no programa&nbsp;: <span class="path">Ligação ▸ 🌐 Saída DMX ▸ ⚙️ Configurar a saída</span>.</p>
+            <p>Duas perguntas e depois o procedimento exato. Tudo passa a seguir por uma única janela no programa&nbsp;: <span class="path">Ligação ▸ 🌐 Saída DMX</span>.</p>
           </div>
+      <!-- Demo: open the DMX output -->
+      <div class="loom" id="demo-dx1" aria-label="Demo: Connection, DMX Output, the settings window with its Node and USB tabs">
+        <div class="loom-bar"><i></i>MyStrow</div>
+        <div class="loom-box" id="dx1" style="aspect-ratio: 1600 / 880;">
+          <div class="lm-cam" id="dx1-cam"><img id="dx1-f0" src="img-blog/node-sortie-en-0.webp" alt="" loading="lazy" decoding="async" class="on"><img id="dx1-f1" src="img-blog/node-sortie-en-1.webp" alt="" loading="lazy" decoding="async"><img id="dx1-f2" src="img-blog/node-sortie-en-2.webp" alt="" loading="lazy" decoding="async">
+            <div class="lm-click" id="dx1-ck"></div>
+            <svg class="lm-cur" id="dx1-cur" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="lm-cap" id="dx1-cap"></div>
+        </div>
+      </div>
+      <script>
+      (function () {
+        var box = document.getElementById('dx1'); if (!box) return;
+        var $ = function (id) { return document.getElementById(id); };
+        var cam = $('dx1-cam'), cur = $('dx1-cur'), ck = $('dx1-ck'), cap = $('dx1-cap');
+        var P = {"m0": [8.62, 2.05], "m1": [11.62, 9.66], "dlg": [33.75, 18.07], "onglets": [50.0, 24.32]};
+        function frame(n) { for (var i = 0; i < 3; i++) $('dx1-f' + i).classList.toggle('on', i === n); }
+        function move(p) { cur.style.left = p[0] + '%'; cur.style.top = p[1] + '%'; }
+        function click(p) { ck.style.left = p[0] + '%'; ck.style.top = p[1] + '%'; ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); }
+        function zoom(z) { cam.style.transform = z ? 'scale(1.9)' : 'scale(1)'; }
+        function say(t) { cap.innerHTML = t; }
+        function reset() { frame(0); move([30, 30]); say('<em>Connection</em> menu'); }
+        var steps = [
+          [700, function () { move(P.m0); }],
+          [800, function () { click(P.m0); frame(1); }],
+          [700, function () { move(P.m1); say('<em>🌐 DMX Output</em>'); }],
+          [900, function () { click(P.m1); }],
+          [300, function () { frame(2); say('One window: <em>Node</em> or <em>USB</em>'); move(P.onglets); }],
+          [3500, function () { reset(); }],
+          [900, null]
+        ];
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(2); move(P.onglets); say('One window: <em>Node</em> or <em>USB</em>'); return; }
+        var i = 0, timer = null, running = false;
+        function tick() { var s = steps[i]; if (s[1]) s[1](); i = (i + 1) % steps.length; timer = setTimeout(tick, steps[i][0]); }
+        function start() { if (running) return; running = true; reset(); i = 0; timer = setTimeout(tick, steps[0][0]); }
+        function stop() { running = false; clearTimeout(timer); }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(box);
+        } else start();
+      })();
+      </script>
 
           <!-- Pictos de connectique, réutilisés par les vignettes de boîtiers -->
           <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
@@ -643,7 +704,7 @@
                     <div class="step-num">3</div>
                     <div class="step-body">
                       <h4>Colocar a placa de rede do PC em 2.0.0.1</h4>
-                      <p>No MyStrow&nbsp;: <span class="path">Ligação ▸ 🌐 Saída DMX ▸ ⚙️ Configurar a saída</span>, separador <strong>🌐 Saída Node</strong>, botão <strong>⚙️ Configurar a ligação de rede</strong>. O assistente verifica os cabos, lista as placas Ethernet, e o botão <strong>Configurar automaticamente ✓</strong> aplica 2.0.0.1 / 255.0.0.0 àquela que indicar.</p>
+                      <p>No MyStrow&nbsp;: <span class="path">Ligação ▸ 🌐 Saída DMX</span>, separador <strong>🌐 Saída Node</strong>, botão <strong>⚙️ Configurar a ligação de rede</strong>. O assistente verifica os cabos, lista as placas Ethernet, e o botão <strong>Configurar automaticamente ✓</strong> aplica 2.0.0.1 / 255.0.0.0 àquela que indicar.</p>
                       <p>A configuração automática exige <strong>direitos de administrador</strong>. Se falhar, o assistente passa para a página manual&nbsp;: botão <strong>🔑 Reiniciar como administrador</strong>, ou definição à mão - clique direito na placa ▸ Propriedades ▸ <strong>TCP/IPv4</strong> ▸ Propriedades ▸ «&nbsp;Utilizar o seguinte endereço IP&nbsp;» ▸ <strong>2.0.0.1</strong>, máscara <strong>255.0.0.0</strong>, gateway vazio.</p>
                       <div class="note warn"><strong>A ordem conta.</strong> Faça o passo 2 <em>antes</em> deste : o node sai de fábrica em <strong>2.0.0.1</strong>, o mesmo endereço que o assistente está prestes a dar ao seu PC. Ambos o reclamariam ao mesmo tempo, e o Windows pode então desativar a placa, assinalando um endereço duplicado.</div>
                       <div class="shot-row">
@@ -746,7 +807,7 @@
                     <div class="step-num">5</div>
                     <div class="step-body">
                       <h4>Ligar e depois encaminhar as saídas</h4>
-                      <p><span class="path">Ligação ▸ 🌐 Saída DMX ▸ ⚙️ Configurar a saída</span>, separador <strong>🌐 Saída Node</strong>&nbsp;: estado verde, depois <strong>🔌 Conectar</strong>. Configure em seguida a tabela <strong>Roteamento das saídas</strong> (ver <a href="#univers">Universos &amp; roteamento</a>).</p>
+                      <p><span class="path">Ligação ▸ 🌐 Saída DMX</span>, separador <strong>🌐 Saída Node</strong>&nbsp;: estado verde, depois <strong>🔌 Conectar</strong>. Configure em seguida a tabela <strong>Roteamento das saídas</strong> (ver <a href="#univers">Universos &amp; roteamento</a>).</p>
                       <div class="note ok"><strong>Verificação rápida&nbsp;:</strong> <span class="path">Ligação ▸ 🩺 Diagnóstico ▸ 🌐 Teste RJ45 (rede / nó Art-Net)</span>.</div>
                     </div>
                   </div>
@@ -821,7 +882,7 @@
                     <div class="step-num">5</div>
                     <div class="step-body">
                       <h4>Conectar</h4>
-                      <p>No MyStrow&nbsp;: <span class="path">Ligação ▸ 🌐 Saída DMX ▸ ⚙️ Configurar a saída</span>, separador <strong>🌐 Saída Node</strong>. O estado passa a verde assim que a caixa responde, depois clique em <strong>🔌 Conectar</strong>.</p>
+                      <p>No MyStrow&nbsp;: <span class="path">Ligação ▸ 🌐 Saída DMX</span>, separador <strong>🌐 Saída Node</strong>. O estado passa a verde assim que a caixa responde, depois clique em <strong>🔌 Conectar</strong>.</p>
                       <div class="note ok"><strong>O indicador DMX da caixa</strong> é a sua melhor testemunha&nbsp;: só acende quando recebe dados de verdade. Apagado enquanto o MyStrow indica «&nbsp;conectado&nbsp;» significa que as tramas vão para o endereço errado - volte ao passo 2.</div>
                     </div>
                   </div>
@@ -876,7 +937,7 @@
                     <div class="step-num">4</div>
                     <div class="step-body">
                       <h4>Conectar</h4>
-                      <p>No MyStrow&nbsp;: <span class="path">Ligação ▸ 🌐 Saída DMX ▸ ⚙️ Configurar a saída</span>, separador <strong>🌐 Saída Node</strong>. O estado passa a verde assim que a caixa responde, depois <strong>🔌 Conectar</strong>. O macOS pode pedir autorização para aceitar ligações de entrada&nbsp;: aceite.</p>
+                      <p>No MyStrow&nbsp;: <span class="path">Ligação ▸ 🌐 Saída DMX</span>, separador <strong>🌐 Saída Node</strong>. O estado passa a verde assim que a caixa responde, depois <strong>🔌 Conectar</strong>. O macOS pode pedir autorização para aceitar ligações de entrada&nbsp;: aceite.</p>
                       <div class="note ok"><strong>O indicador DMX da caixa</strong> só acende quando recebe dados de verdade. Apagado enquanto o MyStrow indica «&nbsp;conectado&nbsp;», volte ao passo 2.</div>
                     </div>
                   </div>
@@ -914,7 +975,7 @@
                     <div class="step-num">3</div>
                     <div class="step-body">
                       <h4>Selecionar e ligar</h4>
-                      <p><span class="path">Ligação ▸ 🌐 Saída DMX ▸ ⚙️ Configurar a saída</span>, separador <strong>🔌 Saída DMX USB</strong>&nbsp;:</p>
+                      <p><span class="path">Ligação ▸ 🌐 Saída DMX</span>, separador <strong>🔌 Saída DMX USB</strong>&nbsp;:</p>
                       <ul>
                         <li><strong>Interface</strong>&nbsp;: «&nbsp;ENTTEC DMX USB Pro&nbsp;» ou «&nbsp;Eurolite USB-DMX512 PRO (MK2)&nbsp;».</li>
                         <li><strong>Porta COM</strong>&nbsp;: a da interface - os chips FTDI estão marcados com uma <strong>★</strong>. O botão <strong>↺</strong> relança a deteção.</li>
@@ -964,7 +1025,7 @@
                     <div class="step-num">3</div>
                     <div class="step-body">
                       <h4>Selecionar e ligar</h4>
-                      <p><span class="path">Ligação ▸ 🌐 Saída DMX ▸ ⚙️ Configurar a saída</span>, separador <strong>🔌 Saída DMX USB</strong>&nbsp;:</p>
+                      <p><span class="path">Ligação ▸ 🌐 Saída DMX</span>, separador <strong>🔌 Saída DMX USB</strong>&nbsp;:</p>
                       <ul>
                         <li><strong>Interface</strong>&nbsp;: «&nbsp;ENTTEC DMX USB Pro&nbsp;» ou «&nbsp;Eurolite USB-DMX512 PRO (MK2)&nbsp;».</li>
                         <li><strong>Porta COM</strong>&nbsp;: a entrada <code>/dev/cu.usbserial-…</code> (marcada <strong>★</strong> para os chips FTDI). O botão <strong>↺</strong> relança a deteção. O rótulo «&nbsp;Porta COM&nbsp;» vem do Windows&nbsp;; no Mac designa efetivamente as portas chamadas <code>cu.*</code>.</li>
@@ -1004,7 +1065,7 @@
                     <div class="step-num">2</div>
                     <div class="step-body">
                       <h4>Selecionar e ligar</h4>
-                      <p><span class="path">Ligação ▸ 🌐 Saída DMX ▸ ⚙️ Configurar a saída</span>, separador <strong>🔌 Saída DMX USB</strong>&nbsp;:</p>
+                      <p><span class="path">Ligação ▸ 🌐 Saída DMX</span>, separador <strong>🔌 Saída DMX USB</strong>&nbsp;:</p>
                       <ul>
                         <li><strong>Interface</strong>&nbsp;: «&nbsp;ENTTEC Open DMX USB&nbsp;», «&nbsp;OPTO OPEN DMX (ElectroConcept)&nbsp;», «&nbsp;DMXKing UltraDMX Micro&nbsp;», ou «&nbsp;Outra interface USB-DMX&nbsp;» para todos os clones FTDI.</li>
                         <li><strong>Porta COM</strong>&nbsp;: os chips FTDI estão marcados com uma <strong>★</strong>. Botão <strong>↺</strong> para voltar a procurar.</li>
@@ -1055,7 +1116,7 @@
                     <div class="step-num">3</div>
                     <div class="step-body">
                       <h4>Selecionar e ligar</h4>
-                      <p><span class="path">Ligação ▸ 🌐 Saída DMX ▸ ⚙️ Configurar a saída</span>, separador <strong>🔌 Saída DMX USB</strong>&nbsp;:</p>
+                      <p><span class="path">Ligação ▸ 🌐 Saída DMX</span>, separador <strong>🔌 Saída DMX USB</strong>&nbsp;:</p>
                       <ul>
                         <li><strong>Interface</strong>&nbsp;: «&nbsp;ENTTEC Open DMX USB&nbsp;», «&nbsp;OPTO OPEN DMX (ElectroConcept)&nbsp;», «&nbsp;DMXKing UltraDMX Micro&nbsp;» ou «&nbsp;Outra interface USB-DMX&nbsp;».</li>
                         <li><strong>Porta COM</strong>&nbsp;: a entrada <code>/dev/cu.usbserial-…</code>, marcada <strong>★</strong>. Botão <strong>↺</strong> para voltar a procurar.</li>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow">
   <title>DMX-Licht mit MyStrow automatisieren - Licht-Aufnahme | MyStrow</title>
-  <meta name="description" content="DMX-Licht mit MyStrow automatisieren: Aktionen live mit REC Licht aufnehmen, wiederholbare Sequenzen erstellen und mit der Musik synchronisieren.">
+  <meta name="description" content="Ziehen Sie Lichtblöcke auf die Timeline Ihrer Titel oder nehmen Sie Ihre Looks mit REC Licht auf, und spielen Sie die Show identisch ab, synchron zu Ihrer Musik.">
   <meta name="keywords" content="DMX-Licht automatisieren, Licht-Aufnahme MyStrow, Lichtsequenzen aufnehmen, Licht automatisch programmieren, synchronisierte Licht-Timeline, DMX-Sequenzer">
   <link rel="canonical" href="https://mystrow.fr/de/automatisation-lumieres-dmx-mystrow">
 
@@ -46,7 +46,7 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "DMX-Licht mit MyStrow automatisieren - Licht-Aufnahme",
-  "description": "Vollständiger Leitfaden zur Automatisierung Ihres DMX-Lichts mit der Funktion Licht-Aufnahme von MyStrow. Live-Aufnahme, Bearbeitung auf der Timeline, Musiksynchronisation.",
+  "description": "Ziehen Sie Lichtblöcke auf die Timeline Ihrer Titel oder nehmen Sie Ihre Looks mit REC Licht auf, und spielen Sie die Show identisch ab, synchron zu Ihrer Musik.",
   "image": "https://mystrow.fr/og-image-de.webp",
   "author": {
     "@type": "Organization",
@@ -79,7 +79,7 @@
   "video": {
     "@type": "VideoObject",
     "name": "DMX-LICHT AUTOMATISIEREN - Licht-Aufnahme mit MYSTROW",
-    "description": "Vollständiger Leitfaden zur Automatisierung Ihres DMX-Lichts mit der Funktion Licht-Aufnahme von MyStrow. Live-Aufnahme, Bearbeitung auf der Timeline, Musiksynchronisation.",
+    "description": "Ziehen Sie Lichtblöcke auf die Timeline Ihrer Titel oder nehmen Sie Ihre Looks mit REC Licht auf, und spielen Sie die Show identisch ab, synchron zu Ihrer Musik.",
     "embedUrl": "https://www.youtube.com/embed/2ko7SrMDM3s",
     "url": "https://youtu.be/2ko7SrMDM3s",
     "thumbnailUrl": "https://img.youtube.com/vi/2ko7SrMDM3s/maxresdefault.jpg",
@@ -280,6 +280,25 @@
       .two-col { grid-template-columns: 1fr; }
       .related-grid { grid-template-columns: 1fr; }
     }
+
+    /* Démo animée façon Loom : vraies captures de MyStrow + curseur animé */
+    .loom { margin: 36px 0 8px; }
+    .loom-box { position: relative; aspect-ratio: 1600 / 950; overflow: hidden; border-radius: 12px; border: 1px solid #2a2a2a; background: #0b0b0b;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55); container-type: inline-size; }
+    .loom-bar { height: 28px; background: #202020; display: flex; align-items: center; gap: 8px; padding: 0 12px; font: 600 12px 'Inter', sans-serif; color: #ddd; border-radius: 12px 12px 0 0; border: 1px solid #2a2a2a; border-bottom: 0; }
+    .loom-bar i { width: 10px; height: 10px; border-radius: 50%; background: #E2CE16; display: inline-block; }
+    .loom-bar + .loom-box { border-radius: 0 0 12px 12px; }
+    .lm-cam { position: absolute; inset: 0; transform-origin: 0 0; transition: transform 0.9s cubic-bezier(.4,0,.2,1); }
+    .lm-cam img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.12s; }
+    .lm-cam img.on { opacity: 1; }
+    .lm-cur { position: absolute; width: 1.7%; left: 60%; top: 62%; transition: left 0.75s cubic-bezier(.4,0,.2,1), top 0.75s cubic-bezier(.4,0,.2,1); z-index: 5;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.7)); }
+    .lm-click { position: absolute; width: 3.6%; aspect-ratio: 1; margin: -1.8% 0 0 -1.8%; border-radius: 50%; background: rgba(226,206,22,0.45); opacity: 0; z-index: 4; pointer-events: none; }
+    .lm-click.go { animation: lmclick 0.5s ease-out; }
+    @keyframes lmclick { from { opacity: 1; transform: scale(0.3); } to { opacity: 0; transform: scale(1.5); } }
+    .lm-cap { position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); background: rgba(0,0,0,0.85); color: #fff; padding: 0.45em 1.1em; border-radius: 2em;
+      font: 700 clamp(11px, 2.1cqw, 15px) 'Inter', sans-serif; white-space: nowrap; z-index: 6; border: 1px solid rgba(226,206,22,0.35); }
+    .lm-cap em { font-style: normal; color: #E2CE16; }
   </style>
   <link rel="icon" href="../favicon.ico" type="image/x-icon">
   <meta name="twitter:image" content="https://mystrow.fr/og-image-de.webp">
@@ -311,7 +330,7 @@
       </nav>
       <div class="hero-badge">📹 Video-Tutorial · Fortgeschritten</div>
       <h1>Ihr<br><em>DMX-Licht</em> automatisieren</h1>
-      <p class="hero-sub">Spielen Sie live mit Ihren Fixtures, drücken Sie auf Aufnahme - und MyStrow verwandelt jede Geste in eine reproduzierbare Lichtsequenz, perfekt synchronisiert mit Ihrer Musik.</p>
+      <p class="hero-sub">Ziehen Sie Ihre Farben auf die Timeline des Titels oder nehmen Sie Ihre Looks mit REC auf - und MyStrow spielt Ihre Sequenz identisch ab, perfekt synchron zu Ihrer Musik.</p>
       <div class="hero-meta">
         <span>Von <strong>MyStrow</strong></span>
         <span>·</span>
@@ -333,7 +352,7 @@
       <h2>Licht von Hand zu programmieren dauert lange. Die Licht-Aufnahme ist sofort fertig.</h2>
       <div class="prose">
         <p>Die klassische Lichtprogrammierung bedeutet oft, stundenlang Keyframes einzeln zu erstellen, Timings auf einer Timeline abzuschätzen und zu versuchen, die künstlerische Intuition nachzubilden, die Sie bei der Probe hatten. Das ist mühsam, und dem Ergebnis fehlt oft die Spontaneität einer live gespielten Show.</p>
-        <p><strong>Die Licht-Aufnahme von MyStrow kehrt diesen Workflow komplett um.</strong> Statt erst zu programmieren und dann zu spielen, spielen Sie zuerst - im Manuell-Modus mit Ihrem AKAI APC mini, Ihrem Tablet oder der Maus - und MyStrow nimmt jede Aktion als Keyframes auf der Timeline auf. Sie erhalten eine Sequenz aus echten künstlerischen Entscheidungen, nicht aus einer Zahlentabelle.</p>
+        <p>Der Editor <strong>REC Licht</strong> von MyStrow macht diesen Ablauf deutlich einfacher. Sie ziehen fertige Blöcke (Farben, Zweifarben-Blöcke, Speicher, Moving-Head-Positionen, Gobos, Effekte) direkt auf die Timeline des Titels. Und einen feineren Look bauen Sie auf dem Lichtplan: Ein Druck auf <strong>REC</strong> legt ihn ebenfalls auf die Timeline.</p>
         <p>In diesem Tutorial zeigen wir Ihnen im Detail, wie Sie diese Funktion nutzen, um Ihre Lichtshow zu automatisieren, die aufgenommenen Sequenzen zu bearbeiten und sie in der Show abzuspielen, ohne etwas anzufassen.</p>
       </div>
 
@@ -368,8 +387,8 @@
       <h2>Wie funktioniert die Licht-Aufnahme?</h2>
       <div class="two-col">
         <div class="prose">
-          <p>Die Licht-Aufnahme erfasst Ihre Steueraktionen in Echtzeit und überträgt sie als <strong>Keyframes</strong> auf die Timeline des laufenden Titels. Jeder Farbwechsel, jede Pegeländerung, jede neu eingeschaltete Gruppe wird zu einem auf die Millisekunde datierten Steuerpunkt.</p>
-          <p>Das Ergebnis ist eine <strong>einsatzbereite Timeline</strong>, die jedes Mal identisch abgespielt wird, wenn der Titel gestartet wird. Anschließend können Sie die Timings verfeinern, Farben anpassen, Clips verlängern oder verkürzen - genau wie bei der klassischen Programmierung, aber ausgehend von einer Basis aus Ihrem eigenen Spiel.</p>
+          <p>Der Editor zeigt Ihren Titel als Wellenform, mit <strong>einer Spur pro Gruppe</strong>. Ziehen Sie einen Block aus der Bibliothek auf eine Spur: An dieser Stelle der Musik geht das Licht an. Einen komplexeren Look bauen Sie auf dem Lichtplan und drücken <strong>REC</strong>: Er wird zu einem Block in der Zeile Sequenz.</p>
+          <p>Das Ergebnis ist eine <strong>einsatzbereite Timeline</strong>, die bei jedem Start des Titels identisch abläuft. Anschließend können Sie jeden Block verschieben, verlängern oder kürzen - wie bei klassischer Programmierung, aber ausgehend von Looks, die Sie selbst gebaut haben.</p>
           <p>Die Licht-Aufnahme funktioniert mit jedem verwendeten Controller: <strong>AKAI APC mini</strong>, Touch-Tablet, Stream Deck oder einfach Ihrer Maus auf dem Bühnenplan.</p>
         </div>
         <div>
@@ -377,27 +396,27 @@
             <div style="font-size:11px;color:var(--muted);margin-bottom:16px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;">WORKFLOW LICHT-AUFNAHME</div>
             <div class="flow-step">
               <div class="flow-icon">🎵</div>
-              <div><div class="flow-label">Starten Sie Ihren Titel</div><div class="flow-desc">Im MyStrow-Sequenzer</div></div>
+              <div><div class="flow-label">Titel hinzufügen</div><div class="flow-desc">In der MyStrow-Playlist</div></div>
             </div>
             <div class="flow-arrow">↓</div>
             <div class="flow-step">
               <div class="flow-icon" style="color:#ff4444;">🔴</div>
-              <div><div class="flow-label">Drücken Sie auf Licht-Aufnahme</div><div class="flow-desc">Die Aufnahme startet</div></div>
+              <div><div class="flow-label">REC Licht öffnen</div><div class="flow-desc">DMX-Schaltfläche › ✦ REC Licht</div></div>
             </div>
             <div class="flow-arrow">↓</div>
             <div class="flow-step">
               <div class="flow-icon">🎹</div>
-              <div><div class="flow-label">Spielen Sie live</div><div class="flow-desc">AKAI, Tablet, Maus …</div></div>
+              <div><div class="flow-label">Blöcke ziehen</div><div class="flow-desc">Bibliothek › Spuren</div></div>
             </div>
             <div class="flow-arrow">↓</div>
             <div class="flow-step">
               <div class="flow-icon">🎬</div>
-              <div><div class="flow-label">Timeline generiert</div><div class="flow-desc">Keyframes auf jeder Spur</div></div>
+              <div><div class="flow-label">Oder mit REC aufnehmen</div><div class="flow-desc">Ein Look vom Lichtplan</div></div>
             </div>
             <div class="flow-arrow">↓</div>
             <div class="flow-step">
               <div class="flow-icon">✏️</div>
-              <div><div class="flow-label">Verfeinern und speichern</div><div class="flow-desc">Präzise Bearbeitung auf die ms</div></div>
+              <div><div class="flow-label">Verfeinern und speichern</div><div class="flow-desc">Millisekundengenau</div></div>
             </div>
             <div class="flow-arrow">↓</div>
             <div class="flow-step">
@@ -419,49 +438,220 @@
         <div class="step">
           <div class="step-num">1</div>
           <div class="step-body">
-            <h3>Bereiten Sie Ihren Titel im Sequenzer vor</h3>
-            <p>Importieren Sie Ihren Titel in die MyStrow-Playlist. Jeder Eintrag der Playlist ist unabhängig und kann seine eigene Lichtkonfiguration haben. Weisen Sie dem betreffenden Eintrag den Modus <em>Licht-Aufnahme</em> (oder Licht-Wiedergabe für die Wiedergabe) zu. MyStrow verknüpft die aufgenommene Timeline speziell mit diesem Titel.</p>
+            <h3>Titel hinzufügen und Editor öffnen</h3>
+            <p>Importieren Sie Ihren Titel in die MyStrow-Playlist. Klicken Sie dann auf die Schaltfläche in seiner Spalte <strong>DMX</strong> („Manuell“) und auf <strong>✦ REC Licht</strong>: Der Editor öffnet sich, oben der Lichtplan, darunter der Titel.</p>
           </div>
         </div>
+      <!-- Demo: open Light REC -->
+      <div class="loom" id="demo-sq1" aria-label="Demo: playlist, the track’s DMX button, Light REC, the editor opens">
+        <div class="loom-bar"><i></i>MyStrow</div>
+        <div class="loom-box" id="sq1" style="aspect-ratio: 1600 / 880;">
+          <div class="lm-cam" id="sq1-cam"><img id="sq1-f0" src="img-blog/sequence-ouvrir-en-0.webp" alt="" loading="lazy" decoding="async" class="on"><img id="sq1-f1" src="img-blog/sequence-ouvrir-en-1.webp" alt="" loading="lazy" decoding="async"><img id="sq1-f2" src="img-blog/sequence-ouvrir-en-2.webp" alt="" loading="lazy" decoding="async">
+            <div class="lm-click" id="sq1-ck"></div>
+            <svg class="lm-cur" id="sq1-cur" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="lm-cap" id="sq1-cap"></div>
+        </div>
+      </div>
+      <script>
+      (function () {
+        var box = document.getElementById('sq1'); if (!box) return;
+        var $ = function (id) { return document.getElementById(id); };
+        var cam = $('sq1-cam'), cur = $('sq1-cur'), ck = $('sq1-ck'), cap = $('sq1-cap');
+        var P = {"dmx": [61.94, 18.86], "rec_menu": [64.88, 30.91], "look1": [62.06, 15.34], "look2": [56.06, 36.14], "rec": [85.38, 7.39], "bloc1": [29.12, 63.18], "bloc2": [44.75, 63.18], "lib_rouge": [6.81, 21.82], "piste": [58.81, 76.48]};
+        function frame(n) { for (var i = 0; i < 3; i++) $('sq1-f' + i).classList.toggle('on', i === n); }
+        function move(p) { cur.style.left = p[0] + '%'; cur.style.top = p[1] + '%'; }
+        function click(p) { ck.style.left = p[0] + '%'; ck.style.top = p[1] + '%'; ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); }
+        function zoom(z) { cam.style.transform = z ? 'scale(1.9)' : 'scale(1)'; }
+        function say(t) { cap.innerHTML = t; }
+        function reset() { frame(0); move([60, 50]); say('The track’s <em>DMX</em> button'); }
+        var steps = [
+          [700, function () { move(P.dmx); }],
+          [900, function () { click(P.dmx); frame(1); say('<em>✦ Light REC</em>'); }],
+          [700, function () { move(P.rec_menu); }],
+          [900, function () { click(P.rec_menu); }],
+          [400, function () { frame(2); say('The editor opens'); }],
+          [3200, function () { reset(); }],
+          [900, null]
+        ];
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(2); say('The editor opens'); return; }
+        var i = 0, timer = null, running = false;
+        function tick() { var s = steps[i]; if (s[1]) s[1](); i = (i + 1) % steps.length; timer = setTimeout(tick, steps[i][0]); }
+        function start() { if (running) return; running = true; reset(); i = 0; timer = setTimeout(tick, steps[0][0]); }
+        function stop() { running = false; clearTimeout(timer); }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(box);
+        } else start();
+      })();
+      </script>
         <div class="step">
           <div class="step-num">2</div>
           <div class="step-body">
-            <h3>Aktivieren Sie die Aufnahme</h3>
-            <p>Starten Sie die Wiedergabe des Titels und klicken Sie dann auf die Schaltfläche <strong>Licht-Aufnahme</strong> (oder drücken Sie das zugehörige Tastenkürzel). Eine rote Anzeige signalisiert, dass die Aufnahme aktiv ist. Ab diesem Moment wird jede Aktion an Ihren Fixtures mit ihrem präzisen Zeitstempel erfasst.</p>
+            <h3>Blöcke auf die Timeline ziehen</h3>
+            <p>Links die <strong>Bibliothek</strong>: Farben, Zweifarben-Blöcke, Speicher, Moving-Head-Positionen, Gobos, Effekte. Ziehen Sie ein Element auf die Spur einer Gruppe: An dieser Stelle der Musik erscheint ein Block.</p>
           </div>
         </div>
+      <!-- Demo: colour block on the timeline -->
+      <div class="loom" id="demo-sq3" aria-label="Demo: drag a colour from the library onto a lane">
+        <div class="loom-bar"><i></i>MyStrow</div>
+        <div class="loom-box" id="sq3" style="aspect-ratio: 1600 / 880;">
+          <div class="lm-cam" id="sq3-cam"><img id="sq3-f0" src="img-blog/sequence-bloc-en-0.webp" alt="" loading="lazy" decoding="async" class="on"><img id="sq3-f1" src="img-blog/sequence-bloc-en-1.webp" alt="" loading="lazy" decoding="async">
+            <div class="lm-click" id="sq3-ck"></div>
+            <svg class="lm-cur" id="sq3-cur" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="lm-cap" id="sq3-cap"></div>
+        </div>
+      </div>
+      <script>
+      (function () {
+        var box = document.getElementById('sq3'); if (!box) return;
+        var $ = function (id) { return document.getElementById(id); };
+        var cam = $('sq3-cam'), cur = $('sq3-cur'), ck = $('sq3-ck'), cap = $('sq3-cap');
+        var P = {"dmx": [61.94, 18.86], "rec_menu": [64.88, 30.91], "look1": [62.06, 15.34], "look2": [56.06, 36.14], "rec": [85.38, 7.39], "bloc1": [29.12, 63.18], "bloc2": [44.75, 63.18], "lib_rouge": [6.81, 21.82], "piste": [58.81, 76.48]};
+        function frame(n) { for (var i = 0; i < 2; i++) $('sq3-f' + i).classList.toggle('on', i === n); }
+        function move(p) { cur.style.left = p[0] + '%'; cur.style.top = p[1] + '%'; }
+        function click(p) { ck.style.left = p[0] + '%'; ck.style.top = p[1] + '%'; ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); }
+        function zoom(z) { cam.style.transform = z ? 'scale(1.9)' : 'scale(1)'; }
+        function say(t) { cap.innerHTML = t; }
+        function reset() { frame(0); move([30, 40]); say('Drag <em>Red</em> onto a lane'); }
+        var steps = [
+          [700, function () { move(P.lib_rouge); }],
+          [700, function () { click(P.lib_rouge); }],
+          [1100, function () { move(P.piste); }],
+          [300, function () { click(P.piste); frame(1); say('A <em>colour block</em> right there'); }],
+          [3000, function () { reset(); }],
+          [900, null]
+        ];
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(1); move(P.piste); say('A <em>colour block</em> right there'); return; }
+        var i = 0, timer = null, running = false;
+        function tick() { var s = steps[i]; if (s[1]) s[1](); i = (i + 1) % steps.length; timer = setTimeout(tick, steps[i][0]); }
+        function start() { if (running) return; running = true; reset(); i = 0; timer = setTimeout(tick, steps[0][0]); }
+        function stop() { running = false; clearTimeout(timer); }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(box);
+        } else start();
+      })();
+      </script>
         <div class="step">
           <div class="step-num">3</div>
           <div class="step-body">
-            <h3>Spielen Sie Ihre Show live</h3>
-            <p>Nutzen Sie den AKAI APC mini, Ihr Tablet oder den Bühnenplan, um Ihr Licht zu steuern, während die Musik läuft. Wechseln Sie Farben, fahren Sie Fader hoch und runter, schalten Sie Gruppen ein und aus - alles wird aufgenommen. Tun Sie so, als wäre es ein echtes Konzert: Der Instinkt liefert oft die besten Timings.</p>
+            <h3>An die Musik anpassen</h3>
+            <p>Verschieben, dehnen, schneiden oder löschen Sie Blöcke und spielen Sie den Titel ab, um das Ergebnis zur Musik zu prüfen. Die Wellenform hilft, Wechsel auf die starken Zählzeiten zu legen.</p>
           </div>
         </div>
         <div class="step">
           <div class="step-num">4</div>
           <div class="step-body">
-            <h3>Stoppen Sie die Aufnahme</h3>
-            <p>Am Ende des Titels (oder an der gewünschten Stelle) klicken Sie erneut auf Aufnahme, um zu stoppen. MyStrow wandelt alle Ihre Aktionen in Clips und Keyframes auf der Timeline um. Jede Fixture-Gruppe hat ihre eigene Spur, jede Änderung ist ein genau zum richtigen Zeitpunkt in der Musik platzierter Keyframe.</p>
+            <h3>Einen Look mit REC aufnehmen</h3>
+            <p>Für einen feineren Look setzen Sie den Cursor, schalten Ihre Scheinwerfer auf dem Lichtplan ein (AKAI APC mini, Tablet oder Maus) und drücken <strong>● REC</strong>: Der Look wird zu einem Block in der Zeile Sequenz, der Cursor rückt um einen Block vor (BLOCK, standardmäßig 5 s).</p>
           </div>
         </div>
+      <!-- Demo: look then REC -->
+      <div class="loom" id="demo-sq2" aria-label="Demo: build a look on the stage plan, then REC, twice">
+        <div class="loom-bar"><i></i>MyStrow</div>
+        <div class="loom-box" id="sq2" style="aspect-ratio: 1600 / 880;">
+          <div class="lm-cam" id="sq2-cam"><img id="sq2-f0" src="img-blog/sequence-rec-en-0.webp" alt="" loading="lazy" decoding="async" class="on"><img id="sq2-f1" src="img-blog/sequence-rec-en-1.webp" alt="" loading="lazy" decoding="async"><img id="sq2-f2" src="img-blog/sequence-rec-en-2.webp" alt="" loading="lazy" decoding="async"><img id="sq2-f3" src="img-blog/sequence-rec-en-3.webp" alt="" loading="lazy" decoding="async"><img id="sq2-f4" src="img-blog/sequence-rec-en-4.webp" alt="" loading="lazy" decoding="async">
+            <div class="lm-click" id="sq2-ck"></div>
+            <svg class="lm-cur" id="sq2-cur" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="lm-cap" id="sq2-cap"></div>
+        </div>
+      </div>
+      <script>
+      (function () {
+        var box = document.getElementById('sq2'); if (!box) return;
+        var $ = function (id) { return document.getElementById(id); };
+        var cam = $('sq2-cam'), cur = $('sq2-cur'), ck = $('sq2-ck'), cap = $('sq2-cap');
+        var P = {"dmx": [61.94, 18.86], "rec_menu": [64.88, 30.91], "look1": [62.06, 15.34], "look2": [56.06, 36.14], "rec": [85.38, 7.39], "bloc1": [29.12, 63.18], "bloc2": [44.75, 63.18], "lib_rouge": [6.81, 21.82], "piste": [58.81, 76.48]};
+        function frame(n) { for (var i = 0; i < 5; i++) $('sq2-f' + i).classList.toggle('on', i === n); }
+        function move(p) { cur.style.left = p[0] + '%'; cur.style.top = p[1] + '%'; }
+        function click(p) { ck.style.left = p[0] + '%'; ck.style.top = p[1] + '%'; ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); }
+        function zoom(z) { cam.style.transform = z ? 'scale(1.9)' : 'scale(1)'; }
+        function say(t) { cap.innerHTML = t; }
+        function reset() { frame(0); move([50, 40]); say('A look on the <em>stage plan</em>'); }
+        var steps = [
+          [700, function () { move(P.look1); }],
+          [800, function () { click(P.look1); frame(1); }],
+          [900, function () { move(P.rec); say('<em>● REC</em>: a block in Sequence'); }],
+          [900, function () { click(P.rec); frame(2); }],
+          [700, function () { move(P.bloc1); }],
+          [1200, function () { move(P.look2); say('Next look… <em>REC</em>'); }],
+          [800, function () { click(P.look2); frame(3); }],
+          [900, function () { move(P.rec); }],
+          [900, function () { click(P.rec); frame(4); }],
+          [700, function () { move(P.bloc2); }],
+          [3000, function () { reset(); }],
+          [900, null]
+        ];
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(4); move(P.bloc2); say('<em>● REC</em>: a block in Sequence'); return; }
+        var i = 0, timer = null, running = false;
+        function tick() { var s = steps[i]; if (s[1]) s[1](); i = (i + 1) % steps.length; timer = setTimeout(tick, steps[i][0]); }
+        function start() { if (running) return; running = true; reset(); i = 0; timer = setTimeout(tick, steps[0][0]); }
+        function stop() { running = false; clearTimeout(timer); }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(box);
+        } else start();
+      })();
+      </script>
         <div class="step">
           <div class="step-num">5</div>
           <div class="step-body">
-            <h3>Öffnen Sie den Timeline-Editor</h3>
-            <p>Klicken Sie auf <em>Timeline bearbeiten</em>, um den visuellen Editor zu öffnen. Sie sehen Ihre Spuren (eine pro Gruppe) mit den farbigen Clips, die die aufgenommenen Sequenzen darstellen. Zoomen Sie bis auf die Millisekunde, um die Timings präzise anzupassen, Keyframes zu verschieben, Farben zu ändern oder misslungene Aktionen zu löschen.</p>
+            <h3>Beides kombinieren</h3>
+            <p>Gezogene Blöcke und aufgenommene Looks stehen auf derselben Timeline nebeneinander. Ein REC auf einem vorhandenen Block ersetzt ihn: Um eine Stelle neu zu machen, setzen Sie den Cursor zurück und beginnen neu.</p>
           </div>
         </div>
         <div class="step">
           <div class="step-num">6</div>
           <div class="step-body">
-            <h3>Starten Sie den Modus Licht-Wiedergabe</h3>
-            <p>Schalten Sie den Titel im Sequenzer in den Modus <em>Licht-Wiedergabe</em>. Von nun an lädt MyStrow jedes Mal, wenn dieser Titel startet, automatisch die Timeline und spielt sie in perfekter Synchronisation mit der Musik ab. Sie müssen nichts mehr tun: Die Show spielt sich von selbst, bei jeder Vorstellung identisch.</p>
+            <h3>Speichern: Die Show läuft von selbst</h3>
+            <p>Klicken Sie auf <strong>Speichern</strong>: Der Titel wechselt automatisch in den Modus <strong>▶ Lichtsequenz</strong> (seine Schaltfläche zeigt „▶ Seq“). Bei jeder Wiedergabe spielt MyStrow die Sequenz synchron zur Musik ab.</p>
           </div>
         </div>
       </div>
+      <!-- Demo: save the sequence -->
+      <div class="loom" id="demo-au3" aria-label="Demo: save, the track switches to Light sequence mode">
+        <div class="loom-bar"><i></i>MyStrow</div>
+        <div class="loom-box" id="au3" style="aspect-ratio: 1600 / 880;">
+          <div class="lm-cam" id="au3-cam"><img id="au3-f0" src="img-blog/sequence-sauver-en-0.webp" alt="" loading="lazy" decoding="async" class="on"><img id="au3-f1" src="img-blog/sequence-sauver-en-1.webp" alt="" loading="lazy" decoding="async">
+            <div class="lm-click" id="au3-ck"></div>
+            <svg class="lm-cur" id="au3-cur" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="lm-cap" id="au3-cap"></div>
+        </div>
+      </div>
+      <script>
+      (function () {
+        var box = document.getElementById('au3'); if (!box) return;
+        var $ = function (id) { return document.getElementById(id); };
+        var cam = $('au3-cam'), cur = $('au3-cur'), ck = $('au3-ck'), cap = $('au3-cap');
+        var P = {"sauver": [87.38, 94.43], "mode": [61.88, 18.86]};
+        function frame(n) { for (var i = 0; i < 2; i++) $('au3-f' + i).classList.toggle('on', i === n); }
+        function move(p) { cur.style.left = p[0] + '%'; cur.style.top = p[1] + '%'; }
+        function click(p) { ck.style.left = p[0] + '%'; ck.style.top = p[1] + '%'; ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); }
+        function zoom(z) { cam.style.transform = z ? 'scale(1.9)' : 'scale(1)'; }
+        function say(t) { cap.innerHTML = t; }
+        function reset() { frame(0); move([60, 60]); say('<em>Save</em>'); }
+        var steps = [
+          [700, function () { move(P.sauver); }],
+          [900, function () { click(P.sauver); }],
+          [300, function () { frame(1); say('The track switches to <em>▶ Light sequence</em>'); }],
+          [700, function () { move(P.mode); }],
+          [3200, function () { reset(); }],
+          [900, null]
+        ];
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(1); move(P.mode); say('The track switches to <em>▶ Light sequence</em>'); return; }
+        var i = 0, timer = null, running = false;
+        function tick() { var s = steps[i]; if (s[1]) s[1](); i = (i + 1) % steps.length; timer = setTimeout(tick, steps[i][0]); }
+        function start() { if (running) return; running = true; reset(); i = 0; timer = setTimeout(tick, steps[0][0]); }
+        function stop() { running = false; clearTimeout(timer); }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(box);
+        } else start();
+      })();
+      </script>
 
       <div class="info-box" style="margin-top:40px;">
-        <p><strong>Profi-Tipp:</strong> Sie können mehrere Aufnahmedurchgänge kombinieren. Nehmen Sie zuerst die Front- und Duschlichter auf und nehmen Sie dann erneut auf, indem Sie die Seitenlichter darüberlegen, ohne das Bestehende zu löschen. Ideal, um eine komplexe Show Schritt für Schritt aufzubauen, ohne alles auf einmal neu spielen zu müssen.</p>
+        <p><strong>Profi-Tipp:</strong> Legen Sie zuerst die Grundfarben mit gezogenen Blöcken an und nutzen Sie REC für komplizierte Looks (Moving Heads, mehrere Gruppen gleichzeitig). Stellen Sie BLOCK vorher ein: 2 s für einen rhythmischen Titel, 8 s für eine ruhige Stimmung.</p>
       </div>
     </div>
   </section>
@@ -472,7 +662,7 @@
       <div class="section-tag">Die Timeline nach der Aufnahme</div>
       <h2>Was Sie nach einer Licht-Aufnahme erhalten</h2>
       <div class="prose">
-        <p>Die Aufnahme erzeugt eine vollständige Multi-Spur-Timeline. Jede Spur entspricht einer Fixture-Gruppe. Die Clips stellen die Phasen der Lichtaktivität dar, und die darin enthaltenen Keyframes kodieren Farbe und Pegel zu jedem Zeitpunkt.</p>
+        <p>Jedes REC fügt einen Block in der Zeile Sequenz hinzu, und die Spuren Ihrer Gruppen nehmen die Blöcke auf, die Sie aus der Bibliothek ziehen. Jeder Block behält seinen kompletten Look: Farben, Pegel, Positionen und Gobos der Moving Heads.</p>
       </div>
 
       <div class="timeline-mock">
@@ -565,8 +755,8 @@
         </div>
         <div class="feat-item">
           <div class="feat-icon">🔁</div>
-          <h3>Mehrere Aufnahmedurchgänge</h3>
-          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;">Nehmen Sie in mehreren Durchgängen auf, Gruppe für Gruppe. Bei einem neuen Durchgang wählen Sie, ob nur bestimmte Spuren überschrieben oder darübergelegt werden sollen. Ideal, um eine komplexe Show Schritt für Schritt aufzubauen.</p>
+          <h3>Eine Stelle neu machen</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;">Setzen Sie den Cursor auf eine Stelle, die Ihnen nicht gefällt, bauen Sie einen anderen Look und drücken Sie REC: Nur dieser Teil der Sequenz wird ersetzt, der Rest bleibt unverändert.</p>
         </div>
         <div class="feat-item">
           <div class="feat-icon">💾</div>
@@ -632,7 +822,7 @@
       <div style="display:flex;flex-direction:column;gap:20px;margin-top:36px;">
         <div class="feat-item">
           <h3>Kann ich einen Fehler nach der Aufnahme korrigieren?</h3>
-          <p style="color:var(--muted);font-size:14px;line-height:1.65;margin-top:8px;">Ja, vollständig. Der Timeline-Editor erlaubt es Ihnen, fehlerhafte Keyframes zu löschen, Clips zu verschieben, Farben zu ändern und Timings mit Millisekunden-Präzision anzupassen. Sie können auch nur die Spuren neu aufnehmen, die Ihnen nicht gefallen.</p>
+          <p style="color:var(--muted);font-size:14px;line-height:1.65;margin-top:8px;">Ja, vollständig. Verschieben, dehnen oder löschen Sie einen Block auf der Timeline, oder setzen Sie den Cursor zurück und drücken erneut REC: Nur diese Stelle wird ersetzt. Genau bis auf die Millisekunde.</p>
         </div>
         <div class="feat-item">
           <h3>Ist die Wiedergabe wirklich mit der Musik synchronisiert?</h3>
@@ -640,7 +830,7 @@
         </div>
         <div class="feat-item">
           <h3>Funktioniert das mit Moving Heads?</h3>
-          <p style="color:var(--muted);font-size:14px;line-height:1.65;margin-top:8px;">Ja. Die Licht-Aufnahme erfasst die Pan-/Tilt-Bewegungen, Gobo-, Farb- und Intensitätswechsel der Moving Heads. Jede während der Aufnahme ausgeführte Bewegung - über das Orientierungspad oder das Kontextmenü - wird als Keyframes auf der Timeline übertragen.</p>
+          <p style="color:var(--muted);font-size:14px;line-height:1.65;margin-top:8px;">Ja. REC nimmt den vollständigen Zustand Ihrer Scheinwerfer auf, Moving Heads eingeschlossen: Farbe, Intensität, Position und Gobo. Sie können Positionen und Gobos auch aus der Bibliothek auf die Spuren Position und Gobo legen.</p>
         </div>
         <div class="feat-item">
           <h3>Kann man Licht-Aufnahme und KI-Beleuchtung kombinieren?</h3>
@@ -654,8 +844,8 @@
   <section class="cta-block">
     <div class="wrap-narrow">
       <div class="section-tag">Jetzt sind Sie dran</div>
-      <h2>Ihre nächste Lichtshow programmieren Sie live</h2>
-      <p>Laden Sie MyStrow herunter, starten Sie Ihren Titel, drücken Sie auf Aufnahme - und lassen Sie Ihren musikalischen Instinkt Ihre Lichtshow erschaffen.</p>
+      <h2>Ihre nächste Lichtshow programmieren Sie Look für Look</h2>
+      <p>Laden Sie MyStrow herunter, öffnen Sie den Editor für Ihren Titel und ziehen Sie Ihre ersten Blöcke.</p>
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
         <a href="/de/download" class="btn-primary">MyStrow herunterladen ↓</a>
         <a href="light-programming" class="btn-outline">Mehr erfahren: die Timeline →</a>

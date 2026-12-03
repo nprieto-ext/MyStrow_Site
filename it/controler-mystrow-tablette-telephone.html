@@ -94,7 +94,7 @@
       "name": "Devo installare qualcosa sul tablet?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Il tablet apre una pagina servita direttamente da MyStrow dal tuo computer, nel suo browser abituale: Chrome, Safari, Firefox o Samsung Internet. Basta scansionare il QR code mostrato nella finestra Ingresso esterno."
+        "text": "No. Il tablet apre una pagina servita direttamente da MyStrow dal tuo computer, nel suo browser abituale: Chrome, Safari, Firefox o Samsung Internet. Basta scansionare il QR code mostrato nella finestra App mobile."
       }
     },
     {
@@ -301,6 +301,25 @@
     .note-box p { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0; }
     .note-box strong { color: var(--text); }
     code { font-family: ui-monospace, Consolas, monospace; font-size: 0.92em; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 5px; padding: 1px 6px; color: var(--text); }
+
+    /* Démo animée façon Loom : vraies captures de MyStrow + curseur animé */
+    .loom { margin: 36px 0 8px; }
+    .loom-box { position: relative; aspect-ratio: 1600 / 950; overflow: hidden; border-radius: 12px; border: 1px solid #2a2a2a; background: #0b0b0b;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55); container-type: inline-size; }
+    .loom-bar { height: 28px; background: #202020; display: flex; align-items: center; gap: 8px; padding: 0 12px; font: 600 12px 'Inter', sans-serif; color: #ddd; border-radius: 12px 12px 0 0; border: 1px solid #2a2a2a; border-bottom: 0; }
+    .loom-bar i { width: 10px; height: 10px; border-radius: 50%; background: #E2CE16; display: inline-block; }
+    .loom-bar + .loom-box { border-radius: 0 0 12px 12px; }
+    .lm-cam { position: absolute; inset: 0; transform-origin: 0 0; transition: transform 0.9s cubic-bezier(.4,0,.2,1); }
+    .lm-cam img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.12s; }
+    .lm-cam img.on { opacity: 1; }
+    .lm-cur { position: absolute; width: 1.7%; left: 60%; top: 62%; transition: left 0.75s cubic-bezier(.4,0,.2,1), top 0.75s cubic-bezier(.4,0,.2,1); z-index: 5;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.7)); }
+    .lm-click { position: absolute; width: 3.6%; aspect-ratio: 1; margin: -1.8% 0 0 -1.8%; border-radius: 50%; background: rgba(226,206,22,0.45); opacity: 0; z-index: 4; pointer-events: none; }
+    .lm-click.go { animation: lmclick 0.5s ease-out; }
+    @keyframes lmclick { from { opacity: 1; transform: scale(0.3); } to { opacity: 0; transform: scale(1.5); } }
+    .lm-cap { position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); background: rgba(0,0,0,0.85); color: #fff; padding: 0.45em 1.1em; border-radius: 2em;
+      font: 700 clamp(11px, 2.1cqw, 15px) 'Inter', sans-serif; white-space: nowrap; z-index: 6; border: 1px solid rgba(226,206,22,0.35); }
+    .lm-cap em { font-style: normal; color: #E2CE16; }
   </style>
   <link rel="icon" href="../favicon.ico" type="image/x-icon">
   <!-- Google tag (gtag.js) - Consent Mode v2 RGPD -->
@@ -350,7 +369,7 @@
       <div class="section-tag">Come funziona</div>
       <h2>Il tablet è un telecomando, il computer resta al comando</h2>
       <div class="prose">
-        <p>Quando attivi l'Ingresso esterno, MyStrow avvia un piccolo server sul tuo computer, raggiungibile in Wi-Fi. Il tablet vi si collega con il suo <strong>browser abituale</strong> e mostra una pagina con i comandi dell'applicazione: ogni tocco va al computer, e ogni modifica sul computer torna al tablet in tempo reale.</p>
+        <p>Quando attivi l'App mobile, MyStrow avvia un piccolo server sul tuo computer, raggiungibile in Wi-Fi. Il tablet vi si collega con il suo <strong>browser abituale</strong> e mostra una pagina con i comandi dell'applicazione: ogni tocco va al computer, e ogni modifica sul computer torna al tablet in tempo reale.</p>
         <p>Una conseguenza importante: <strong>è sempre il computer a inviare il DMX</strong> ai tuoi proiettori, tramite il nodo Art-Net o l'interfaccia USB come al solito. Il tablet non sostituisce nulla, ti dà una mano in più.</p>
       </div>
 
@@ -399,7 +418,7 @@
         <div class="step">
           <div class="step-num">1</div>
           <div class="step-body">
-            <h3>Apri Connessione ▸ 🎮 Controllo ▸ 📱 Ingresso esterno</h3>
+            <h3>Apri Connessione ▸ 🎮 Controllo ▸ 📱 App mobile</h3>
             <p>Nella barra dei menu di MyStrow, sul computer. La finestra mostra <em>● INACTIF</em> (inattivo) finché il servizio non è avviato.</p>
           </div>
         </div>
@@ -410,6 +429,52 @@
             <p>La finestra passa a <em>● ACTIF</em> (attivo) e mostra un QR code, l'indirizzo della pagina (qualcosa come <code>http://192.168.1.20:5000</code>) e un <strong>codice di abbinamento a sei cifre</strong>. Se Windows ti chiede di autorizzare MyStrow nel firewall, accetta per le reti private: altrimenti il tablet non potrà raggiungere il computer.</p>
           </div>
         </div>
+      <!-- Demo: turn on the mobile app -->
+      <div class="loom" id="demo-tb1" aria-label="Demo: Connection, Control, Mobile app, Activate, then the QR code to scan">
+        <div class="loom-bar"><i></i>MyStrow</div>
+        <div class="loom-box" id="tb1" style="aspect-ratio: 1600 / 880;">
+          <div class="lm-cam" id="tb1-cam"><img id="tb1-f0" src="img-blog/tablette-activer-en-0.webp" alt="" loading="lazy" decoding="async" class="on"><img id="tb1-f1" src="img-blog/tablette-activer-en-1.webp" alt="" loading="lazy" decoding="async"><img id="tb1-f2" src="img-blog/tablette-activer-en-2.webp" alt="" loading="lazy" decoding="async"><img id="tb1-f3" src="img-blog/tablette-activer-en-3.webp" alt="" loading="lazy" decoding="async">
+            <div class="lm-click" id="tb1-ck"></div>
+            <svg class="lm-cur" id="tb1-cur" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="lm-cap" id="tb1-cap"></div>
+        </div>
+      </div>
+      <script>
+      (function () {
+        var box = document.getElementById('tb1'); if (!box) return;
+        var $ = function (id) { return document.getElementById(id); };
+        var cam = $('tb1-cam'), cur = $('tb1-cur'), ck = $('tb1-ck'), cap = $('tb1-cap');
+        var P = {"connexion": [8.62, 2.05], "controle": [11.62, 6.02], "appli": [25.56, 15.91], "activer": [49.94, 52.27], "qr": [49.94, 34.66]};
+        function frame(n) { for (var i = 0; i < 4; i++) $('tb1-f' + i).classList.toggle('on', i === n); }
+        function move(p) { cur.style.left = p[0] + '%'; cur.style.top = p[1] + '%'; }
+        function click(p) { ck.style.left = p[0] + '%'; ck.style.top = p[1] + '%'; ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); }
+        function zoom(z) { cam.style.transform = z ? 'scale(1.9)' : 'scale(1)'; }
+        function say(t) { cap.innerHTML = t; }
+        function reset() { frame(0); move([30, 30]); say('<em>Connection</em> menu'); }
+        var steps = [
+          [700, function () { move(P.connexion); }],
+          [800, function () { click(P.connexion); frame(1); }],
+          [500, function () { move(P.controle); }],
+          [700, function () { move(P.appli); say('<em>Mobile app</em>'); }],
+          [900, function () { click(P.appli); }],
+          [300, function () { frame(2); say('<em>Activate</em>'); }],
+          [900, function () { move(P.activer); }],
+          [900, function () { click(P.activer); }],
+          [300, function () { frame(3); say('Scan the <em>QR code</em> with the tablet'); move(P.qr); }],
+          [3500, function () { reset(); }],
+          [900, null]
+        ];
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(3); move(P.qr); say('Scan the <em>QR code</em> with the tablet'); return; }
+        var i = 0, timer = null, running = false;
+        function tick() { var s = steps[i]; if (s[1]) s[1](); i = (i + 1) % steps.length; timer = setTimeout(tick, steps[i][0]); }
+        function start() { if (running) return; running = true; reset(); i = 0; timer = setTimeout(tick, steps[0][0]); }
+        function stop() { running = false; clearTimeout(timer); }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(box);
+        } else start();
+      })();
+      </script>
         <div class="step">
           <div class="step-num">3</div>
           <div class="step-body">
@@ -434,7 +499,7 @@
       </div>
 
       <div class="callout">
-        <p><strong>Ricordati di riattivare l'Ingresso esterno a ogni avvio di MyStrow.</strong> Il servizio non parte da solo: è voluto, così il tuo computer non apre mai un accesso di rete senza che tu lo decida. Un tablet già abbinato non ha bisogno di nuovo del codice: basta ricaricare la pagina.</p>
+        <p><strong>Ricordati di riattivare l'App mobile a ogni avvio di MyStrow.</strong> Il servizio non parte da solo: è voluto, così il tuo computer non apre mai un accesso di rete senza che tu lo decida. Un tablet già abbinato non ha bisogno di nuovo del codice: basta ricaricare la pagina.</p>
       </div>
     </div>
   </section>
@@ -458,7 +523,7 @@
       <div class="highlight-box">
         <h3>Revocare tutti i dispositivi</h3>
         <div class="prose" style="margin:0;">
-          <p style="margin:0;">Un dispositivo prestato, un tecnico che ha finito la serata? Il pulsante <strong>"Dimentica i dispositivi abbinati"</strong> nella finestra Ingresso esterno scollega all'istante tutti i tablet e genera un nuovo codice. Ognuno dovrà inserire il nuovo codice per tornare. Dopo cinque codici errati di fila, l'inserimento viene bloccato per una trentina di secondi per scoraggiare i tentativi a caso.</p>
+          <p style="margin:0;">Un dispositivo prestato, un tecnico che ha finito la serata? Il pulsante <strong>"Dimentica i dispositivi abbinati"</strong> nella finestra App mobile scollega all'istante tutti i tablet e genera un nuovo codice. Ognuno dovrà inserire il nuovo codice per tornare. Dopo cinque codici errati di fila, l'inserimento viene bloccato per una trentina di secondi per scoraggiare i tentativi a caso.</p>
         </div>
       </div>
     </div>
@@ -487,7 +552,7 @@
       <ul class="check-list">
         <li><span><strong>La pagina non si apre proprio:</strong> controlla che i due dispositivi siano sulla stessa rete Wi-Fi - non la rete ospiti, non i dati mobili del telefono, nessuna VPN attiva. Poi lancia <em>Connessione ▸ 🩺 Diagnostica ▸ 📱 Test tablet</em> in MyStrow: distingue un servizio non avviato, una porta occupata e un blocco del firewall.</span></li>
         <li><span><strong>L'indirizzo non finisce con 5000:</strong> è normale se un altro programma usava già quella porta, MyStrow ne prende una vicina (5001, 5002…). Usa sempre l'indirizzo mostrato nella finestra, o scansiona il QR code.</span></li>
-        <li><span><strong>HORS LIGNE dopo il riavvio del computer:</strong> l'Ingresso esterno va riattivato a ogni avvio di MyStrow. Se l'indirizzo di rete del computer è cambiato, scansiona di nuovo il QR code.</span></li>
+        <li><span><strong>HORS LIGNE dopo il riavvio del computer:</strong> l'App mobile va riattivata a ogni avvio di MyStrow. Se l'indirizzo di rete del computer è cambiato, scansiona di nuovo il QR code.</span></li>
         <li><span><strong>La pagina chiede di nuovo il codice:</strong> i dispositivi sono stati dimenticati dal computer, oppure il browser ha cancellato i dati del sito, cosa che succede sempre in navigazione privata. Inserisci il codice mostrato e usa una scheda normale.</span></li>
         <li><span><strong>Lo schermo si spegne in pieno show:</strong> disattiva il blocco automatico del tablet, o allungane il tempo, per la serata.</span></li>
         <li><span><strong>Il tablet risponde ma non si accende nulla:</strong> il collegamento del tablet funziona; è l'uscita DMX del computer da controllare. La nostra guida <a href="configurer-node-usb-artnet-dmx-mystrow" style="color:var(--accent);text-decoration:none;">Configurare un nodo Art-Net</a> copre tutti i casi.</span></li>
@@ -504,7 +569,7 @@
     <div class="wrap-narrow">
       <div class="section-tag">Tocca a te</div>
       <h2>Lascia la regia</h2>
-      <p>Scarica MyStrow, attiva l'Ingresso esterno e porta le tue luci con te.</p>
+      <p>Scarica MyStrow, attiva l'App mobile e porta le tue luci con te.</p>
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
         <a href="/it/download" class="btn-primary">Scarica MyStrow ↓</a>
         <a href="tutoriel-debuter-mystrow" class="btn-outline">Guida per principianti: iniziare con MyStrow →</a>

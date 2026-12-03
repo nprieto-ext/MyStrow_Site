@@ -239,6 +239,25 @@
       .two-col { grid-template-columns: 1fr; }
       .related-grid { grid-template-columns: 1fr; }
     }
+
+    /* Démo animée façon Loom : vraies captures de MyStrow + curseur animé */
+    .loom { margin: 36px 0 8px; }
+    .loom-box { position: relative; aspect-ratio: 1600 / 950; overflow: hidden; border-radius: 12px; border: 1px solid #2a2a2a; background: #0b0b0b;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55); container-type: inline-size; }
+    .loom-bar { height: 28px; background: #202020; display: flex; align-items: center; gap: 8px; padding: 0 12px; font: 600 12px 'Inter', sans-serif; color: #ddd; border-radius: 12px 12px 0 0; border: 1px solid #2a2a2a; border-bottom: 0; }
+    .loom-bar i { width: 10px; height: 10px; border-radius: 50%; background: #E2CE16; display: inline-block; }
+    .loom-bar + .loom-box { border-radius: 0 0 12px 12px; }
+    .lm-cam { position: absolute; inset: 0; transform-origin: 0 0; transition: transform 0.9s cubic-bezier(.4,0,.2,1); }
+    .lm-cam img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.12s; }
+    .lm-cam img.on { opacity: 1; }
+    .lm-cur { position: absolute; width: 1.7%; left: 60%; top: 62%; transition: left 0.75s cubic-bezier(.4,0,.2,1), top 0.75s cubic-bezier(.4,0,.2,1); z-index: 5;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.7)); }
+    .lm-click { position: absolute; width: 3.6%; aspect-ratio: 1; margin: -1.8% 0 0 -1.8%; border-radius: 50%; background: rgba(226,206,22,0.45); opacity: 0; z-index: 4; pointer-events: none; }
+    .lm-click.go { animation: lmclick 0.5s ease-out; }
+    @keyframes lmclick { from { opacity: 1; transform: scale(0.3); } to { opacity: 0; transform: scale(1.5); } }
+    .lm-cap { position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); background: rgba(0,0,0,0.85); color: #fff; padding: 0.45em 1.1em; border-radius: 2em;
+      font: 700 clamp(11px, 2.1cqw, 15px) 'Inter', sans-serif; white-space: nowrap; z-index: 6; border: 1px solid rgba(226,206,22,0.35); }
+    .lm-cap em { font-style: normal; color: #E2CE16; }
   </style>
   <link rel="icon" href="../favicon.ico" type="image/x-icon">
   <meta name="twitter:image" content="https://mystrow.fr/og-image-pt.webp">
@@ -344,9 +363,66 @@
           <div class="step-num">3</div>
           <div class="step-body">
             <h3>Configurar o patch DMX</h3>
-            <p>O patch associa cada fixture física a um endereço DMX. No MyStrow, o patch automático atribui os endereços 1, 11, 21, 31… com 10 canais por fixture - pode personalizar cada endereço, o universo Art-Net, o perfil de canais (3CH / 5CH / RGBW…) e o modo das cabeças móveis diretamente a partir da interface de patch.</p>
+            <p>O patch associa cada projetor físico a um endereço DMX. Em <strong>Editar › Patch DMX</strong>, adicione os seus projetores a partir da biblioteca: o MyStrow atribui-lhes automaticamente endereços seguidos, sem sobreposição. Depois pode personalizar o endereço, o universo Art-Net e o modo de cada aparelho, cabeças móveis incluídas.</p>
           </div>
         </div>
+      <!-- Demo: patch 2 moving heads -->
+      <div class="loom" id="demo-tu1" aria-label="Demo: Edit, DMX Patch, Add, search the moving head, quantity 2">
+        <div class="loom-bar"><i></i>MyStrow</div>
+        <div class="loom-box" id="tu1" style="aspect-ratio: 1600 / 880;">
+          <div class="lm-cam" id="tu1-cam"><img id="tu1-f0" src="img-blog/lyres-patch-en-0.webp" alt="" loading="lazy" decoding="async" class="on"><img id="tu1-f1" src="img-blog/lyres-patch-en-1.webp" alt="" loading="lazy" decoding="async"><img id="tu1-f2" src="img-blog/lyres-patch-en-2.webp" alt="" loading="lazy" decoding="async"><img id="tu1-f3" src="img-blog/lyres-patch-en-3.webp" alt="" loading="lazy" decoding="async"><img id="tu1-f4" src="img-blog/lyres-patch-en-4.webp" alt="" loading="lazy" decoding="async"><img id="tu1-f5" src="img-blog/lyres-patch-en-5.webp" alt="" loading="lazy" decoding="async"><img id="tu1-f6" src="img-blog/lyres-patch-en-6.webp" alt="" loading="lazy" decoding="async"><img id="tu1-f7" src="img-blog/lyres-patch-en-7.webp" alt="" loading="lazy" decoding="async">
+            <div class="lm-click" id="tu1-ck"></div>
+            <svg class="lm-cur" id="tu1-cur" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="lm-cap" id="tu1-cap"></div>
+        </div>
+      </div>
+      <script>
+      (function () {
+        var box = document.getElementById('tu1'); if (!box) return;
+        var $ = function (id) { return document.getElementById(id); };
+        var cam = $('tu1-cam'), cur = $('tu1-cur'), ck = $('tu1-ck'), cap = $('tu1-cap');
+        var P = {"edition": [4.38, 2.05], "patch_menu": [10.62, 6.02], "plus": [14.94, 11.14], "recherche": [40.12, 27.5], "resultat": [57.94, 36.93], "quantite": [71.12, 76.48], "quantite_n": [70.69, 43.64], "ajouter": [70.75, 81.48], "tu1": [13.88, 81.59], "ly2": [13.69, 88.52]};
+        function frame(n) { for (var i = 0; i < 8; i++) $('tu1-f' + i).classList.toggle('on', i === n); }
+        function move(p) { cur.style.left = p[0] + '%'; cur.style.top = p[1] + '%'; }
+        function click(p) { ck.style.left = p[0] + '%'; ck.style.top = p[1] + '%'; ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); }
+        function zoom(z) { cam.style.transform = z ? 'scale(1.9)' : 'scale(1)'; }
+        function say(t) { cap.innerHTML = t; }
+        function reset() { frame(0); zoom(false); move([55, 60]); say('<em>Edit</em> menu'); }
+        var steps = [
+          [500, function () { zoom(true); }],
+          [500, function () { move(P.edition); }],
+          [900, function () { click(P.edition); frame(1); say('<em>DMX Patch</em>'); }],
+          [500, function () { move(P.patch_menu); }],
+          [800, function () { click(P.patch_menu); }],
+          [300, function () { frame(2); zoom(false); say('<em>➕ Add</em>'); }],
+          [700, function () { move(P.plus); }],
+          [800, function () { click(P.plus); }],
+          [300, function () { frame(3); say('Type <em>your moving head</em>'); }],
+          [600, function () { move(P.recherche); }],
+          [800, function () { click(P.recherche); }],
+          [500, function () { frame(4); move(P.resultat); }],
+          [1000, function () { say('Quantity: <em>2</em>'); move(P.quantite); }],
+          [800, function () { click(P.quantite); frame(5); }],
+          [500, function () { move(P.quantite_n); }],
+          [800, function () { click(P.quantite_n); frame(6); }],
+          [500, function () { move(P.ajouter); say('<em>Add</em>'); }],
+          [800, function () { click(P.ajouter); }],
+          [300, function () { frame(7); say('Addressed <em>automatically</em>'); move(P.ly1); }],
+          [900, function () { move(P.ly2); }],
+          [3800, function () { reset(); }],
+          [900, null]
+        ];
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(7); move(P.ly2); say('Addressed <em>automatically</em>'); return; }
+        var i = 0, timer = null, running = false;
+        function tick() { var s = steps[i]; if (s[1]) s[1](); i = (i + 1) % steps.length; timer = setTimeout(tick, steps[i][0]); }
+        function start() { if (running) return; running = true; reset(); i = 0; timer = setTimeout(tick, steps[0][0]); }
+        function stop() { running = false; clearTimeout(timer); }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(box);
+        } else start();
+      })();
+      </script>
         <div class="step">
           <div class="step-num">4</div>
           <div class="step-body">
@@ -361,12 +437,101 @@
             <p>Cada pad da grelha aciona uma cor no grupo correspondente. Suba os faders para acender as suas fixtures e veja o seu palco iluminar-se em tempo real. A planta de palco interativa dá-lhe um retorno visual imediato a partir do seu ecrã.</p>
           </div>
         </div>
+      <!-- Demo: pads and faders -->
+      <div class="loom" id="demo-tu2" aria-label="Demo: colour pads and faders, the stage plan lights up">
+        <div class="loom-bar"><i></i>MyStrow</div>
+        <div class="loom-box" id="tu2" style="aspect-ratio: 1600 / 880;">
+          <div class="lm-cam" id="tu2-cam"><img id="tu2-f0" src="img-blog/debuter-pads-en-0.webp" alt="" loading="lazy" decoding="async" class="on"><img id="tu2-f1" src="img-blog/debuter-pads-en-1.webp" alt="" loading="lazy" decoding="async"><img id="tu2-f2" src="img-blog/debuter-pads-en-2.webp" alt="" loading="lazy" decoding="async"><img id="tu2-f3" src="img-blog/debuter-pads-en-3.webp" alt="" loading="lazy" decoding="async"><img id="tu2-f4" src="img-blog/debuter-pads-en-4.webp" alt="" loading="lazy" decoding="async"><img id="tu2-f5" src="img-blog/debuter-pads-en-5.webp" alt="" loading="lazy" decoding="async"><img id="tu2-f6" src="img-blog/debuter-pads-en-6.webp" alt="" loading="lazy" decoding="async">
+            <div class="lm-click" id="tu2-ck"></div>
+            <svg class="lm-cur" id="tu2-cur" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="lm-cap" id="tu2-cap"></div>
+        </div>
+      </div>
+      <script>
+      (function () {
+        var box = document.getElementById('tu2'); if (!box) return;
+        var $ = function (id) { return document.getElementById(id); };
+        var cam = $('tu2-cam'), cur = $('tu2-cur'), ck = $('tu2-ck'), cap = $('tu2-cap');
+        var P = {"pad0": [2.56, 15.23], "fader0_0": [2.56, 52.5], "fader0_1": [2.56, 44.09], "pad1": [6.94, 33.41], "fader1_0": [6.94, 52.5], "fader1_1": [6.94, 44.09], "ajouter_medias": [44.81, 50.0], "morceau": [44.81, 18.18]};
+        function frame(n) { for (var i = 0; i < 7; i++) $('tu2-f' + i).classList.toggle('on', i === n); }
+        function move(p) { cur.style.left = p[0] + '%'; cur.style.top = p[1] + '%'; }
+        function click(p) { ck.style.left = p[0] + '%'; ck.style.top = p[1] + '%'; ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); }
+        function zoom(z) { cam.style.transform = z ? 'scale(1.9)' : 'scale(1)'; }
+        function say(t) { cap.innerHTML = t; }
+        function reset() { frame(0); move([30, 40]); say('One pad = one <em>colour</em> on the group'); }
+        var steps = [
+          [700, function () { move(P.pad0); }],
+          [800, function () { click(P.pad0); frame(1); }],
+          [900, function () { move(P.fader0_0); say('The fader <em>lights up</em> the group'); }],
+          [700, function () { click(P.fader0_0); }],
+          [300, function () { move(P.fader0_1); frame(2); }],
+          [300, function () { frame(3); }],
+          [1100, function () { move(P.pad1); say('Column C: the <em>backlights</em> in blue'); }],
+          [800, function () { click(P.pad1); frame(4); }],
+          [800, function () { move(P.fader1_0); }],
+          [700, function () { click(P.fader1_0); }],
+          [300, function () { move(P.fader1_1); frame(5); }],
+          [300, function () { frame(6); }],
+          [3000, function () { reset(); }],
+          [900, null]
+        ];
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(6); move(P.fader1_1); say('Column C: the <em>backlights</em> in blue'); return; }
+        var i = 0, timer = null, running = false;
+        function tick() { var s = steps[i]; if (s[1]) s[1](); i = (i + 1) % steps.length; timer = setTimeout(tick, steps[i][0]); }
+        function start() { if (running) return; running = true; reset(); i = 0; timer = setTimeout(tick, steps[0][0]); }
+        function stop() { running = false; clearTimeout(timer); }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(box);
+        } else start();
+      })();
+      </script>
         <div class="step">
           <div class="step-num">6</div>
           <div class="step-body">
             <h3>Adicionar música e guardar</h3>
             <p>Importe as suas faixas para o sequenciador do MyStrow. Cada entrada da playlist pode ter o seu próprio modo de luz, as suas cores preferidas e a sua configuração. Guarde o seu espetáculo no formato .tui e volte a carregá-lo com um clique no próximo concerto.</p>
           </div>
+      <!-- Demo: add music -->
+      <div class="loom" id="demo-tu3" aria-label="Demo: add a track to the playlist">
+        <div class="loom-bar"><i></i>MyStrow</div>
+        <div class="loom-box" id="tu3" style="aspect-ratio: 1600 / 880;">
+          <div class="lm-cam" id="tu3-cam"><img id="tu3-f0" src="img-blog/debuter-playlist-en-0.webp" alt="" loading="lazy" decoding="async" class="on"><img id="tu3-f1" src="img-blog/debuter-playlist-en-1.webp" alt="" loading="lazy" decoding="async">
+            <div class="lm-click" id="tu3-ck"></div>
+            <svg class="lm-cur" id="tu3-cur" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="lm-cap" id="tu3-cap"></div>
+        </div>
+      </div>
+      <script>
+      (function () {
+        var box = document.getElementById('tu3'); if (!box) return;
+        var $ = function (id) { return document.getElementById(id); };
+        var cam = $('tu3-cam'), cur = $('tu3-cur'), ck = $('tu3-ck'), cap = $('tu3-cap');
+        var P = {"pad0": [2.56, 15.23], "fader0_0": [2.56, 52.5], "fader0_1": [2.56, 44.09], "pad1": [6.94, 33.41], "fader1_0": [6.94, 52.5], "fader1_1": [6.94, 44.09], "ajouter_medias": [44.81, 50.0], "morceau": [44.81, 18.18]};
+        function frame(n) { for (var i = 0; i < 2; i++) $('tu3-f' + i).classList.toggle('on', i === n); }
+        function move(p) { cur.style.left = p[0] + '%'; cur.style.top = p[1] + '%'; }
+        function click(p) { ck.style.left = p[0] + '%'; ck.style.top = p[1] + '%'; ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); }
+        function zoom(z) { cam.style.transform = z ? 'scale(1.9)' : 'scale(1)'; }
+        function say(t) { cap.innerHTML = t; }
+        function reset() { frame(0); move([60, 70]); say('<em>➕ Add media</em>'); }
+        var steps = [
+          [700, function () { move(P.ajouter_medias); }],
+          [900, function () { click(P.ajouter_medias); }],
+          [300, function () { frame(1); say('The track is in the <em>playlist</em>'); move(P.morceau); }],
+          [3000, function () { reset(); }],
+          [900, null]
+        ];
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(1); move(P.morceau); say('The track is in the <em>playlist</em>'); return; }
+        var i = 0, timer = null, running = false;
+        function tick() { var s = steps[i]; if (s[1]) s[1](); i = (i + 1) % steps.length; timer = setTimeout(tick, steps[i][0]); }
+        function start() { if (running) return; running = true; reset(); i = 0; timer = setTimeout(tick, steps[0][0]); }
+        function stop() { running = false; clearTimeout(timer); }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(box);
+        } else start();
+      })();
+      </script>
         </div>
       </div>
     </div>

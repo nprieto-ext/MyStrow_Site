@@ -257,6 +257,25 @@
       .two-col { grid-template-columns: 1fr; }
       .related-grid { grid-template-columns: 1fr; }
     }
+
+    /* Démo animée façon Loom : vraies captures de MyStrow + curseur animé */
+    .loom { margin: 36px 0 8px; }
+    .loom-box { position: relative; aspect-ratio: 1600 / 950; overflow: hidden; border-radius: 12px; border: 1px solid #2a2a2a; background: #0b0b0b;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55); container-type: inline-size; }
+    .loom-bar { height: 28px; background: #202020; display: flex; align-items: center; gap: 8px; padding: 0 12px; font: 600 12px 'Inter', sans-serif; color: #ddd; border-radius: 12px 12px 0 0; border: 1px solid #2a2a2a; border-bottom: 0; }
+    .loom-bar i { width: 10px; height: 10px; border-radius: 50%; background: #E2CE16; display: inline-block; }
+    .loom-bar + .loom-box { border-radius: 0 0 12px 12px; }
+    .lm-cam { position: absolute; inset: 0; transform-origin: 0 0; transition: transform 0.9s cubic-bezier(.4,0,.2,1); }
+    .lm-cam img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.12s; }
+    .lm-cam img.on { opacity: 1; }
+    .lm-cur { position: absolute; width: 1.7%; left: 60%; top: 62%; transition: left 0.75s cubic-bezier(.4,0,.2,1), top 0.75s cubic-bezier(.4,0,.2,1); z-index: 5;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.7)); }
+    .lm-click { position: absolute; width: 3.6%; aspect-ratio: 1; margin: -1.8% 0 0 -1.8%; border-radius: 50%; background: rgba(226,206,22,0.45); opacity: 0; z-index: 4; pointer-events: none; }
+    .lm-click.go { animation: lmclick 0.5s ease-out; }
+    @keyframes lmclick { from { opacity: 1; transform: scale(0.3); } to { opacity: 0; transform: scale(1.5); } }
+    .lm-cap { position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); background: rgba(0,0,0,0.85); color: #fff; padding: 0.45em 1.1em; border-radius: 2em;
+      font: 700 clamp(11px, 2.1cqw, 15px) 'Inter', sans-serif; white-space: nowrap; z-index: 6; border: 1px solid rgba(226,206,22,0.35); }
+    .lm-cap em { font-style: normal; color: #E2CE16; }
   </style>
   <link rel="icon" href="../favicon.ico" type="image/x-icon">
   <meta name="twitter:image" content="https://mystrow.fr/og-image-de.webp">
@@ -399,6 +418,63 @@
             <p>Der erste Schritt ist, deine Moving Heads im DMX-Patch von MyStrow anzumelden. Wähle den Fixture-Typ „Moving Head“, stelle die Kanalzahl ein (Modus 16CH, 17CH oder gemäß Handbuch deines Geräts), lege die DMX-Startadresse fest und weise sie einer Gruppe zu. MyStrow berechnet die Adressierung jedes Kanals automatisch.</p>
           </div>
         </div>
+      <!-- Demo: patch 2 moving heads -->
+      <div class="loom" id="demo-ly1" aria-label="Demo: Edit, DMX Patch, Add, search the moving head, quantity 2">
+        <div class="loom-bar"><i></i>MyStrow</div>
+        <div class="loom-box" id="ly1" style="aspect-ratio: 1600 / 880;">
+          <div class="lm-cam" id="ly1-cam"><img id="ly1-f0" src="img-blog/lyres-patch-en-0.webp" alt="" loading="lazy" decoding="async" class="on"><img id="ly1-f1" src="img-blog/lyres-patch-en-1.webp" alt="" loading="lazy" decoding="async"><img id="ly1-f2" src="img-blog/lyres-patch-en-2.webp" alt="" loading="lazy" decoding="async"><img id="ly1-f3" src="img-blog/lyres-patch-en-3.webp" alt="" loading="lazy" decoding="async"><img id="ly1-f4" src="img-blog/lyres-patch-en-4.webp" alt="" loading="lazy" decoding="async"><img id="ly1-f5" src="img-blog/lyres-patch-en-5.webp" alt="" loading="lazy" decoding="async"><img id="ly1-f6" src="img-blog/lyres-patch-en-6.webp" alt="" loading="lazy" decoding="async"><img id="ly1-f7" src="img-blog/lyres-patch-en-7.webp" alt="" loading="lazy" decoding="async">
+            <div class="lm-click" id="ly1-ck"></div>
+            <svg class="lm-cur" id="ly1-cur" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="lm-cap" id="ly1-cap"></div>
+        </div>
+      </div>
+      <script>
+      (function () {
+        var box = document.getElementById('ly1'); if (!box) return;
+        var $ = function (id) { return document.getElementById(id); };
+        var cam = $('ly1-cam'), cur = $('ly1-cur'), ck = $('ly1-ck'), cap = $('ly1-cap');
+        var P = {"edition": [4.38, 2.05], "patch_menu": [10.62, 6.02], "plus": [14.94, 11.14], "recherche": [40.12, 27.5], "resultat": [57.94, 36.93], "quantite": [71.12, 76.48], "quantite_n": [70.69, 43.64], "ajouter": [70.75, 81.48], "ly1": [13.88, 81.59], "ly2": [13.69, 88.52]};
+        function frame(n) { for (var i = 0; i < 8; i++) $('ly1-f' + i).classList.toggle('on', i === n); }
+        function move(p) { cur.style.left = p[0] + '%'; cur.style.top = p[1] + '%'; }
+        function click(p) { ck.style.left = p[0] + '%'; ck.style.top = p[1] + '%'; ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); }
+        function zoom(z) { cam.style.transform = z ? 'scale(1.9)' : 'scale(1)'; }
+        function say(t) { cap.innerHTML = t; }
+        function reset() { frame(0); zoom(false); move([55, 60]); say('<em>Edit</em> menu'); }
+        var steps = [
+          [500, function () { zoom(true); }],
+          [500, function () { move(P.edition); }],
+          [900, function () { click(P.edition); frame(1); say('<em>DMX Patch</em>'); }],
+          [500, function () { move(P.patch_menu); }],
+          [800, function () { click(P.patch_menu); }],
+          [300, function () { frame(2); zoom(false); say('<em>➕ Add</em>'); }],
+          [700, function () { move(P.plus); }],
+          [800, function () { click(P.plus); }],
+          [300, function () { frame(3); say('Type <em>your moving head</em>'); }],
+          [600, function () { move(P.recherche); }],
+          [800, function () { click(P.recherche); }],
+          [500, function () { frame(4); move(P.resultat); }],
+          [1000, function () { say('Quantity: <em>2</em>'); move(P.quantite); }],
+          [800, function () { click(P.quantite); frame(5); }],
+          [500, function () { move(P.quantite_n); }],
+          [800, function () { click(P.quantite_n); frame(6); }],
+          [500, function () { move(P.ajouter); say('<em>Add</em>'); }],
+          [800, function () { click(P.ajouter); }],
+          [300, function () { frame(7); say('Addressed <em>automatically</em>'); move(P.ly1); }],
+          [900, function () { move(P.ly2); }],
+          [3800, function () { reset(); }],
+          [900, null]
+        ];
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(7); move(P.ly2); say('Addressed <em>automatically</em>'); return; }
+        var i = 0, timer = null, running = false;
+        function tick() { var s = steps[i]; if (s[1]) s[1](); i = (i + 1) % steps.length; timer = setTimeout(tick, steps[i][0]); }
+        function start() { if (running) return; running = true; reset(); i = 0; timer = setTimeout(tick, steps[0][0]); }
+        function stop() { running = false; clearTimeout(timer); }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(box);
+        } else start();
+      })();
+      </script>
         <div class="step">
           <div class="step-num">2</div>
           <div class="step-body">
@@ -406,6 +482,53 @@
             <p>Jeder Moving Head hat mechanische Endanschläge in Pan (horizontale Drehung) und Tilt (Neigung). In MyStrow legst du die Min-/Max-Grenzen jeder Achse fest, damit das Gerät nie den nutzbaren Bereich deiner Bühne verlässt. Diese Grenzen werden von allen programmierten Effekten und Bewegungen automatisch eingehalten.</p>
           </div>
         </div>
+      <!-- Demo: movement limits -->
+      <div class="loom" id="demo-ly2" aria-label="Demo: pan and tilt movement limits of a moving head">
+        <div class="loom-bar"><i></i>MyStrow</div>
+        <div class="loom-box" id="ly2" style="aspect-ratio: 1600 / 880;">
+          <div class="lm-cam" id="ly2-cam"><img id="ly2-f0" src="img-blog/lyres-limites-en-0.webp" alt="" loading="lazy" decoding="async" class="on"><img id="ly2-f1" src="img-blog/lyres-limites-en-1.webp" alt="" loading="lazy" decoding="async"><img id="ly2-f2" src="img-blog/lyres-limites-en-2.webp" alt="" loading="lazy" decoding="async"><img id="ly2-f3" src="img-blog/lyres-limites-en-3.webp" alt="" loading="lazy" decoding="async"><img id="ly2-f4" src="img-blog/lyres-limites-en-4.webp" alt="" loading="lazy" decoding="async"><img id="ly2-f5" src="img-blog/lyres-limites-en-5.webp" alt="" loading="lazy" decoding="async"><img id="ly2-f6" src="img-blog/lyres-limites-en-6.webp" alt="" loading="lazy" decoding="async">
+            <div class="lm-click" id="ly2-ck"></div>
+            <svg class="lm-cur" id="ly2-cur" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="lm-cap" id="ly2-cap"></div>
+        </div>
+      </div>
+      <script>
+      (function () {
+        var box = document.getElementById('ly2'); if (!box) return;
+        var $ = function (id) { return document.getElementById(id); };
+        var cam = $('ly2-cam'), cur = $('ly2-cur'), ck = $('ly2-ck'), cap = $('ly2-cap');
+        var P = {"pan_max_0": [43.81, 78.18], "pan_max_1": [39.5, 78.18], "tilt_min_0": [36.0, 69.66], "tilt_min_1": [36.0, 74.32]};
+        function frame(n) { for (var i = 0; i < 7; i++) $('ly2-f' + i).classList.toggle('on', i === n); }
+        function move(p) { cur.style.left = p[0] + '%'; cur.style.top = p[1] + '%'; }
+        function click(p) { ck.style.left = p[0] + '%'; ck.style.top = p[1] + '%'; ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); }
+        function zoom(z) { cam.style.transform = z ? 'scale(1.9)' : 'scale(1)'; }
+        function say(t) { cap.innerHTML = t; }
+        function reset() { frame(0); move([70, 85]); say('Drag the <em>handles</em>'); }
+        var steps = [
+          [600, function () { move(P.pan_max_0); }],
+          [900, function () { click(P.pan_max_0); }],
+          [250, function () { move(P.pan_max_1); frame(1); }],
+          [250, function () { frame(2); }],
+          [250, function () { frame(3); }],
+          [900, function () { move(P.tilt_min_0); }],
+          [900, function () { click(P.tilt_min_0); }],
+          [250, function () { move(P.tilt_min_1); frame(4); }],
+          [250, function () { frame(5); }],
+          [250, function () { frame(6); say('The head stays <em>on stage</em>'); }],
+          [3200, function () { reset(); }],
+          [900, null]
+        ];
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(6); move(P.tilt_min_1); say('The head stays <em>on stage</em>'); return; }
+        var i = 0, timer = null, running = false;
+        function tick() { var s = steps[i]; if (s[1]) s[1](); i = (i + 1) % steps.length; timer = setTimeout(tick, steps[i][0]); }
+        function start() { if (running) return; running = true; reset(); i = 0; timer = setTimeout(tick, steps[0][0]); }
+        function stop() { running = false; clearTimeout(timer); }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(box);
+        } else start();
+      })();
+      </script>
         <div class="step">
           <div class="step-num">3</div>
           <div class="step-body">
@@ -425,8 +548,61 @@
           <div class="step-body">
             <h3>Farbrad oder RGB: den richtigen Modus wählen</h3>
             <p>Manche Moving Heads haben ein Farbrad mit festen Filtern, andere eine RGB- oder CMY-Mischung. MyStrow erkennt den Farbtyp deines Geräts und passt die Oberfläche an: ein Auswahlfeld für die Radposition bei Farbrädern, ein freier Farbwähler bei RGB/CMY. Die Tastenkürzel (W = Weiß, R = Rot …) funktionieren in beiden Modi.</p>
+            <p class="cw-calib">Bei einem Moving Head mit Farbrad muss MyStrow noch wissen, wo jeder Filter liegt. Kein Blättern im Handbuch: Beim Schließen des Patches schlägt MyStrow vor, <strong>das Farbrad zu kalibrieren</strong>. Der Assistent öffnet den Strahl und zeigt Ihnen eine Farbe nach der anderen: Bewegen Sie den Regler, bis der Moving Head diese Farbe zeigt, und klicken Sie auf Weiter. Die Einstellung wird anschließend auf alle baugleichen Moving Heads übertragen.</p>
           </div>
         </div>
+      <!-- Demo: calibrate the colour wheel -->
+      <div class="loom" id="demo-ly3" aria-label="Demo: when closing the patch, calibrate the colour wheel">
+        <div class="loom-bar"><i></i>MyStrow</div>
+        <div class="loom-box" id="ly3" style="aspect-ratio: 1600 / 880;">
+          <div class="lm-cam" id="ly3-cam"><img id="ly3-f0" src="img-blog/lyres-roue-en-0.webp" alt="" loading="lazy" decoding="async" class="on"><img id="ly3-f1" src="img-blog/lyres-roue-en-1.webp" alt="" loading="lazy" decoding="async"><img id="ly3-f2" src="img-blog/lyres-roue-en-2.webp" alt="" loading="lazy" decoding="async"><img id="ly3-f3" src="img-blog/lyres-roue-en-3.webp" alt="" loading="lazy" decoding="async"><img id="ly3-f4" src="img-blog/lyres-roue-en-4.webp" alt="" loading="lazy" decoding="async"><img id="ly3-f5" src="img-blog/lyres-roue-en-5.webp" alt="" loading="lazy" decoding="async"><img id="ly3-f6" src="img-blog/lyres-roue-en-6.webp" alt="" loading="lazy" decoding="async">
+            <div class="lm-click" id="ly3-ck"></div>
+            <svg class="lm-cur" id="ly3-cur" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="lm-cap" id="ly3-cap"></div>
+        </div>
+      </div>
+      <script>
+      (function () {
+        var box = document.getElementById('ly3'); if (!box) return;
+        var $ = function (id) { return document.getElementById(id); };
+        var cam = $('ly3-cam'), cur = $('ly3-cur'), ck = $('ly3-ck'), cap = $('ly3-cap');
+        var P = {"fermer": [90.75, 11.14], "oui": [55.12, 53.07], "commencer": [60.06, 69.43], "curseur_0": [42.81, 57.16], "curseur_1": [43.62, 57.16], "suivant": [60.06, 69.43]};
+        function frame(n) { for (var i = 0; i < 7; i++) $('ly3-f' + i).classList.toggle('on', i === n); }
+        function move(p) { cur.style.left = p[0] + '%'; cur.style.top = p[1] + '%'; }
+        function click(p) { ck.style.left = p[0] + '%'; ck.style.top = p[1] + '%'; ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); }
+        function zoom(z) { cam.style.transform = z ? 'scale(1.9)' : 'scale(1)'; }
+        function say(t) { cap.innerHTML = t; }
+        function reset() { frame(0); move([60, 40]); say('Close the <em>patch</em>'); }
+        var steps = [
+          [700, function () { move(P.fermer); }],
+          [900, function () { click(P.fermer); }],
+          [300, function () { frame(1); say('MyStrow offers to <em>calibrate the wheel</em>'); }],
+          [900, function () { move(P.oui); }],
+          [900, function () { click(P.oui); }],
+          [300, function () { frame(2); say('<em>Start</em>'); }],
+          [900, function () { move(P.commencer); }],
+          [900, function () { click(P.commencer); }],
+          [300, function () { frame(3); say('Move the slider to the <em>right colour</em>'); }],
+          [900, function () { move(P.curseur_0); }],
+          [800, function () { click(P.curseur_0); }],
+          [300, function () { move(P.curseur_1); frame(4); }],
+          [300, function () { frame(5); }],
+          [300, function () { frame(6); }],
+          [900, function () { move(P.suivant); }],
+          [3000, function () { reset(); }],
+          [900, null]
+        ];
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(6); move(P.curseur_1); say('Move the slider to the <em>right colour</em>'); return; }
+        var i = 0, timer = null, running = false;
+        function tick() { var s = steps[i]; if (s[1]) s[1](); i = (i + 1) % steps.length; timer = setTimeout(tick, steps[i][0]); }
+        function start() { if (running) return; running = true; reset(); i = 0; timer = setTimeout(tick, steps[0][0]); }
+        function stop() { running = false; clearTimeout(timer); }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(box);
+        } else start();
+      })();
+      </script>
         <div class="step">
           <div class="step-num">6</div>
           <div class="step-body">

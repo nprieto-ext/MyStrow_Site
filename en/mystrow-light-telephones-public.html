@@ -362,9 +362,67 @@
           <div class="step-num">1</div>
           <div class="step-body">
             <h3>Add “MyStrow Light” to the patch</h3>
-            <p>In the patch, under the <strong>MyStrow Light</strong> section, add the <strong>“MyStrow Light”</strong> fixture: it shows up as <strong>Zone 1</strong> and goes into a group like an LED PAR. It takes up <strong>no DMX address</strong> (the patch card reads “No DMX address”) and never conflicts with your fixtures.</p>
+            <p>In the patch, under the <strong>MyStrow Light</strong> section, add the <strong>“MyStrow Light”</strong> fixture: it shows up as <strong>Zone 1</strong> and goes into a group like an LED PAR. It takes up <strong>no DMX address</strong> (the patch card simply shows a dash instead of the address) and never conflicts with your fixtures.</p>
           </div>
         </div>
+      <!-- Démo animée (façon Loom) : ajout de 3 zones MyStrow Light au patch (outils_manuel_site/captures/scen_patch_light.py) -->
+      <div class="loom" id="demo-patch-light" aria-label="Demo: Edit, DMX Patch, Add, search MyStrow Light, quantity 3">
+        <div class="loom-bar"><i></i>MyStrow</div>
+        <div class="loom-box" id="pl" style="aspect-ratio: 1600 / 950;">
+          <div class="lm-cam" id="pl-cam"><img id="pl-f0" src="img-blog/mystrow-light-patch-en-0.webp" alt="" loading="lazy" decoding="async" class="on"><img id="pl-f1" src="img-blog/mystrow-light-patch-en-1.webp" alt="" loading="lazy" decoding="async"><img id="pl-f2" src="img-blog/mystrow-light-patch-en-2.webp" alt="" loading="lazy" decoding="async"><img id="pl-f3" src="img-blog/mystrow-light-patch-en-3.webp" alt="" loading="lazy" decoding="async"><img id="pl-f4" src="img-blog/mystrow-light-patch-en-4.webp" alt="" loading="lazy" decoding="async"><img id="pl-f5" src="img-blog/mystrow-light-patch-en-5.webp" alt="" loading="lazy" decoding="async"><img id="pl-f6" src="img-blog/mystrow-light-patch-en-6.webp" alt="" loading="lazy" decoding="async"><img id="pl-f7" src="img-blog/mystrow-light-patch-en-7.webp" alt="" loading="lazy" decoding="async">
+            <div class="lm-click" id="pl-ck"></div>
+            <svg class="lm-cur" id="pl-cur" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="lm-cap" id="pl-cap"><em>Edit</em> menu</div>
+        </div>
+      </div>
+      <script>
+      (function () {
+        var box = document.getElementById('pl'); if (!box) return;
+        var $ = function (id) { return document.getElementById(id); };
+        var cam = $('pl-cam'), cur = $('pl-cur'), ck = $('pl-ck'), cap = $('pl-cap');
+        var P = {"edition": [4.38, 1.89], "patch_menu": [10.62, 5.58], "plus": [14.94, 14.0], "recherche": [40.12, 29.16], "resultat": [57.94, 37.89], "quantite": [71.12, 74.53], "quantite_3": [70.69, 47.47], "ajouter": [70.75, 79.16], "z1": [15.81, 36.63], "z3": [15.81, 49.47]};
+        function frame(n) { for (var i = 0; i < 8; i++) $('pl-f' + i).classList.toggle('on', i === n); }
+        function move(p) { cur.style.left = p[0] + '%'; cur.style.top = p[1] + '%'; }
+        function click(p) { ck.style.left = p[0] + '%'; ck.style.top = p[1] + '%'; ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); }
+        function zoom(z) { cam.style.transform = z ? 'scale(1.9)' : 'scale(1)'; }
+        function say(t) { cap.innerHTML = t; }
+        function reset() { frame(0); zoom(false); move([55, 60]); say('<em>Edit</em> menu'); }
+        var steps = [
+          [500, function () { zoom(true); }],
+          [500, function () { move(P.edition); }],
+          [900, function () { click(P.edition); frame(1); say('<em>DMX Patch</em>'); }],
+          [500, function () { move(P.patch_menu); }],
+          [800, function () { click(P.patch_menu); }],
+          [300, function () { frame(2); zoom(false); say('<em>➕ Add</em>'); }],
+          [700, function () { move(P.plus); }],
+          [800, function () { click(P.plus); }],
+          [300, function () { frame(3); say('Type <em>MyStrow Light</em>'); }],
+          [600, function () { move(P.recherche); }],
+          [800, function () { click(P.recherche); }],
+          [500, function () { frame(4); move(P.resultat); }],
+          [1000, function () { say('Quantity: <em>3</em>'); move(P.quantite); }],
+          [800, function () { click(P.quantite); frame(5); }],
+          [500, function () { move(P.quantite_3); }],
+          [800, function () { click(P.quantite_3); frame(6); }],
+          [500, function () { move(P.ajouter); say('<em>Add</em>'); }],
+          [800, function () { click(P.ajouter); }],
+          [300, function () { frame(7); say('<em>Zone 1, 2, 3</em>: no DMX address'); move(P.z1); }],
+          [900, function () { move(P.z3); }],
+          [3800, reset],
+          [900, null]
+        ];
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(7); move(P.z3); say('<em>Zone 1, 2, 3</em>: no DMX address'); return; }
+        var i = 0, timer = null, running = false;
+        function tick() { var s = steps[i]; if (s[1]) s[1](); i = (i + 1) % steps.length; timer = setTimeout(tick, steps[i][0]); }
+        function start() { if (running) return; running = true; reset(); i = 0; timer = setTimeout(tick, steps[0][0]); }
+        function stop() { running = false; clearTimeout(timer); }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(box);
+        } else start();
+      })();
+      </script>
+
         <div class="step">
           <div class="step-num">2</div>
           <div class="step-body">
@@ -372,34 +430,23 @@
             <p>Menu <strong>Connection › Control › 📱 MyStrow Light</strong>, then <strong>Start a session</strong>. Within two or three seconds, the QR code opens full size: drag the window onto the big screen or the projector. The <strong>Download the QR</strong> button saves it as a high-resolution image for your visuals.</p>
           </div>
         </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-body">
-            <h3>Play</h3>
-            <p>Phones join as people scan, and the MyStrow log tells you where you stand: first phone connected, every ten, room full. Then you play exactly as usual.</p>
-          </div>
-        </div>
-      </div>
-
-
       <!-- Démo animée (façon Loom) : vraies captures de MyStrow (outils_manuel_site/captures/scen_light.py) + curseur -->
       <div class="loom" id="demo-light" aria-label="Demo: Connection menu, Control, MyStrow Light, then Start a session">
         <div class="loom-bar"><i></i>MyStrow</div>
-        <div class="loom-box" id="lm">
-          <div class="lm-cam" id="lm-cam"><img id="lm-f0" src="../img-blog/mystrow-light-demo-0-base.webp" alt="" loading="lazy" decoding="async" class="on"><img id="lm-f1" src="../img-blog/mystrow-light-demo-1-connexion.webp" alt="" loading="lazy" decoding="async"><img id="lm-f2" src="../img-blog/mystrow-light-demo-2-controle.webp" alt="" loading="lazy" decoding="async"><img id="lm-f3" src="../img-blog/mystrow-light-demo-3-dialogue.webp" alt="" loading="lazy" decoding="async"><img id="lm-f4" src="../img-blog/mystrow-light-demo-4-qr.webp" alt="" loading="lazy" decoding="async">
+        <div class="loom-box" id="lm" style="aspect-ratio: 1600 / 880;">
+          <div class="lm-cam" id="lm-cam"><img id="lm-f0" src="../img-blog/mystrow-light-demo-en-0.webp" alt="" loading="lazy" decoding="async" class="on"><img id="lm-f1" src="../img-blog/mystrow-light-demo-en-1.webp" alt="" loading="lazy" decoding="async"><img id="lm-f2" src="../img-blog/mystrow-light-demo-en-2.webp" alt="" loading="lazy" decoding="async"><img id="lm-f3" src="../img-blog/mystrow-light-demo-en-3.webp" alt="" loading="lazy" decoding="async"><img id="lm-f4" src="../img-blog/mystrow-light-demo-en-4.webp" alt="" loading="lazy" decoding="async">
             <div class="lm-click" id="lm-ck"></div>
             <svg class="lm-cur" id="lm-cur" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
           </div>
           <div class="lm-cap" id="lm-cap"><em>Connection</em> menu</div>
         </div>
-        <p class="loom-legend">Where to find it: <strong>Connection › Control › 📱 MyStrow Light</strong>, then <strong>Start a session</strong> (screenshots of the French interface).</p>
       </div>
       <script>
       (function () {
         var box = document.getElementById('lm'); if (!box) return;
         var $ = function (id) { return document.getElementById(id); };
         var cam = $('lm-cam'), cur = $('lm-cur'), ck = $('lm-ck'), cap = $('lm-cap');
-        var P = {"connexion": [10.75, 1.89], "controle": [13.44, 5.58], "controle_sortie": [18.0, 5.58], "light_gauche": [22.5, 33.37], "light": [27.62, 33.37], "demarrer": [49.94, 76.84], "qr": [49.94, 51.58]};
+        var P = {"connexion": [8.62, 2.05], "controle": [11.62, 6.02], "controle_sortie": [16.62, 6.02], "light": [25.56, 36.02], "light_gauche": [21.12, 36.02], "demarrer": [49.94, 79.55], "qr": [49.94, 51.7]};
         function frame(n) { for (var i = 0; i < 5; i++) $('lm-f' + i).classList.toggle('on', i === n); }
         function move(p) { cur.style.left = p[0] + '%'; cur.style.top = p[1] + '%'; }
         function click(p) { ck.style.left = p[0] + '%'; ck.style.top = p[1] + '%'; ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); }
@@ -433,6 +480,16 @@
         } else start();
       })();
       </script>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Play</h3>
+            <p>Phones join as people scan, and the MyStrow log tells you where you stand: first phone connected, every ten, room full. Then you play exactly as usual.</p>
+          </div>
+        </div>
+      </div>
+
+
       <div class="callout">
         <p><strong>A MyStrow account is required</strong>, including for the trial: it is what reserves the places on the server.</p>
       </div>

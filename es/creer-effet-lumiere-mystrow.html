@@ -366,6 +366,25 @@
     .shot figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
     .shot.tall img { max-width: 280px; }
 
+
+    /* Démo animée façon Loom : vraies captures de MyStrow + curseur animé */
+    .loom { margin: 36px 0 8px; }
+    .loom-box { position: relative; aspect-ratio: 1600 / 950; overflow: hidden; border-radius: 12px; border: 1px solid #2a2a2a; background: #0b0b0b;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55); container-type: inline-size; }
+    .loom-bar { height: 28px; background: #202020; display: flex; align-items: center; gap: 8px; padding: 0 12px; font: 600 12px 'Inter', sans-serif; color: #ddd; border-radius: 12px 12px 0 0; border: 1px solid #2a2a2a; border-bottom: 0; }
+    .loom-bar i { width: 10px; height: 10px; border-radius: 50%; background: #E2CE16; display: inline-block; }
+    .loom-bar + .loom-box { border-radius: 0 0 12px 12px; }
+    .lm-cam { position: absolute; inset: 0; transform-origin: 0 0; transition: transform 0.9s cubic-bezier(.4,0,.2,1); }
+    .lm-cam img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.12s; }
+    .lm-cam img.on { opacity: 1; }
+    .lm-cur { position: absolute; width: 1.7%; left: 60%; top: 62%; transition: left 0.75s cubic-bezier(.4,0,.2,1), top 0.75s cubic-bezier(.4,0,.2,1); z-index: 5;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.7)); }
+    .lm-click { position: absolute; width: 3.6%; aspect-ratio: 1; margin: -1.8% 0 0 -1.8%; border-radius: 50%; background: rgba(226,206,22,0.45); opacity: 0; z-index: 4; pointer-events: none; }
+    .lm-click.go { animation: lmclick 0.5s ease-out; }
+    @keyframes lmclick { from { opacity: 1; transform: scale(0.3); } to { opacity: 0; transform: scale(1.5); } }
+    .lm-cap { position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); background: rgba(0,0,0,0.85); color: #fff; padding: 0.45em 1.1em; border-radius: 2em;
+      font: 700 clamp(11px, 2.1cqw, 15px) 'Inter', sans-serif; white-space: nowrap; z-index: 6; border: 1px solid rgba(226,206,22,0.35); }
+    .lm-cap em { font-style: normal; color: #E2CE16; }
   </style>
   <link rel="icon" href="../favicon.ico" type="image/x-icon">
   <!-- Google tag (gtag.js) - Consent Mode v2 RGPD -->
@@ -412,11 +431,192 @@
       <div class="step-list">
         <div class="step" id="etape-1"><div class="step-num">1</div><div class="step-body"><h3>Abrir el editor de efectos</h3><p>Menú <strong>Edición › 🎨 Editor de efectos</strong>. A la izquierda, la lista de efectos (de fábrica y <strong>MIS EFECTOS</strong>), en el centro la tabla de capas, a la derecha el plano de luces que reproduce la vista previa.</p></div></div>
         <div class="step" id="etape-2"><div class="step-num">2</div><div class="step-body"><h3>Partir de un efecto existente… o de cero</h3><p>Lo más rápido: haz clic en un efecto de fábrica parecido a lo que buscas y luego <strong>Duplicar</strong> para trabajar sobre una copia. Para partir de cero: <strong>＋ Añadir un efecto › Crear el efecto yo mismo</strong> (se crea una capa vacía).</p></div></div>
+      <!-- Demo: open the editor and pick an effect -->
+      <div class="loom" id="demo-fx1" aria-label="Demo: Edit, Effect editor, pick the White Chase effect and preview it">
+        <div class="loom-bar"><i></i>MyStrow</div>
+        <div class="loom-box" id="fx1" style="aspect-ratio: 1600 / 880;">
+          <div class="lm-cam" id="fx1-cam"><img id="fx1-f0" src="img-blog/effet-editeur-en-0.webp" alt="" loading="lazy" decoding="async" class="on"><img id="fx1-f1" src="img-blog/effet-editeur-en-1.webp" alt="" loading="lazy" decoding="async"><img id="fx1-f2" src="img-blog/effet-editeur-en-2.webp" alt="" loading="lazy" decoding="async"><img id="fx1-f3" src="img-blog/effet-editeur-en-3.webp" alt="" loading="lazy" decoding="async"><img id="fx1-f4" src="img-blog/effet-editeur-en-4.webp" alt="" loading="lazy" decoding="async"><img id="fx1-f5" src="img-blog/effet-editeur-en-5.webp" alt="" loading="lazy" decoding="async"><img id="fx1-f6" src="img-blog/effet-editeur-en-6.webp" alt="" loading="lazy" decoding="async">
+            <div class="lm-click" id="fx1-ck"></div>
+            <svg class="lm-cur" id="fx1-cur" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="lm-cap" id="fx1-cap"></div>
+        </div>
+      </div>
+      <script>
+      (function () {
+        var box = document.getElementById('fx1'); if (!box) return;
+        var $ = function (id) { return document.getElementById(id); };
+        var cam = $('fx1-cam'), cur = $('fx1-cur'), ck = $('fx1-ck'), cap = $('fx1-cap');
+        var P = {"edition": [4.38, 2.05], "menu_effets": [10.62, 16.25], "carte": [9.62, 65.91], "forme": [34.5, 27.16], "sinus": [34.44, 31.02], "ajout_couche": [48.69, 31.93], "couche2": [48.69, 33.64], "e1": [77.38, 26.36], "sauver": [89.94, 8.98]};
+        function frame(n) { for (var i = 0; i < 7; i++) $('fx1-f' + i).classList.toggle('on', i === n); }
+        function move(p) { cur.style.left = p[0] + '%'; cur.style.top = p[1] + '%'; }
+        function click(p) { ck.style.left = p[0] + '%'; ck.style.top = p[1] + '%'; ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); }
+        function zoom(z) { cam.style.transform = z ? 'scale(1.9)' : 'scale(1)'; }
+        function say(t) { cap.innerHTML = t; }
+        function reset() { frame(0); zoom(false); move([55, 60]); say('<em>Edit</em> menu'); }
+        var steps = [
+          [500, function () { zoom(true); }],
+          [500, function () { move(P.edition); }],
+          [900, function () { click(P.edition); frame(1); say('<em>Effect editor</em>'); }],
+          [500, function () { move(P.menu_effets); }],
+          [800, function () { click(P.menu_effets); }],
+          [300, function () { frame(2); zoom(false); }],
+          [900, function () { move(P.carte); say('A factory effect: <em>White Chase</em>'); }],
+          [900, function () { click(P.carte); frame(3); }],
+          [500, function () { frame(4); say('The preview plays on the <em>stage plan</em>'); }],
+          [500, function () { frame(5); }],
+          [500, function () { frame(6); }],
+          [500, function () { frame(3); }],
+          [500, function () { frame(4); }],
+          [500, function () { frame(5); }],
+          [500, function () { frame(6); }],
+          [1500, function () { reset(); }],
+          [900, null]
+        ];
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(6); move(P.carte); say('The preview plays on the <em>stage plan</em>'); return; }
+        var i = 0, timer = null, running = false;
+        function tick() { var s = steps[i]; if (s[1]) s[1](); i = (i + 1) % steps.length; timer = setTimeout(tick, steps[i][0]); }
+        function start() { if (running) return; running = true; reset(); i = 0; timer = setTimeout(tick, steps[0][0]); }
+        function stop() { running = false; clearTimeout(timer); }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(box);
+        } else start();
+      })();
+      </script>
         <div class="step" id="etape-3"><div class="step-num">3</div><div class="step-body"><h3>Activar la salida en directo</h3><p>Haz clic en <strong>⏺ Salida en directo</strong>: tus focos reales reproducen el efecto mientras lo ajustas. Desactivada, el editor no toca el DMX y solo el plano de luces muestra la vista previa.</p></div></div>
         <div class="step" id="etape-4"><div class="step-num">4</div><div class="step-body"><h3>Ajustar la capa</h3><p>Cada fila de la tabla es una <strong>capa</strong>: elige el <strong>OBJETIVO</strong> (qué focos), el <strong>CANAL</strong> (qué se mueve) y la <strong>FORMA</strong> (cómo se mueve), luego la velocidad, la amplitud y el desfase. Cada columna se explica justo debajo.</p></div></div>
+      <!-- Demo: set the shape -->
+      <div class="loom" id="demo-fx3" aria-label="Demo: change the layer shape from Flash to Sine">
+        <div class="loom-bar"><i></i>MyStrow</div>
+        <div class="loom-box" id="fx3" style="aspect-ratio: 1600 / 880;">
+          <div class="lm-cam" id="fx3-cam"><img id="fx3-f0" src="img-blog/effet-forme-en-0.webp" alt="" loading="lazy" decoding="async" class="on"><img id="fx3-f1" src="img-blog/effet-forme-en-1.webp" alt="" loading="lazy" decoding="async"><img id="fx3-f2" src="img-blog/effet-forme-en-2.webp" alt="" loading="lazy" decoding="async"><img id="fx3-f3" src="img-blog/effet-forme-en-3.webp" alt="" loading="lazy" decoding="async"><img id="fx3-f4" src="img-blog/effet-forme-en-4.webp" alt="" loading="lazy" decoding="async"><img id="fx3-f5" src="img-blog/effet-forme-en-5.webp" alt="" loading="lazy" decoding="async">
+            <div class="lm-click" id="fx3-ck"></div>
+            <svg class="lm-cur" id="fx3-cur" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="lm-cap" id="fx3-cap"></div>
+        </div>
+      </div>
+      <script>
+      (function () {
+        var box = document.getElementById('fx3'); if (!box) return;
+        var $ = function (id) { return document.getElementById(id); };
+        var cam = $('fx3-cam'), cur = $('fx3-cur'), ck = $('fx3-ck'), cap = $('fx3-cap');
+        var P = {"edition": [4.38, 2.05], "menu_effets": [10.62, 16.25], "carte": [9.62, 65.91], "forme": [34.5, 27.16], "sinus": [34.44, 31.02], "ajout_couche": [48.69, 31.93], "couche2": [48.69, 33.64], "e1": [77.38, 26.36], "sauver": [89.94, 8.98]};
+        function frame(n) { for (var i = 0; i < 6; i++) $('fx3-f' + i).classList.toggle('on', i === n); }
+        function move(p) { cur.style.left = p[0] + '%'; cur.style.top = p[1] + '%'; }
+        function click(p) { ck.style.left = p[0] + '%'; ck.style.top = p[1] + '%'; ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); }
+        function zoom(z) { cam.style.transform = z ? 'scale(1.9)' : 'scale(1)'; }
+        function say(t) { cap.innerHTML = t; }
+        function reset() { frame(0); move([60, 60]); say('<em>SHAPE</em> column'); }
+        var steps = [
+          [700, function () { move(P.forme); }],
+          [900, function () { click(P.forme); frame(1); }],
+          [700, function () { move(P.sinus); }],
+          [900, function () { click(P.sinus); frame(2); say('<em>Sine</em>: a wave instead of a flash'); }],
+          [500, function () { frame(3); }],
+          [500, function () { frame(4); }],
+          [500, function () { frame(5); }],
+          [500, function () { frame(2); }],
+          [500, function () { frame(3); }],
+          [500, function () { frame(4); }],
+          [500, function () { frame(5); }],
+          [1500, function () { reset(); }],
+          [900, null]
+        ];
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(5); move(P.sinus); say('<em>Sine</em>: a wave instead of a flash'); return; }
+        var i = 0, timer = null, running = false;
+        function tick() { var s = steps[i]; if (s[1]) s[1](); i = (i + 1) % steps.length; timer = setTimeout(tick, steps[i][0]); }
+        function start() { if (running) return; running = true; reset(); i = 0; timer = setTimeout(tick, steps[0][0]); }
+        function stop() { running = false; clearTimeout(timer); }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(box);
+        } else start();
+      })();
+      </script>
         <div class="step" id="etape-5"><div class="step-num">5</div><div class="step-body"><h3>Apilar capas</h3><p><strong>＋ Añadir una capa</strong> para animar otro canal a la vez: por ejemplo la intensidad en ola <em>y</em> un color que gira, o un círculo de cabezas <em>y</em> un dimmer que respira.</p></div></div>
+      <!-- Demo: stack layers -->
+      <div class="loom" id="demo-fx4" aria-label="Demo: add a second layer">
+        <div class="loom-bar"><i></i>MyStrow</div>
+        <div class="loom-box" id="fx4" style="aspect-ratio: 1600 / 880;">
+          <div class="lm-cam" id="fx4-cam"><img id="fx4-f0" src="img-blog/effet-couche-en-0.webp" alt="" loading="lazy" decoding="async" class="on"><img id="fx4-f1" src="img-blog/effet-couche-en-1.webp" alt="" loading="lazy" decoding="async">
+            <div class="lm-click" id="fx4-ck"></div>
+            <svg class="lm-cur" id="fx4-cur" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="lm-cap" id="fx4-cap"></div>
+        </div>
+      </div>
+      <script>
+      (function () {
+        var box = document.getElementById('fx4'); if (!box) return;
+        var $ = function (id) { return document.getElementById(id); };
+        var cam = $('fx4-cam'), cur = $('fx4-cur'), ck = $('fx4-ck'), cap = $('fx4-cap');
+        var P = {"edition": [4.38, 2.05], "menu_effets": [10.62, 16.25], "carte": [9.62, 65.91], "forme": [34.5, 27.16], "sinus": [34.44, 31.02], "ajout_couche": [48.69, 31.93], "couche2": [48.69, 33.64], "e1": [77.38, 26.36], "sauver": [89.94, 8.98]};
+        function frame(n) { for (var i = 0; i < 2; i++) $('fx4-f' + i).classList.toggle('on', i === n); }
+        function move(p) { cur.style.left = p[0] + '%'; cur.style.top = p[1] + '%'; }
+        function click(p) { ck.style.left = p[0] + '%'; ck.style.top = p[1] + '%'; ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); }
+        function zoom(z) { cam.style.transform = z ? 'scale(1.9)' : 'scale(1)'; }
+        function say(t) { cap.innerHTML = t; }
+        function reset() { frame(0); move([60, 60]); say('<em>＋ Add a layer</em>'); }
+        var steps = [
+          [700, function () { move(P.ajout_couche); }],
+          [900, function () { click(P.ajout_couche); frame(1); }],
+          [600, function () { move(P.couche2); say('A 2nd layer: the <em>dimmer</em>'); }],
+          [3000, function () { reset(); }],
+          [900, null]
+        ];
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(1); move(P.couche2); say('A 2nd layer: the <em>dimmer</em>'); return; }
+        var i = 0, timer = null, running = false;
+        function tick() { var s = steps[i]; if (s[1]) s[1](); i = (i + 1) % steps.length; timer = setTimeout(tick, steps[i][0]); }
+        function start() { if (running) return; running = true; reset(); i = 0; timer = setTimeout(tick, steps[0][0]); }
+        function stop() { running = false; clearTimeout(timer); }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(box);
+        } else start();
+      })();
+      </script>
         <div class="step" id="etape-6"><div class="step-num">6</div><div class="step-body"><h3>Elegir la reproducción</h3><p>En <strong>REPRODUCCIÓN</strong>: <strong>🔁 En bucle</strong> (lo habitual) o <strong>1× Una vez</strong> (una sola pasada, útil para un disparo o un golpe de flash).</p></div></div>
         <div class="step" id="etape-7"><div class="step-num">7</div><div class="step-body"><h3>Asignar y guardar</h3><p>En <strong>ASIGNAR</strong>, haz clic en un botón <strong>E1 a E8</strong>: el efecto va a ese botón de efecto de la ventana principal. Termina con <strong>Guardar el efecto</strong>. Pasa a <strong>MIS EFECTOS</strong>.</p></div></div>
+      <!-- Demo: assign and save -->
+      <div class="loom" id="demo-fx2" aria-label="Demo: assign the effect to button E1, then save">
+        <div class="loom-bar"><i></i>MyStrow</div>
+        <div class="loom-box" id="fx2" style="aspect-ratio: 1600 / 880;">
+          <div class="lm-cam" id="fx2-cam"><img id="fx2-f0" src="img-blog/effet-assigner-en-0.webp" alt="" loading="lazy" decoding="async" class="on"><img id="fx2-f1" src="img-blog/effet-assigner-en-1.webp" alt="" loading="lazy" decoding="async">
+            <div class="lm-click" id="fx2-ck"></div>
+            <svg class="lm-cur" id="fx2-cur" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="lm-cap" id="fx2-cap"></div>
+        </div>
+      </div>
+      <script>
+      (function () {
+        var box = document.getElementById('fx2'); if (!box) return;
+        var $ = function (id) { return document.getElementById(id); };
+        var cam = $('fx2-cam'), cur = $('fx2-cur'), ck = $('fx2-ck'), cap = $('fx2-cap');
+        var P = {"edition": [4.38, 2.05], "menu_effets": [10.62, 16.25], "carte": [9.62, 65.91], "forme": [34.5, 27.16], "sinus": [34.44, 31.02], "ajout_couche": [48.69, 31.93], "couche2": [48.69, 33.64], "e1": [77.38, 26.36], "sauver": [89.94, 8.98]};
+        function frame(n) { for (var i = 0; i < 2; i++) $('fx2-f' + i).classList.toggle('on', i === n); }
+        function move(p) { cur.style.left = p[0] + '%'; cur.style.top = p[1] + '%'; }
+        function click(p) { ck.style.left = p[0] + '%'; ck.style.top = p[1] + '%'; ck.classList.remove('go'); void ck.offsetWidth; ck.classList.add('go'); }
+        function zoom(z) { cam.style.transform = z ? 'scale(1.9)' : 'scale(1)'; }
+        function say(t) { cap.innerHTML = t; }
+        function reset() { frame(0); move([70, 60]); say('Assign to button <em>E1</em>'); }
+        var steps = [
+          [700, function () { move(P.e1); }],
+          [900, function () { click(P.e1); frame(1); }],
+          [1200, function () { move(P.sauver); say('Then <em>Save</em>'); }],
+          [900, function () { click(P.sauver); }],
+          [2800, function () { reset(); }],
+          [900, null]
+        ];
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(1); move(P.sauver); say('Then <em>Save</em>'); return; }
+        var i = 0, timer = null, running = false;
+        function tick() { var s = steps[i]; if (s[1]) s[1](); i = (i + 1) % steps.length; timer = setTimeout(tick, steps[i][0]); }
+        function start() { if (running) return; running = true; reset(); i = 0; timer = setTimeout(tick, steps[0][0]); }
+        function stop() { running = false; clearTimeout(timer); }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(box);
+        } else start();
+      })();
+      </script>
       </div>
     </div>
   </section>
