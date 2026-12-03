@@ -66,8 +66,8 @@
     "@type": "FAQPage",
     "mainEntity": [
       {"@type": "Question", "name": "O público tem de instalar uma aplicação?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O código QR abre uma simples página web no navegador do telemóvel (Safari, Chrome…). Basta uma ligação à Internet, em 4G ou Wi-Fi."}},
-      {"@type": "Question", "name": "Quantos telemóveis se podem ligar?", "acceptedAnswer": {"@type": "Answer", "text": "Até 50 telemóveis ao mesmo tempo com uma licença MyStrow ativa, e uma pré-visualização em 1 telemóvel durante o teste gratuito. Para um grande evento, o passe de evento sobe para 1000 telemóveis durante 24 horas."}},
-      {"@type": "Question", "name": "E se precisar de mais de 50 telemóveis?", "acceptedAnswer": {"@type": "Answer", "text": "Adquira um passe de evento: 500 telemóveis por 99 € IVA incl. ou 1000 telemóveis por 299 € IVA incl., durante 24 horas. Compra-se na janela MyStrow Light, nesta página ou na loja, fica associado à sua conta e as 24 horas começam quando iniciar a próxima sessão. Mais de 1000 telemóveis? Contacte-nos em nicolas@mystrow.fr."}},
+      {"@type": "Question", "name": "Quantos telemóveis se podem ligar?", "acceptedAnswer": {"@type": "Answer", "text": "Até 50 telemóveis ao mesmo tempo com uma licença MyStrow ativa, e uma pré-visualização em 1 telemóvel durante o teste gratuito. Para um grande evento, o passe de evento sobe para 10 000 telemóveis durante 24 horas."}},
+      {"@type": "Question", "name": "E se precisar de mais de 50 telemóveis?", "acceptedAnswer": {"@type": "Answer", "text": "Adquira um passe de evento: 500 telemóveis por 99 € IVA incl., 1000 por 299 €, 2500 por 499 €, 5000 por 799 € ou 10 000 por 1290 € IVA incl., durante 24 horas. Compra-se na janela MyStrow Light, nesta página ou na loja, fica associado à sua conta e as 24 horas começam quando iniciar a próxima sessão. Mais de 10 000 telemóveis? Contacte-nos em nicolas@mystrow.fr."}},
       {"@type": "Question", "name": "Qual é a diferença em relação às pulseiras LED?", "acceptedAnswer": {"@type": "Answer", "text": "Não há nada para comprar, distribuir nem recolher: cada convidado usa o seu próprio telemóvel. A luz segue os seus projetores em direto, controlada a partir do MyStrow como qualquer outro grupo de luzes."}},
       {"@type": "Question", "name": "É preciso uma interface DMX para o MyStrow Light?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Os telemóveis não passam pelo DMX: o MyStrow envia-lhes a cor diretamente pela Internet. A fixture MyStrow Light não ocupa nenhum endereço DMX. Pode fazer um espetáculo apenas com os telemóveis do público, ou misturá-los com os seus projetores reais."}},
       {"@type": "Question", "name": "Funciona no iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, no iPhone como no Android. No iPhone, a barra do navegador continua visível no topo do ecrã: a Apple não permite que uma página web a esconda (o ecrã inteiro está reservado aos vídeos). A cor preenche o resto do ecrã e tinge também essa barra."}},
@@ -240,19 +240,31 @@
     table.cmp tbody td { color: var(--muted); vertical-align: top; }
     table.cmp tbody td strong { color: var(--text); }
     table.cmp tr:last-child td { border-bottom: none; }
-    .pass-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
-    .pass-card { position: relative; background: rgba(226,206,22,0.05); border: 1px solid var(--accent-border); border-radius: 12px; padding: 26px 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-    .pass-card.top { border-color: var(--accent); background: rgba(226,206,22,0.10); }
-    .pass-badge { position: absolute; top: -11px; left: 20px; background: var(--accent); color: #0c0b00; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; }
-    .pass-n { font-family: 'Bebas Neue', sans-serif; font-size: 52px; line-height: 0.9; color: var(--accent); }
-    .pass-n span { font-family: 'Inter', sans-serif; font-size: 14px; color: var(--muted); margin-left: 6px; letter-spacing: 0; }
-    .pass-price { font-size: 28px; font-weight: 800; }
-    .pass-price small { font-size: 13px; color: var(--muted); font-weight: 500; }
-    .pass-card ul { list-style: none; padding: 0; margin: 4px 0 8px; }
-    .pass-card li { font-size: 14px; color: var(--muted); padding: 3px 0; }
-    .pass-card li::before { content: "✓ "; color: var(--accent); font-weight: 800; }
-    .pass-card .btn-primary { margin-top: auto; text-align: center; }
-    @media (max-width: 640px) { .pass-grid { grid-template-columns: 1fr; } }
+    .jauge { margin-top: 28px; background: rgba(226,206,22,0.06); border: 1px solid var(--accent-border); border-radius: 14px; padding: 26px 24px; display: flex; flex-direction: column; gap: 16px; }
+    .jauge-q { font-size: 14px; color: var(--muted); font-weight: 600; }
+    .jauge-n { display: flex; align-items: baseline; gap: 8px; }
+    .jauge-n b { font-family: 'Bebas Neue', sans-serif; font-size: 68px; line-height: 0.9; color: var(--accent); font-weight: 400; font-variant-numeric: tabular-nums; }
+    .jauge-n span { color: var(--muted); font-size: 15px; }
+    .jauge input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 10px; border-radius: 999px; outline: none; cursor: pointer; margin: 6px 0;
+      background: linear-gradient(90deg, var(--accent) 0 var(--p, 50%), rgba(255,255,255,0.10) var(--p, 50%) 100%); }
+    .jauge input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); border: 4px solid #0c0b00; box-shadow: 0 0 0 2px var(--accent), 0 0 24px rgba(226,206,22,0.55); }
+    .jauge input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); border: 4px solid #0c0b00; box-shadow: 0 0 0 2px var(--accent), 0 0 24px rgba(226,206,22,0.55); }
+    .jauge input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px #fff; }
+    .jauge-res { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 20px; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 16px; }
+    .jauge-pass { font-size: 20px; font-weight: 800; }
+    .jauge-usage { font-size: 14px; color: var(--muted); margin-top: 2px; }
+    .jauge-prix { text-align: right; }
+    .jauge-prix b { display: block; font-size: 36px; font-weight: 800; line-height: 1; }
+    .jauge-prix small { font-size: 12.5px; color: var(--muted); }
+    .jauge .jauge-btn { align-self: stretch; text-align: center; font-size: 15px; padding: 13px 24px; }
+    .jauge-paliers { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 0; margin: 0; }
+    .jauge-paliers button { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10); border-radius: 10px; color: var(--text); padding: 9px 4px; cursor: pointer; font-family: inherit; display: flex; flex-direction: column; align-items: center; gap: 2px; transition: border-color .15s, background .15s; }
+    .jauge-paliers button:hover { border-color: var(--accent-border); }
+    .jauge-paliers button.on { border-color: var(--accent); background: rgba(226,206,22,0.14); }
+    .jauge-paliers b { font-size: 15px; white-space: nowrap; }
+    .jauge-paliers span { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .jauge-fine { font-size: 12.5px; color: var(--muted); margin: 0; }
+    @media (max-width: 640px) { .jauge { padding: 22px 16px; } .jauge-n b { font-size: 56px; } .jauge-paliers { gap: 5px; } .jauge-paliers b { font-size: 12.5px; } .jauge-paliers span { font-size: 11px; } .jauge-prix { text-align: left; } }
     .note-box { background: rgba(255,255,255,0.03); border-left: 3px solid var(--accent); border-radius: 8px; padding: 18px 22px; margin-top: 24px; }
     .note-box p { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0; }
     .note-box strong { color: var(--text); }
@@ -595,25 +607,25 @@
       <div class="section-tag">Grande evento</div>
       <h2>Mais de 50 telemóveis? O passe de evento</h2>
       <div class="prose">
-        <p>Um grande evento? Até <strong>1000 telemóveis ao mesmo tempo durante 24 horas</strong>, sem mudar de licença. Concerto, festival, grande casamento: escolha o passe adequado ao seu público, num pagamento único.</p>
+        <p>Um grande evento? Até <strong>10 000 telemóveis ao mesmo tempo durante 24 horas</strong>, sem mudar de licença. Deslize o cursor de acordo com o seu público: o passe adequado e o preço aparecem de imediato.</p>
         <p>Encomende-o aqui, na janela MyStrow Light do software ou na <a href="../shop#pass-light">loja</a>. Use <strong>o e-mail da sua conta MyStrow</strong>: o passe fica associado automaticamente. Compre-o com antecedência: as 24 horas só começam quando iniciar a sua próxima sessão.</p>
       </div>
-      <div class="pass-grid">
-        <div class="pass-card">
-          <div class="pass-n">500<span>telemóveis</span></div>
-          <div class="pass-price">99 € <small>IVA incl., pagamento único</small></div>
-          <ul><li>Até 500 telemóveis ao mesmo tempo</li><li>24 horas a partir do início da sessão</li><li>Sem subscrição, com fatura</li></ul>
-          <a class="btn-primary" href="https://buy.stripe.com/bJefZ90WxgbKeNq04k08g0h" target="_blank" rel="noopener" data-ga-event="light_pass_500">Encomendar o passe 500 →</a>
+      <div class="jauge" id="pass-jauge">
+        <label class="jauge-q" for="jauge-r">Quantos telemóveis tem o seu público?</label>
+        <div class="jauge-n"><b id="jauge-n">800</b><span>telemóveis</span></div>
+        <input type="range" id="jauge-r" min="0" max="1000" step="1" value="0" data-n="800">
+        <div class="jauge-res">
+          <div><div class="jauge-pass" id="jauge-pass">Passe 1000 telemóveis</div><div class="jauge-usage" id="jauge-usage">Grande casamento, sala de concertos</div></div>
+          <div class="jauge-prix"><b id="jauge-prix">299 €</b><small>IVA incl., pagamento único</small></div>
         </div>
-        <div class="pass-card top"><div class="pass-badge">Grande evento</div>
-          <div class="pass-n">1000<span>telemóveis</span></div>
-          <div class="pass-price">299 € <small>IVA incl., pagamento único</small></div>
-          <ul><li>Até 1000 telemóveis ao mesmo tempo</li><li>24 horas a partir do início da sessão</li><li>Sem subscrição, com fatura</li></ul>
-          <a class="btn-primary" href="https://buy.stripe.com/bJe28j9t34t27kY18o08g0i" target="_blank" rel="noopener" data-ga-event="light_pass_1000">Encomendar o passe 1000 →</a>
-        </div>
+        <a class="btn-primary jauge-btn" id="jauge-btn" href="https://buy.stripe.com/bJe28j9t34t27kY18o08g0i" target="_blank" rel="noopener" data-ga-event="light_pass_1000">Encomendar o passe 1000 →</a>
+        <ul class="jauge-paliers"><li><button type="button" data-n="500"><b>500</b><span>99 €</span></button></li><li><button type="button" data-n="1000" class="on"><b>1000</b><span>299 €</span></button></li><li><button type="button" data-n="2500"><b>2500</b><span>499 €</span></button></li><li><button type="button" data-n="5000"><b>5000</b><span>799 €</span></button></li><li><button type="button" data-n="10000"><b>10 000</b><span>1290 €</span></button></li></ul>
+        <p class="jauge-fine">Válido 24 horas a partir do início da sessão · Sem subscrição · Com fatura</p>
       </div>
+      <script>window.PASS_JAUGE = {"loc": "pt-PT", "unit": "telemóveis", "passe": "Passe {n} telemóveis", "order": "Encomendar o passe {n} →", "incl": "Incluído na sua licença", "inclU": "Até 50 telemóveis com uma licença MyStrow ativa: não precisa de passe.", "inclBtn": "Ver as licenças →", "inclHref": "shop", "plus": "Mais de 10 000 telemóveis", "plusU": "Escreva-nos: encontramos juntos uma solução para o seu evento.", "plusBtn": "Contactar →", "tiers": [[500, "99 €", "https://buy.stripe.com/bJefZ90WxgbKeNq04k08g0h", "Festa, casamento, gala"], [1000, "299 €", "https://buy.stripe.com/bJe28j9t34t27kY18o08g0i", "Grande casamento, sala de concertos"], [2500, "499 €", "https://buy.stripe.com/28E00b6gR9NmeNq6sI08g0l", "Concerto, sala de espetáculos"], [5000, "799 €", "https://buy.stripe.com/aFa14f5cN2kU0WA8AQ08g0m", "Festival, grande recinto"], [10000, "1290 €", "https://buy.stripe.com/dRmaEP8oZ2kUaxaeZe08g0n", "Grande festival, arena"]], "mail": "nicolas@mystrow.fr"};</script>
+      <script src="/pass-jauge.js?v=20261203" defer></script>
       <div class="note-box">
-        <p><strong>Precisa de mais de 1000 telemóveis?</strong> É possível: escreva-nos para <a href="mailto:nicolas@mystrow.fr" style="color:var(--accent);">nicolas@mystrow.fr</a> e encontraremos juntos uma solução adaptada ao seu evento, para evitar qualquer sobrecarga da rede.</p>
+        <p><strong>Precisa de mais de 10 000 telemóveis?</strong> É possível: escreva-nos para <a href="mailto:nicolas@mystrow.fr" style="color:var(--accent);">nicolas@mystrow.fr</a> e encontraremos juntos uma solução adaptada ao seu evento, para evitar qualquer sobrecarga da rede.</p>
       </div>
     </div>
   </section>
@@ -643,7 +655,7 @@
         <h3>Quantos telemóveis se podem ligar?</h3>
         <p>Até 50 ao mesmo tempo com uma licença ativa; durante o teste, uma pré-visualização em 1 telemóvel. Acima disso, o telemóvel seguinte é avisado de que o espetáculo está completo.</p>
         <h3>E se precisar de mais de 50 telemóveis?</h3>
-        <p>Adquira um <a href="#pass-evenement">passe de evento</a>: 500 telemóveis por 99 € IVA incl. ou 1000 telemóveis por 299 € IVA incl., durante 24 horas a partir do início da sua próxima sessão. Mais de 1000? Contacte-nos em <a href="mailto:nicolas@mystrow.fr">nicolas@mystrow.fr</a>.</p>
+        <p>Adquira um <a href="#pass-evenement">passe de evento</a>: 500 telemóveis por 99 € IVA incl., 1000 por 299 €, 2500 por 499 €, 5000 por 799 € ou 10 000 por 1290 € IVA incl., durante 24 horas a partir do início da sua próxima sessão. Mais de 10 000? Contacte-nos em <a href="mailto:nicolas@mystrow.fr">nicolas@mystrow.fr</a>.</p>
         <h3>Qual é a diferença em relação às pulseiras LED?</h3>
         <p>Nada para comprar, distribuir nem recolher: cada convidado usa o seu próprio telemóvel, e a luz segue os seus projetores em direto.</p>
         <h3>É preciso uma interface DMX?</h3>

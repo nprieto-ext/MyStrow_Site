@@ -66,8 +66,8 @@
     "@type": "FAQPage",
     "mainEntity": [
       {"@type": "Question", "name": "Muss das Publikum eine App installieren?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Der QR-Code öffnet eine einfache Webseite im Browser des Handys (Safari, Chrome…). Es genügt eine Internetverbindung, per 4G oder WLAN."}},
-      {"@type": "Question", "name": "Wie viele Handys lassen sich verbinden?", "acceptedAnswer": {"@type": "Answer", "text": "Bis zu 50 Handys gleichzeitig mit einer aktiven MyStrow-Lizenz und eine Vorschau auf 1 Handy während der kostenlosen Testphase. Für ein großes Event erhöht der Event-Pass auf 1000 Handys für 24 Stunden."}},
-      {"@type": "Question", "name": "Was tun bei mehr als 50 Handys?", "acceptedAnswer": {"@type": "Answer", "text": "Nehmen Sie einen Event-Pass: 500 Handys für 99 € inkl. MwSt. oder 1000 Handys für 299 € inkl. MwSt., für 24 Stunden. Er wird im Fenster MyStrow Light, auf dieser Seite oder im Shop gekauft, mit Ihrem Konto verknüpft, und die 24 Stunden beginnen beim Start Ihrer nächsten Session. Mehr als 1000 Handys? Schreiben Sie an nicolas@mystrow.fr."}},
+      {"@type": "Question", "name": "Wie viele Handys lassen sich verbinden?", "acceptedAnswer": {"@type": "Answer", "text": "Bis zu 50 Handys gleichzeitig mit einer aktiven MyStrow-Lizenz und eine Vorschau auf 1 Handy während der kostenlosen Testphase. Für ein großes Event erhöht der Event-Pass auf 10.000 Handys für 24 Stunden."}},
+      {"@type": "Question", "name": "Was tun bei mehr als 50 Handys?", "acceptedAnswer": {"@type": "Answer", "text": "Nehmen Sie einen Event-Pass: 500 Handys für 99 € inkl. MwSt., 1.000 für 299 €, 2.500 für 499 €, 5.000 für 799 € oder 10.000 für 1.290 € inkl. MwSt., für 24 Stunden. Er wird im Fenster MyStrow Light, auf dieser Seite oder im Shop gekauft, mit Ihrem Konto verknüpft, und die 24 Stunden beginnen beim Start Ihrer nächsten Session. Mehr als 10.000 Handys? Schreiben Sie an nicolas@mystrow.fr."}},
       {"@type": "Question", "name": "Was ist der Unterschied zu LED-Armbändern?", "acceptedAnswer": {"@type": "Answer", "text": "Es gibt nichts zu kaufen, zu verteilen oder einzusammeln: Jeder Gast nutzt sein eigenes Handy. Das Licht folgt Ihren Scheinwerfern live, gesteuert von MyStrow wie jede andere Lichtgruppe."}},
       {"@type": "Question", "name": "Braucht man für MyStrow Light ein DMX-Interface?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die Handys laufen nicht über DMX: MyStrow schickt ihnen die Farbe direkt über das Internet. Die Fixture MyStrow Light belegt keine DMX-Adresse. Sie können eine Show nur mit den Handys des Publikums machen oder sie mit Ihren echten Scheinwerfern mischen."}},
       {"@type": "Question", "name": "Funktioniert das auf dem iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, auf dem iPhone wie auf Android. Auf dem iPhone bleibt die Browserleiste oben auf dem Bildschirm sichtbar: Apple erlaubt einer Webseite nicht, sie auszublenden (Vollbild ist Videos vorbehalten). Die Farbe füllt den restlichen Bildschirm und färbt auch diese Leiste."}},
@@ -240,19 +240,31 @@
     table.cmp tbody td { color: var(--muted); vertical-align: top; }
     table.cmp tbody td strong { color: var(--text); }
     table.cmp tr:last-child td { border-bottom: none; }
-    .pass-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
-    .pass-card { position: relative; background: rgba(226,206,22,0.05); border: 1px solid var(--accent-border); border-radius: 12px; padding: 26px 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-    .pass-card.top { border-color: var(--accent); background: rgba(226,206,22,0.10); }
-    .pass-badge { position: absolute; top: -11px; left: 20px; background: var(--accent); color: #0c0b00; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; }
-    .pass-n { font-family: 'Bebas Neue', sans-serif; font-size: 52px; line-height: 0.9; color: var(--accent); }
-    .pass-n span { font-family: 'Inter', sans-serif; font-size: 14px; color: var(--muted); margin-left: 6px; letter-spacing: 0; }
-    .pass-price { font-size: 28px; font-weight: 800; }
-    .pass-price small { font-size: 13px; color: var(--muted); font-weight: 500; }
-    .pass-card ul { list-style: none; padding: 0; margin: 4px 0 8px; }
-    .pass-card li { font-size: 14px; color: var(--muted); padding: 3px 0; }
-    .pass-card li::before { content: "✓ "; color: var(--accent); font-weight: 800; }
-    .pass-card .btn-primary { margin-top: auto; text-align: center; }
-    @media (max-width: 640px) { .pass-grid { grid-template-columns: 1fr; } }
+    .jauge { margin-top: 28px; background: rgba(226,206,22,0.06); border: 1px solid var(--accent-border); border-radius: 14px; padding: 26px 24px; display: flex; flex-direction: column; gap: 16px; }
+    .jauge-q { font-size: 14px; color: var(--muted); font-weight: 600; }
+    .jauge-n { display: flex; align-items: baseline; gap: 8px; }
+    .jauge-n b { font-family: 'Bebas Neue', sans-serif; font-size: 68px; line-height: 0.9; color: var(--accent); font-weight: 400; font-variant-numeric: tabular-nums; }
+    .jauge-n span { color: var(--muted); font-size: 15px; }
+    .jauge input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 10px; border-radius: 999px; outline: none; cursor: pointer; margin: 6px 0;
+      background: linear-gradient(90deg, var(--accent) 0 var(--p, 50%), rgba(255,255,255,0.10) var(--p, 50%) 100%); }
+    .jauge input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); border: 4px solid #0c0b00; box-shadow: 0 0 0 2px var(--accent), 0 0 24px rgba(226,206,22,0.55); }
+    .jauge input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); border: 4px solid #0c0b00; box-shadow: 0 0 0 2px var(--accent), 0 0 24px rgba(226,206,22,0.55); }
+    .jauge input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px #fff; }
+    .jauge-res { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 20px; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 16px; }
+    .jauge-pass { font-size: 20px; font-weight: 800; }
+    .jauge-usage { font-size: 14px; color: var(--muted); margin-top: 2px; }
+    .jauge-prix { text-align: right; }
+    .jauge-prix b { display: block; font-size: 36px; font-weight: 800; line-height: 1; }
+    .jauge-prix small { font-size: 12.5px; color: var(--muted); }
+    .jauge .jauge-btn { align-self: stretch; text-align: center; font-size: 15px; padding: 13px 24px; }
+    .jauge-paliers { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 0; margin: 0; }
+    .jauge-paliers button { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10); border-radius: 10px; color: var(--text); padding: 9px 4px; cursor: pointer; font-family: inherit; display: flex; flex-direction: column; align-items: center; gap: 2px; transition: border-color .15s, background .15s; }
+    .jauge-paliers button:hover { border-color: var(--accent-border); }
+    .jauge-paliers button.on { border-color: var(--accent); background: rgba(226,206,22,0.14); }
+    .jauge-paliers b { font-size: 15px; white-space: nowrap; }
+    .jauge-paliers span { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .jauge-fine { font-size: 12.5px; color: var(--muted); margin: 0; }
+    @media (max-width: 640px) { .jauge { padding: 22px 16px; } .jauge-n b { font-size: 56px; } .jauge-paliers { gap: 5px; } .jauge-paliers b { font-size: 12.5px; } .jauge-paliers span { font-size: 11px; } .jauge-prix { text-align: left; } }
     .note-box { background: rgba(255,255,255,0.03); border-left: 3px solid var(--accent); border-radius: 8px; padding: 18px 22px; margin-top: 24px; }
     .note-box p { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0; }
     .note-box strong { color: var(--text); }
@@ -595,25 +607,25 @@
       <div class="section-tag">Großes Event</div>
       <h2>Mehr als 50 Handys? Der Event-Pass</h2>
       <div class="prose">
-        <p>Ein großes Event? Bis zu <strong>1000 Handys gleichzeitig für 24 Stunden</strong>, ohne Lizenzwechsel. Konzert, Festival, große Hochzeit: Wählen Sie den passenden Pass für Ihr Publikum, als Einmalzahlung.</p>
+        <p>Ein großes Event? Bis zu <strong>10.000 Handys gleichzeitig für 24 Stunden</strong>, ohne Lizenzwechsel. Schieben Sie den Regler auf Ihre Publikumsgröße: Der passende Pass und sein Preis erscheinen sofort.</p>
         <p>Bestellen Sie ihn hier, im Fenster MyStrow Light der Software oder im <a href="../shop#pass-light">Shop</a>. Verwenden Sie <strong>die E-Mail-Adresse Ihres MyStrow-Kontos</strong>: Der Pass wird automatisch damit verknüpft. Kaufen Sie ihn im Voraus: Die 24 Stunden beginnen erst beim Start Ihrer nächsten Session.</p>
       </div>
-      <div class="pass-grid">
-        <div class="pass-card">
-          <div class="pass-n">500<span>Handys</span></div>
-          <div class="pass-price">99 € <small>inkl. MwSt., einmalig</small></div>
-          <ul><li>Bis zu 500 Handys gleichzeitig</li><li>24 Stunden ab dem Start der Session</li><li>Kein Abo, mit Rechnung</li></ul>
-          <a class="btn-primary" href="https://buy.stripe.com/bJefZ90WxgbKeNq04k08g0h" target="_blank" rel="noopener" data-ga-event="light_pass_500">Pass 500 bestellen →</a>
+      <div class="jauge" id="pass-jauge">
+        <label class="jauge-q" for="jauge-r">Wie viele Handys hat Ihr Publikum?</label>
+        <div class="jauge-n"><b id="jauge-n">800</b><span>Handys</span></div>
+        <input type="range" id="jauge-r" min="0" max="1000" step="1" value="0" data-n="800">
+        <div class="jauge-res">
+          <div><div class="jauge-pass" id="jauge-pass">Pass für 1.000 Handys</div><div class="jauge-usage" id="jauge-usage">Große Hochzeit, Konzertsaal</div></div>
+          <div class="jauge-prix"><b id="jauge-prix">299 €</b><small>inkl. MwSt., einmalig</small></div>
         </div>
-        <div class="pass-card top"><div class="pass-badge">Großes Event</div>
-          <div class="pass-n">1000<span>Handys</span></div>
-          <div class="pass-price">299 € <small>inkl. MwSt., einmalig</small></div>
-          <ul><li>Bis zu 1000 Handys gleichzeitig</li><li>24 Stunden ab dem Start der Session</li><li>Kein Abo, mit Rechnung</li></ul>
-          <a class="btn-primary" href="https://buy.stripe.com/bJe28j9t34t27kY18o08g0i" target="_blank" rel="noopener" data-ga-event="light_pass_1000">Pass 1000 bestellen →</a>
-        </div>
+        <a class="btn-primary jauge-btn" id="jauge-btn" href="https://buy.stripe.com/bJe28j9t34t27kY18o08g0i" target="_blank" rel="noopener" data-ga-event="light_pass_1000">Pass 1.000 bestellen →</a>
+        <ul class="jauge-paliers"><li><button type="button" data-n="500"><b>500</b><span>99 €</span></button></li><li><button type="button" data-n="1000" class="on"><b>1.000</b><span>299 €</span></button></li><li><button type="button" data-n="2500"><b>2.500</b><span>499 €</span></button></li><li><button type="button" data-n="5000"><b>5.000</b><span>799 €</span></button></li><li><button type="button" data-n="10000"><b>10.000</b><span>1.290 €</span></button></li></ul>
+        <p class="jauge-fine">Gültig 24 Stunden ab dem Start der Session · Kein Abo · Mit Rechnung</p>
       </div>
+      <script>window.PASS_JAUGE = {"loc": "de-DE", "unit": "Handys", "passe": "Pass für {n} Handys", "order": "Pass {n} bestellen →", "incl": "In Ihrer Lizenz enthalten", "inclU": "Bis zu 50 Handys mit einer aktiven MyStrow-Lizenz: kein Pass nötig.", "inclBtn": "Lizenzen ansehen →", "inclHref": "shop", "plus": "Mehr als 10.000 Handys", "plusU": "Schreiben Sie uns: Wir finden gemeinsam eine Lösung für Ihr Event.", "plusBtn": "Kontakt →", "tiers": [[500, "99 €", "https://buy.stripe.com/bJefZ90WxgbKeNq04k08g0h", "Party, Hochzeit, Gala"], [1000, "299 €", "https://buy.stripe.com/bJe28j9t34t27kY18o08g0i", "Große Hochzeit, Konzertsaal"], [2500, "499 €", "https://buy.stripe.com/28E00b6gR9NmeNq6sI08g0l", "Konzert, Veranstaltungssaal"], [5000, "799 €", "https://buy.stripe.com/aFa14f5cN2kU0WA8AQ08g0m", "Festival, große Halle"], [10000, "1.290 €", "https://buy.stripe.com/dRmaEP8oZ2kUaxaeZe08g0n", "Großes Festival, Arena"]], "mail": "nicolas@mystrow.fr"};</script>
+      <script src="/pass-jauge.js?v=20261203" defer></script>
       <div class="note-box">
-        <p><strong>Mehr als 1000 Handys nötig?</strong> Das ist möglich: Schreiben Sie uns an <a href="mailto:nicolas@mystrow.fr" style="color:var(--accent);">nicolas@mystrow.fr</a>, und wir finden gemeinsam eine Lösung für Ihr Event, damit das Netz nie überlastet wird.</p>
+        <p><strong>Mehr als 10.000 Handys nötig?</strong> Das ist möglich: Schreiben Sie uns an <a href="mailto:nicolas@mystrow.fr" style="color:var(--accent);">nicolas@mystrow.fr</a>, und wir finden gemeinsam eine Lösung für Ihr Event, damit das Netz nie überlastet wird.</p>
       </div>
     </div>
   </section>
@@ -643,7 +655,7 @@
         <h3>Wie viele Handys lassen sich verbinden?</h3>
         <p>Bis zu 50 gleichzeitig mit einer aktiven Lizenz; während der Testphase eine Vorschau auf 1 Handy. Darüber hinaus erfährt das nächste Handy, dass die Show voll ist.</p>
         <h3>Was tun bei mehr als 50 Handys?</h3>
-        <p>Nehmen Sie einen <a href="#pass-evenement">Event-Pass</a>: 500 Handys für 99 € inkl. MwSt. oder 1000 Handys für 299 € inkl. MwSt., für 24 Stunden ab dem Start Ihrer nächsten Session. Mehr als 1000? Schreiben Sie an <a href="mailto:nicolas@mystrow.fr">nicolas@mystrow.fr</a>.</p>
+        <p>Nehmen Sie einen <a href="#pass-evenement">Event-Pass</a>: 500 Handys für 99 € inkl. MwSt., 1.000 für 299 €, 2.500 für 499 €, 5.000 für 799 € oder 10.000 für 1.290 € inkl. MwSt., für 24 Stunden ab dem Start Ihrer nächsten Session. Mehr als 10.000? Schreiben Sie an <a href="mailto:nicolas@mystrow.fr">nicolas@mystrow.fr</a>.</p>
         <h3>Was ist der Unterschied zu LED-Armbändern?</h3>
         <p>Nichts zu kaufen, zu verteilen oder einzusammeln: Jeder Gast nutzt sein eigenes Handy, und das Licht folgt Ihren Scheinwerfern live.</p>
         <h3>Braucht man ein DMX-Interface?</h3>
