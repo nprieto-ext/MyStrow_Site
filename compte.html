@@ -306,7 +306,7 @@
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-4G9MXM0ENS"></script>
   <script src="/cookie-consent.js?v=4" defer></script>
-<link rel="stylesheet" href="mobile-nav.css?v=7">
+<link rel="stylesheet" href="mobile-nav.css?v=8">
 </head>
 <body>
 
@@ -401,6 +401,30 @@
       <p class="oauth-note">Connectez-vous à MyStrow avec Google ou Apple. Si votre compte Google ou Apple utilise la même adresse que votre achat, rien à faire : ça marche directement. Sinon, liez-le ici.</p>
       <div id="oauth-list"></div>
       <div class="login-error" id="oauth-msg"></div>
+    </div>
+
+    <!-- MOT DE PASSE (04/12/2026) -->
+    <div class="card" id="card-pwd">
+      <div class="card-title">Mot de passe</div>
+      <div id="pwd-closed">
+        <p class="oauth-note" style="margin-bottom:14px">Choisissez votre propre mot de passe pour MyStrow et cet espace.</p>
+        <button class="btn-full" style="width:auto;padding:11px 22px" onclick="pwdOpen(true)">Changer mon mot de passe</button>
+      </div>
+      <div id="pwd-form" style="display:none">
+        <div class="form-group"><label for="pwd-cur">Mot de passe actuel</label>
+          <input type="password" id="pwd-cur" autocomplete="current-password"></div>
+        <div class="form-group"><label for="pwd-new">Nouveau mot de passe <span class="opt">(8 caractères minimum)</span></label>
+          <input type="password" id="pwd-new" autocomplete="new-password" minlength="8"></div>
+        <div class="form-group"><label for="pwd-new2">Confirmez le nouveau mot de passe</label>
+          <input type="password" id="pwd-new2" autocomplete="new-password" onkeydown="if(event.key==='Enter')changePassword()"></div>
+        <p class="oauth-note" style="margin-bottom:14px">Vos ordinateurs vous redemanderont de vous connecter une fois, avec le nouveau mot de passe.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn-full" id="btn-pwd" style="width:auto;padding:11px 22px" onclick="changePassword()">Enregistrer</button>
+          <button class="btn-logout" style="display:inline-block;padding:11px 22px;font-size:14px" onclick="pwdOpen(false)">Annuler</button>
+        </div>
+      </div>
+      <div class="login-error" id="pwd-err"></div>
+      <div class="reset-ok" id="pwd-ok" style="text-align:left"></div>
     </div>
 
     <!-- FACTURES -->
@@ -850,6 +874,78 @@ async function sendReset() {
   }
 }
 
+// ── Changer son mot de passe (04/12/2026) ────────────────────────────────────
+// 1) reconnexion avec le mot de passe ACTUEL → jeton tout frais (preuve exigée
+//    par la fonction : authentification de moins de 5 min) ;
+// 2) `change_password` change le mot de passe ET efface la copie en clair que
+//    « Mot de passe oublié » renvoyait (il en régénérera une neuve au besoin) ;
+// 3) le changement révoque les sessions : on se reconnecte tout de suite avec le
+//    nouveau mot de passe pour que cette page reste ouverte.
+const CHANGE_PWD_URL =
+  'https://us-central1-mystrow-907be.cloudfunctions.net/change_password';
+
+function pwdOpen(ouvrir) {
+  document.getElementById('pwd-closed').style.display = ouvrir ? 'none' : 'block';
+  document.getElementById('pwd-form').style.display = ouvrir ? 'block' : 'none';
+  document.getElementById('pwd-err').style.display = 'none';
+  if (ouvrir) { document.getElementById('pwd-ok').style.display = 'none'; document.getElementById('pwd-cur').focus(); }
+  else ['pwd-cur','pwd-new','pwd-new2'].forEach(id => document.getElementById(id).value = '');
+}
+
+async function _fbSignIn(email, password) {
+  const res = await fetch(
+    `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FB_API_KEY}`,
+    { method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ email, password, returnSecureToken: true }) });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error?.message || 'Erreur');
+  return data;
+}
+
+async function changePassword() {
+  const cur = document.getElementById('pwd-cur').value;
+  const n1  = document.getElementById('pwd-new').value;
+  const n2  = document.getElementById('pwd-new2').value;
+  const err = document.getElementById('pwd-err');
+  const ok  = document.getElementById('pwd-ok');
+  const btn = document.getElementById('btn-pwd');
+  const email = localStorage.getItem('ms_email') || '';
+  const fail = (m) => { err.textContent = m; err.style.display = 'block'; btn.disabled = false; btn.textContent = 'Enregistrer'; };
+  err.style.display = 'none'; ok.style.display = 'none';
+  if (!cur || !n1) return fail('Remplissez les trois champs.');
+  if (n1.length < 8) return fail('Le nouveau mot de passe doit faire au moins 8 caractères.');
+  if (n1 !== n2) return fail('Les deux nouveaux mots de passe ne sont pas identiques.');
+  if (n1 === cur) return fail("Le nouveau mot de passe est identique à l'actuel.");
+  btn.disabled = true; btn.textContent = 'Enregistrement…';
+  let frais;
+  try { frais = await _fbSignIn(email, cur); }
+  catch (e) {
+    const c = e.message || '';
+    return fail(/INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD/.test(c)
+      ? 'Mot de passe actuel incorrect.'
+      : c === 'TOO_MANY_ATTEMPTS_TRY_LATER' ? 'Trop de tentatives. Réessayez dans quelques minutes.'
+      : `Vérification impossible (${c}).`);
+  }
+  try {
+    const res = await fetch(CHANGE_PWD_URL, { method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + frais.idToken },
+      body: JSON.stringify({ password: n1 }) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) throw new Error(data.error || `Erreur ${res.status}`);
+  } catch (e) {
+    return fail((e.message || 'Changement impossible.') + ' Si le problème persiste, écrivez à nicolas@mystrow.fr.');
+  }
+  try {   // sessions révoquées par le changement : nouvelle session tout de suite
+    const d = await _fbSignIn(email, n1);
+    saveSession(d.idToken, d.localId, d.email, d.expiresIn);
+    _idToken = d.idToken;
+  } catch (e) { /* la page redemandera la connexion au prochain appel */ }
+  pwdOpen(false);
+  btn.disabled = false; btn.textContent = 'Enregistrer';
+  ok.textContent = 'Mot de passe changé ✓ Utilisez-le désormais dans MyStrow.';
+  ok.style.display = 'block';
+}
+
 // ── Logout ───────────────────────────────────────────────────────────────────
 function logout() {
   clearSession();
@@ -1195,7 +1291,7 @@ function handleNewsletter(e) {
 }
 </script>
 <script src="nav.js?v=14" defer></script>
-<script src="mobile-nav.js?v=13"></script>
+<script src="mobile-nav.js?v=14"></script>
 <script src="/lang-suggest.js" defer></script>
 </body>
 </html>
