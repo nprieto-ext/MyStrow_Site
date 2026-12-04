@@ -72,10 +72,13 @@
       var sous = megaItems.map(function (a) {
         var ic = a.querySelector('.mega-icon');
         var ti = a.querySelector('.mega-title');
+        var de = a.querySelector('.mega-desc');
         var titre = (ti ? ti.textContent : a.textContent).trim();
         return '<a href="' + a.getAttribute('href') + '" class="nb-sub-link">' +
           (ic ? '<span class="nb-sub-ic">' + ic.textContent.trim() + '</span>' : '') +
-          '<span>' + titre + '</span></a>';
+          '<span class="nb-sub-txt"><span class="nb-sub-t">' + titre + '</span>' +
+          (de ? '<span class="nb-sub-d">' + de.textContent.trim() + '</span>' : '') +
+          '</span></a>';
       }).join('');
       foncHtml = '<button type="button" class="nb-link nb-acc-btn" aria-expanded="false">' + lienFonc.text + '</button>' +
                  '<div class="nb-sub" hidden>' + sous + '</div>';
@@ -195,7 +198,10 @@
             '</svg>' +
           '</button>' +
         '</div>' +
-        '<nav class="nb-links">' + foncHtml + linksHtml + '</nav>' +
+        // <div role="navigation"> et non <nav> : les pages stylent `nav` (en-tête,
+        // height: 68px) et ce style figeait la liste, qui débordait alors sur
+        // les langues et les réseaux dès que l'accordéon s'ouvrait.
+        '<div class="nb-links" role="navigation">' + foncHtml + linksHtml + '</div>' +
         // 04/12/2026 : réseaux réduits à une ligne d'icônes, sans titre (le
         // nom reste en aria-label), comme dans l'en-tête du site bureau.
         '<div class="nb-extra">' + langHtml + socialsHtml + '</div>' +
