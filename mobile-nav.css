@@ -280,3 +280,8 @@
 .nb-sub-link { display: flex; align-items: center; gap: 8px; padding: 11px 10px; border-radius: 10px; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.07); color: #e9e5dc !important; text-decoration: none !important; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; line-height: 1.15; text-align: left; }
 .nb-sub-link:active, .nb-sub-link:hover { border-color: rgba(226,206,22,0.35); color: #E2CE16 !important; }
 .nb-sub-ic { font-size: 17px; flex-shrink: 0; }
+
+/* ── Réseaux : une ligne d'icônes (04/12/2026) ── */
+.nb-socials--icones { flex-wrap: nowrap; gap: 10px; }
+.nb-socials--icones .nb-social { width: 46px; height: 46px; padding: 0; justify-content: center; border-radius: 12px; }
+.nb-socials--icones .nb-social span { display: none; }
