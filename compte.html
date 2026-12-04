@@ -387,6 +387,17 @@
         <span class="row-label">Expiration</span>
         <span class="row-value" id="lic-expiry">-</span>
       </div>
+      <!-- Passerelles de formule (04/12/2026) : 1 an → à vie 199 € ; 1-2 mois → annuel -->
+      <div class="upgrade-hint" id="offre-vie" style="margin:16px 0 0">
+        ⭐ <strong>Offre réservée aux licences 1 an</strong> : passez à la <strong>licence à vie pour seulement 199 €</strong>.
+        Payée une fois, sans abonnement, mises à jour incluses à vie.
+        <div style="margin-top:12px"><a class="btn-portal" id="offre-vie-btn" href="#" style="display:inline-block;text-decoration:none">Passer à vie pour 199 € →</a></div>
+      </div>
+      <div class="upgrade-hint" id="offre-annuel" style="margin:16px 0 0">
+        💡 Votre licence est livrée avec votre boîtier pour une courte durée. Passez à l'<strong>abonnement annuel</strong> :
+        votre licence continue sans coupure.
+        <div style="margin-top:12px"><a class="btn-portal" id="offre-annuel-btn" href="#" style="display:inline-block;text-decoration:none">Passer à l'année →</a></div>
+      </div>
     </div>
 
     <!-- MACHINES -->
@@ -1090,10 +1101,37 @@ function renderAccount(d) {
   const billingCard = document.getElementById('card-billing');
   if (hasStripe) {
     billingCard.style.display = 'block';
-    if (plan === 'monthly') {
+    if ((d.plan_type || plan) === 'monthly') {
       document.getElementById('upgrade-hint').style.display = 'block';
     }
   }
+  renderOffres(d);
+}
+
+// ── Passerelles de formule (04/12/2026) ──────────────────────────────────────
+// Même logique que _eligible_passage_vie (functions/main.py), qui revérifie au
+// paiement. client_reference_id = uid : c'est lui qui désigne le compte.
+const URL_PASSAGE_VIE = 'https://buy.stripe.com/9B65kvcFfe3C9t6eZe08g0o';
+const URL_ABO_ANNUEL  = 'https://buy.stripe.com/dRm4greNn0cM48MbN208g05';
+function lienPasserelle(base, campagne, d) {
+  const p = new URLSearchParams({
+    prefilled_email: d.email || localStorage.getItem('ms_email') || '',
+    client_reference_id: _uid,
+    utm_source: 'mystrow', utm_medium: 'compte', utm_campaign: campagne,
+  });
+  return `${base}?${p}`;
+}
+function renderOffres(d) {
+  const pt      = (d.plan_type || '').toLowerCase();
+  const boitier = !!d.boitier_serial;
+  const mois    = Number(d.boitier_months || 12);
+  const abo     = !!d.stripe_subscription_id;
+  const vie     = pt !== 'lifetime' && ((pt === 'annual' && abo) || (boitier && mois >= 12));
+  const annuel  = !vie && pt !== 'lifetime' && !abo && boitier && mois <= 3;
+  document.getElementById('offre-vie').style.display    = vie ? 'block' : 'none';
+  document.getElementById('offre-annuel').style.display = annuel ? 'block' : 'none';
+  if (vie)    document.getElementById('offre-vie-btn').href    = lienPasserelle(URL_PASSAGE_VIE, 'passage_vie', d);
+  if (annuel) document.getElementById('offre-annuel-btn').href = lienPasserelle(URL_ABO_ANNUEL, 'passage_annuel', d);
 }
 
 // ── Révoquer machine ─────────────────────────────────────────────────────────
