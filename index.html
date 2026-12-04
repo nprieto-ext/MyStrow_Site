@@ -1638,6 +1638,253 @@
   </div>
 </section>
 
+<!-- FAQ -->
+<section id="faq" class="section-bg" aria-labelledby="faq-title">
+  <div class="wrap">
+    <p class="section-tag" style="text-align:center">FAQ</p>
+    <h2 id="faq-title" style="text-align:center">Questions fréquentes</h2>
+    <p class="section-sub" style="text-align:center;margin:0 auto 52px">Tout ce que vous devez savoir avant de commencer.</p>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">Quel matériel me faut-il pour utiliser MyStrow ?<span class="faq-arrow" aria-hidden="true">+</span></div>
+        <div class="faq-a">Un PC Windows 10/11 ou macOS (Intel 11+, Apple Silicon 13+), une interface DMX et vos projecteurs DMX. Le plus simple : le Pack MyStrow, notre interface USB-DMX livrée avec la licence (disponible sur Amazon). Les nodes Art-Net et la plupart des interfaces USB/DMX du marché fonctionnent aussi. Le contrôleur AKAI APC mini mk2 est recommandé pour le live - un simulateur est intégré, il est totalement optionnel.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Comment brancher mon interface DMX (USB ou Art-Net) ?<span class="faq-arrow" aria-hidden="true">+</span></div>
+        <div class="faq-a">Avec notre interface USB-DMX (Pack MyStrow), il suffit de la brancher sur un port USB : MyStrow la reconnaît tout seul, sans driver ni réglage réseau. Avec un node Art-Net, reliez-le au PC par câble réseau : MyStrow le recherche sur le réseau et le détecte au démarrage. Tout se règle ensuite dans Connexions › Sortie DMX, où vous choisissez aussi l'univers de chaque sortie. La plupart des nodes Art-Net (Enttec ODE, LumenRadio…) et des interfaces USB-DMX du marché fonctionnent. <a href="configurer-node-usb-artnet-dmx-mystrow" style="color:var(--accent)">Guide pas à pas →</a></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Mon PC n'a pas de port RJ45, que faire ?<span class="faq-arrow" aria-hidden="true">+</span></div>
+        <div class="faq-a">Aucun souci : le Pack MyStrow se branche directement sur un port USB, sans carte réseau ni driver, et MyStrow le reconnaît tout seul. Et si vous préférez un node Ethernet, un simple adaptateur USB-RJ45, reconnu automatiquement par Windows et macOS, fait aussi l'affaire.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Comment l'IA analyse ma musique ?<span class="faq-arrow" aria-hidden="true">+</span></div>
+        <div class="faq-a">En mode IA Lumière, MyStrow analyse en temps réel le rythme, les fréquences et l'énergie de votre musique et génère automatiquement couleurs, intensités et transitions sur vos 6 groupes de projecteurs. Aucune programmation requise - branchez, lancez la lecture, les lumières s'adaptent.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Y a-t-il de la latence entre la musique et les lumières ?<span class="faq-arrow" aria-hidden="true">+</span></div>
+        <div class="faq-a">Non perceptible. MyStrow envoie les trames DMX à 25 fps via un timer dédié. La latence entre l'audio et les commandes DMX est inférieure à 5 ms grâce au moteur Qt Multimedia.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Quels formats audio et vidéo sont supportés ?<span class="faq-arrow" aria-hidden="true">+</span></div>
+        <div class="faq-a">Audio : MP3, WAV, FLAC, AAC, OGG. Vidéo : MP4, MOV, AVI, MKV - projetés en plein écran sur un second moniteur. Vous pouvez aussi insérer des pauses manuelles ou des tempos automatiques dans votre playlist.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">L'application tablette est-elle payante ?<span class="faq-arrow" aria-hidden="true">+</span></div>
+        <div class="faq-a">Le téléchargement est gratuit sur Google Play et l'App Store, et vous pouvez tout essayer : la sortie DMX fonctionne 10 minutes à chaque lancement. Pour l'utiliser sans limite : un achat unique de 49 € dans l'appli, ou une licence MyStrow (Pro, Lifetime ou Pack), qui débloque l'ordinateur <b>et</b> la tablette sans supplément. Attention, l'achat à 49 € ne débloque que la tablette, pas le logiciel sur ordinateur. <a href="application-tablette" style="color:var(--accent)">Tout savoir sur l'appli →</a></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Puis-je utiliser MyStrow sur le même ordinateur que Virtual DJ ?<span class="faq-arrow" aria-hidden="true">+</span></div>
+        <div class="faq-a">Oui. MyStrow et votre logiciel DJ (Virtual DJ, Rekordbox, Serato…) tournent en même temps sur le même ordinateur. MyStrow n'utilise pas votre contrôleur DJ : il récupère simplement le tempo, par l'horloge MIDI du logiciel DJ ou par le son, pour caler les lumières sur la musique. Vous pouvez en plus garder la tablette en télécommande. <a href="synchroniser-mystrow-logiciel-dj" style="color:var(--accent)">Voir le guide →</a></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Combien d'univers DMX peut piloter la tablette ?<span class="faq-arrow" aria-hidden="true">+</span></div>
+        <div class="faq-a">Seule, sans ordinateur, la tablette pilote 1 univers de 512 canaux, via notre interface USB-DMX ou un node Art-Net. Pour plusieurs univers (jusqu'à 4, soit 2 048 canaux), installez MyStrow sur votre ordinateur et utilisez la tablette comme télécommande : vous gardez le confort du tactile et toute la puissance du logiciel. <a href="controler-mystrow-tablette-telephone" style="color:var(--accent)">Piloter depuis la tablette →</a></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Le contrôleur AKAI APC mini est-il obligatoire ?<span class="faq-arrow" aria-hidden="true">+</span></div>
+        <div class="faq-a">Non. MyStrow se pilote entièrement au clavier (Espace pour play/pause, PageUp/PageDown pour naviguer) et à la souris. Un simulateur AKAI est intégré dans l'interface. Le contrôleur physique offre l'expérience live optimale mais reste optionnel.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Combien de projecteurs puis-je contrôler ?<span class="faq-arrow" aria-hidden="true">+</span></div>
+        <div class="faq-a">MyStrow organise vos projecteurs en 6 groupes (A à F) contrôlables indépendamment. Il prend en charge jusqu'à 4 univers DMX Art-Net, soit 2 048 canaux au total. Le patch est automatique (adresses 1, 11, 21…) et entièrement personnalisable.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Puis-je sauvegarder et réutiliser mes shows ?<span class="faq-arrow" aria-hidden="true">+</span></div>
+        <div class="faq-a">Oui. MyStrow sauvegarde vos shows dans un fichier .tui : playlist, séquences lumière, keyframes timeline et réglages de patch inclus. Transférez-le sur un autre poste et retrouvez exactement le même résultat.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">MyStrow fonctionne-t-il sur Mac et sur Windows ?<span class="faq-arrow" aria-hidden="true">+</span></div>
+        <div class="faq-a">Oui. MyStrow est disponible sur Windows 10/11 et macOS (Intel 11+, Apple Silicon 13+). Les deux versions reçoivent les mêmes mises à jour simultanément via le système de mise à jour automatique intégré.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">MyStrow fonctionne-t-il hors ligne ?<span class="faq-arrow" aria-hidden="true">+</span></div>
+        <div class="faq-a">Oui. MyStrow fonctionne entièrement en local - la communication DMX passe par le réseau local via Art-Net (UDP). Aucune connexion internet n'est requise en show. Une connexion est uniquement nécessaire pour l'activation initiale de la licence et les mises à jour automatiques.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section aria-labelledby="newsletter-title-fr" style="padding:80px 28px;text-align:center;background:var(--bg);">
+  <div class="wrap" style="max-width:580px">
+    <div style="display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;
+                background:var(--accent-dim);border:1px solid var(--accent-border);border-radius:14px;
+                font-size:24px;margin-bottom:22px;">✉</div>
+    <p class="section-tag">Newsletter</p>
+    <h2 id="newsletter-title-fr" style="font-size:clamp(26px,4vw,40px);margin-bottom:14px;line-height:1.2">
+      Restez dans la boucle
+    </h2>
+    <p style="color:var(--muted);font-size:16px;margin-bottom:40px;line-height:1.75;max-width:460px;margin-left:auto;margin-right:auto">
+      Nouveautés, astuces de régie et mises à jour MyStrow -<br>directement dans votre boîte mail. Pas de spam, désabonnement en un clic.
+    </p>
+
+    <form id="nl-form-fr" novalidate
+      style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:16px;max-width:500px;margin-left:auto;margin-right:auto;">
+      <input id="nl-email-fr" type="email" placeholder="votre@email.com" autocomplete="email" required
+        style="flex:1;min-width:220px;padding:14px 18px;background:#111;color:var(--text);
+               border:1px solid #2a2a2a;border-radius:10px;font-size:15px;outline:none;
+               font-family:inherit;transition:border-color 0.2s,box-shadow 0.2s;"
+        onfocus="this.style.borderColor='var(--accent)';this.style.boxShadow='0 0 0 3px var(--accent-dim)'"
+        onblur="this.style.borderColor='#2a2a2a';this.style.boxShadow='none'">
+      <button type="submit"
+        style="padding:14px 30px;background:var(--accent);color:#0c0b00;border:none;border-radius:10px;
+               font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;
+               transition:opacity 0.2s,transform 0.1s;letter-spacing:0.2px;"
+        onmouseover="this.style.opacity='0.88'" onmouseout="this.style.opacity='1'"
+        onmousedown="this.style.transform='scale(0.97)'" onmouseup="this.style.transform='scale(1)'">
+        S'abonner →
+      </button>
+    </form>
+
+    <p id="nl-msg-fr" style="min-height:24px;font-size:14px;font-weight:500;"></p>
+
+    <p style="color:#444;font-size:12px;margin-top:16px">
+      En vous abonnant, vous acceptez notre <a href="confidentialite" style="color:#555;text-decoration:underline;text-underline-offset:3px;">politique de confidentialité</a>.
+    </p>
+  </div>
+  <script>
+  (function(){
+    var form  = document.getElementById('nl-form-fr');
+    var msg   = document.getElementById('nl-msg-fr');
+    var input = document.getElementById('nl-email-fr');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var email = input.value.trim();
+      if(!email || !email.includes('@')){ msg.style.color='#ff5555'; msg.textContent='Adresse email invalide.'; return; }
+      var btn = form.querySelector('button');
+      btn.disabled = true; btn.textContent = '…';
+      msg.style.color = 'var(--muted)'; msg.textContent = '';
+      fetch('https://us-central1-mystrow-907be.cloudfunctions.net/subscribe_newsletter', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({email: email, lang: 'fr'})
+      })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(d.ok){
+          msg.style.color = 'var(--accent)';
+          msg.textContent = '✓  Abonnement confirmé - à bientôt !';
+          input.value = ''; btn.textContent = '✓ Inscrit';
+        } else {
+          msg.style.color = '#ff5555'; msg.textContent = d.error || 'Une erreur est survenue.';
+          btn.disabled = false; btn.textContent = 'S\'abonner →';
+        }
+      })
+      .catch(function(){ msg.style.color='#ff5555'; msg.textContent='Erreur réseau, réessayez.'; btn.disabled=false; btn.textContent='S\'abonner →'; });
+    });
+  })();
+  </script>
+</section>
+
+<!-- TUTORIELS -->
+<section id="tutoriels" aria-labelledby="tutoriels-title" style="padding:100px 0 80px;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="wrap">
+    <p class="section-tag" style="text-align:center">Tutoriels &amp; Guides</p>
+    <h2 id="tutoriels-title" style="text-align:center;margin-bottom:14px">Apprenez à maîtriser MyStrow</h2>
+    <p class="section-sub" style="text-align:center;margin:0 auto 56px">Vidéos et guides pas à pas - du premier patch au show entièrement automatisé.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:28px">
+
+      <!-- Carte 1 -->
+      <a href="tutoriel-debuter-mystrow" style="display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--border);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--text);transition:border-color 0.22s,transform 0.22s,box-shadow 0.22s;"
+         onmouseover="this.style.borderColor='rgba(226,206,22,0.45)';this.style.transform='translateY(-4px)';this.style.boxShadow='0 20px 50px rgba(0,0,0,0.5)'"
+         onmouseout="this.style.borderColor='';this.style.transform='';this.style.boxShadow=''">
+        <div style="position:relative;aspect-ratio:16/9;overflow:hidden;background:#0a0908">
+          <img src="https://img.youtube.com/vi/qo0ILuxyWXM/maxresdefault.jpg"
+               alt="Tutoriel débutant MyStrow" loading="lazy"
+               style="width:100%;height:100%;object-fit:cover;display:block">
+          <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(8,8,7,0.6) 100%)"></div>
+          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:rgba(226,206,22,0.9);display:flex;align-items:center;justify-content:center;font-size:18px">▶</div>
+        </div>
+        <div style="padding:24px 26px 28px;flex:1;display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1.5px;background:rgba(226,206,22,0.10);border:1px solid rgba(226,206,22,0.22);padding:2px 9px;border-radius:20px">Débutant · DMX</span>
+            <span style="font-size:12px;color:var(--muted)">Avr 2026</span>
+          </div>
+          <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:19px;line-height:1.2;margin-bottom:10px;letter-spacing:0.3px">Débuter avec MyStrow : Tutoriel Complet pour Débutants DMX</h3>
+          <p style="font-size:13px;color:var(--muted);line-height:1.7;flex:1">Patch, groupes de projecteurs, AKAI APC mini, couleurs en temps réel - tout pour réaliser votre premier show lumière en partant de zéro.</p>
+          <span style="display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:12px;font-weight:600;color:var(--accent);font-family:'Barlow Condensed',sans-serif;letter-spacing:0.5px;text-transform:uppercase">Lire le guide →</span>
+        </div>
+      </a>
+
+      <!-- Carte 2 -->
+      <a href="automatisation-lumieres-dmx-mystrow" style="display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--border);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--text);transition:border-color 0.22s,transform 0.22s,box-shadow 0.22s;"
+         onmouseover="this.style.borderColor='rgba(226,206,22,0.45)';this.style.transform='translateY(-4px)';this.style.boxShadow='0 20px 50px rgba(0,0,0,0.5)'"
+         onmouseout="this.style.borderColor='';this.style.transform='';this.style.boxShadow=''">
+        <div style="position:relative;aspect-ratio:16/9;overflow:hidden;background:#0a0908">
+          <img src="https://img.youtube.com/vi/2ko7SrMDM3s/maxresdefault.jpg"
+               alt="Automatisation lumières DMX Rec Lumière MyStrow" loading="lazy"
+               style="width:100%;height:100%;object-fit:cover;display:block">
+          <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(8,8,7,0.6) 100%)"></div>
+          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:rgba(226,206,22,0.9);display:flex;align-items:center;justify-content:center;font-size:18px">▶</div>
+        </div>
+        <div style="padding:24px 26px 28px;flex:1;display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1.5px;background:rgba(226,206,22,0.10);border:1px solid rgba(226,206,22,0.22);padding:2px 9px;border-radius:20px">Automatisation · Rec</span>
+            <span style="font-size:12px;color:var(--muted)">Avr 2026</span>
+          </div>
+          <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:19px;line-height:1.2;margin-bottom:10px;letter-spacing:0.3px">Automatiser ses Lumières DMX avec MyStrow - Rec Lumière &amp; Timeline</h3>
+          <p style="font-size:13px;color:var(--muted);line-height:1.7;flex:1">Enregistrez votre jeu live en mode Rec Lumière, éditez les clips sur la timeline et rejouez un show identique à chaque représentation.</p>
+          <span style="display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:12px;font-weight:600;color:var(--accent);font-family:'Barlow Condensed',sans-serif;letter-spacing:0.5px;text-transform:uppercase">Lire le guide →</span>
+        </div>
+      </a>
+
+      <!-- Carte 3 -->
+      <a href="creer-sequences-lumiere-mystrow" style="display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--border);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--text);transition:border-color 0.22s,transform 0.22s,box-shadow 0.22s;"
+         onmouseover="this.style.borderColor='rgba(226,206,22,0.45)';this.style.transform='translateY(-4px)';this.style.boxShadow='0 20px 50px rgba(0,0,0,0.5)'"
+         onmouseout="this.style.borderColor='';this.style.transform='';this.style.boxShadow=''">
+        <div style="position:relative;aspect-ratio:16/9;overflow:hidden;background:#0a0908">
+          <img src="https://img.youtube.com/vi/GJefcGGsKxI/maxresdefault.jpg"
+               alt="Créer et enregistrer ses séquences lumière MyStrow" loading="lazy"
+               style="width:100%;height:100%;object-fit:cover;display:block">
+          <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(8,8,7,0.6) 100%)"></div>
+          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:rgba(226,206,22,0.9);display:flex;align-items:center;justify-content:center;font-size:18px">▶</div>
+        </div>
+        <div style="padding:24px 26px 28px;flex:1;display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1.5px;background:rgba(226,206,22,0.10);border:1px solid rgba(226,206,22,0.22);padding:2px 9px;border-radius:20px">Séquences · Timeline</span>
+            <span style="font-size:12px;color:var(--muted)">Avr 2026</span>
+          </div>
+          <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:19px;line-height:1.2;margin-bottom:10px;letter-spacing:0.3px">Créer et Enregistrer ses Séquences Lumière avec MyStrow</h3>
+          <p style="font-size:13px;color:var(--muted);line-height:1.7;flex:1">Rec Lumière en direct ou programmation sur timeline - créez des shows lumière reproductibles à l'infini, synchronisés au millième de seconde avec votre musique.</p>
+          <span style="display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:12px;font-weight:600;color:var(--accent);font-family:'Barlow Condensed',sans-serif;letter-spacing:0.5px;text-transform:uppercase">Lire le guide →</span>
+        </div>
+      </a>
+
+      <!-- Carte 4 -->
+      <a href="https://youtu.be/cXyJaINXok8" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--border);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--text);transition:border-color 0.22s,transform 0.22s,box-shadow 0.22s;"
+         onmouseover="this.style.borderColor='rgba(226,206,22,0.45)';this.style.transform='translateY(-4px)';this.style.boxShadow='0 20px 50px rgba(0,0,0,0.5)'"
+         onmouseout="this.style.borderColor='';this.style.transform='';this.style.boxShadow=''">
+        <div style="position:relative;aspect-ratio:16/9;overflow:hidden;background:#0a0908">
+          <img src="https://img.youtube.com/vi/cXyJaINXok8/maxresdefault.jpg"
+               alt="Les bases du DMX en 5 minutes avec MyStrow" loading="lazy"
+               style="width:100%;height:100%;object-fit:cover;display:block">
+          <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(8,8,7,0.6) 100%)"></div>
+          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:rgba(226,206,22,0.9);display:flex;align-items:center;justify-content:center;font-size:18px">▶</div>
+        </div>
+        <div style="padding:24px 26px 28px;flex:1;display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1.5px;background:rgba(226,206,22,0.10);border:1px solid rgba(226,206,22,0.22);padding:2px 9px;border-radius:20px">DMX · Câblage</span>
+            <span style="font-size:12px;color:var(--muted)">Mai 2026</span>
+          </div>
+          <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:19px;line-height:1.2;margin-bottom:10px;letter-spacing:0.3px">Les Bases du DMX en 5 Minutes - Câbles, Univers &amp; Branchements</h3>
+          <p style="font-size:13px;color:var(--muted);line-height:1.7;flex:1">Tu débutes en DMX et tu comprends rien aux câbles ou aux univers ? Comment fonctionne une chaîne DMX, comment brancher tes projecteurs, comment patcher - en 5 minutes chrono.</p>
+          <span style="display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:12px;font-weight:600;color:var(--accent);font-family:'Barlow Condensed',sans-serif;letter-spacing:0.5px;text-transform:uppercase">Voir la vidéo →</span>
+        </div>
+      </a>
+
+    </div>
+
+    <div style="text-align:center;margin-top:44px">
+      <a href="blog" style="display:inline-flex;align-items:center;gap:8px;padding:11px 26px;border-radius:999px;border:1px solid var(--border);color:var(--text);font-size:13px;font-weight:600;text-decoration:none;transition:border-color 0.18s,color 0.18s"
+         onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'"
+         onmouseout="this.style.borderColor='';this.style.color=''">
+        Voir tous les tutoriels →
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- CTA FINAL -->
 <section id="telecharger" class="cta-final" aria-labelledby="cta-title">
   <div class="wrap">
