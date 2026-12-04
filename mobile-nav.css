@@ -246,7 +246,7 @@
   footer { padding-left: 16px !important; padding-right: 16px !important; }
   footer > div { flex-wrap: wrap; }
   .footer-links { gap: 14px 18px; }
-  .footer-nl { align-items: stretch; width: 100%; }
+  .footer-nl { align-items: stretch; width: 100%; margin-top: 22px; }   /* 04/12 : décollé des liens */
   .nl-form { width: 100%; }
   .nl-form input[type="email"] { width: 100%; min-width: 0; }
 }
