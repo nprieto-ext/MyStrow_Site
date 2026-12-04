@@ -89,6 +89,7 @@
       mega: [
         ["⚡", "DMX Lighting Software", "PC + DMX Node. Full control of your stage in real time.", "dmx-lighting-software.html"],
         ["📱", "Mobile app", "MyStrow on an Android tablet or iPad: control your fixtures at your fingertips.", "application-tablette.html"],
+        ["💡", "MyStrow Light", "The audience lights up the venue with their phones: one QR code and you're set.", "mystrow-light-telephones-public.html"],
         ["✨", "AI Lighting", "AI takes control of the whole stage or helps you program your shows.", "ai-lighting.html"],
         ["🎬", "Light Programming", "Visual timeline, keyframes, editable clips. Compose your shows in advance.", "light-programming.html"],
         ["🎵", "Audio & Video Player", "Playlist and projections managed from the same interface.", "audio-video-player.html"],
@@ -102,6 +103,7 @@
       mega: [
         ["⚡", "DMX-Beleuchtungssoftware", "PC + DMX-Node. Volle Kontrolle über Ihre Bühne in Echtzeit.", "dmx-lighting-software.html"],
         ["📱", "Mobile App", "MyStrow auf Android-Tablet oder iPad: Scheinwerfer per Fingertipp steuern.", "application-tablette.html"],
+        ["💡", "MyStrow Light", "Das Publikum erleuchtet den Saal mit dem Handy: ein QR-Code, und los geht's.", "mystrow-light-telephones-public.html"],
         ["✨", "KI-Beleuchtung", "KI übernimmt die Bühne oder hilft Ihnen, Shows zu programmieren.", "ai-lighting.html"],
         ["🎬", "Lichtprogrammierung", "Visuelle Timeline, Keyframes, editierbare Clips. Shows im Voraus komponieren.", "light-programming.html"],
         ["🎵", "Audio- & Video-Player", "Playlist und Projektionen aus einer einzigen Oberfläche verwaltet.", "audio-video-player.html"],
@@ -115,6 +117,7 @@
       mega: [
         ["⚡", "Software de iluminación DMX", "PC + Nodo DMX. Control total de tu escenario en tiempo real.", "dmx-lighting-software.html"],
         ["📱", "App móvil", "MyStrow en tablet Android o iPad: controla tus focos con la punta de los dedos.", "application-tablette.html"],
+        ["💡", "MyStrow Light", "El público ilumina la sala con su teléfono: un código QR y listo.", "mystrow-light-telephones-public.html"],
         ["✨", "Iluminación con IA", "La IA controla el escenario completo o te ayuda a programar tus shows.", "ai-lighting.html"],
         ["🎬", "Programación de luces", "Timeline visual, keyframes, clips editables. Compón tus shows con antelación.", "light-programming.html"],
         ["🎵", "Audio & Video Player", "Lista de reproducción y proyecciones gestionadas desde la misma interfaz.", "audio-video-player.html"],
@@ -128,6 +131,7 @@
       mega: [
         ["⚡", "Software de iluminação DMX", "Nó DMX. Controlo total do seu palco em tempo real.", "dmx-lighting-software.html"],
         ["📱", "App móvel", "MyStrow no tablet Android ou iPad: controle os seus projetores com a ponta dos dedos.", "application-tablette.html"],
+        ["💡", "MyStrow Light", "O público ilumina a sala com o telemóvel: um código QR e pronto.", "mystrow-light-telephones-public.html"],
         ["✨", "Iluminação com IA", "A IA controla todo o palco ou ajuda-o a programar os seus espetáculos.", "ai-lighting.html"],
         ["🎬", "Programação de luzes", "Timeline visual, keyframes, clips editáveis. Componha os seus espetáculos antecipadamente.", "light-programming.html"],
         ["🎵", "Leitor de Áudio & Vídeo", "Lista de reprodução e projeções geridas a partir da mesma interface.", "audio-video-player.html"],
@@ -143,6 +147,7 @@
       mega: [
         ["⚡", "Software luci DMX", "PC + nodo DMX. Controllo totale del palco in tempo reale.", "dmx-lighting-software.html"],
         ["📱", "App mobile", "MyStrow su tablet Android o iPad: controlla i tuoi proiettori con un dito.", "application-tablette.html"],
+        ["💡", "MyStrow Light", "Il pubblico illumina la sala con il telefono: un codice QR e si parte.", "mystrow-light-telephones-public.html"],
         ["✨", "Luci con IA", "L'IA prende il controllo del palco o ti aiuta a programmare i tuoi show.", "ai-lighting.html"],
         ["🎬", "Programmazione luci", "Timeline visiva, keyframe, clip modificabili. Componi i tuoi show in anticipo.", "light-programming.html"],
         ["🎵", "Player audio e video", "Playlist e proiezioni gestite dalla stessa interfaccia.", "audio-video-player.html"],

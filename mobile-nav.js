@@ -56,7 +56,30 @@
     // cinq langues (Fonctionnalites / Features / Funktionen / Funciones /
     // Funcionalidades). Les href, eux, se resument a deux formes.
     var EXCLUS = /(#fonctionnalites|#features)$/i;
-    links = links.filter(function (l) { return !EXCLUS.test(l.href); });
+    var lienFonc = null;
+    links = links.filter(function (l) {
+      if (EXCLUS.test(l.href)) { lienFonc = l; return false; }
+      return true;
+    });
+
+    // 04/12/2026 : « Fonctionnalités » revient sur mobile, mais en accordéon
+    // qui déplie les pages du méga-menu bureau (.nav-mega .mega-item, lues
+    // dans le DOM : une seule source de vérité), au lieu d'un simple lien
+    // vers l'ancre de l'accueil.
+    var foncHtml = '';
+    var megaItems = Array.from(nav.querySelectorAll('.nav-mega a'));
+    if (lienFonc && megaItems.length) {
+      var sous = megaItems.map(function (a) {
+        var ic = a.querySelector('.mega-icon');
+        var ti = a.querySelector('.mega-title');
+        var titre = (ti ? ti.textContent : a.textContent).trim();
+        return '<a href="' + a.getAttribute('href') + '" class="nb-sub-link">' +
+          (ic ? '<span class="nb-sub-ic">' + ic.textContent.trim() + '</span>' : '') +
+          '<span>' + titre + '</span></a>';
+      }).join('');
+      foncHtml = '<button type="button" class="nb-link nb-acc-btn" aria-expanded="false">' + lienFonc.text + '</button>' +
+                 '<div class="nb-sub" hidden>' + sous + '</div>';
+    }
 
     // ── Menu mobile : entree "Mon compte" ────────────────────────
     // Le lien de connexion vit dans .nav-right avec la classe .nav-desktop,
@@ -73,9 +96,9 @@
     if (!links.some(function (l) { return /compte/i.test(l.href); })) {
       links.push({
         href: (signin && signin.getAttribute('href')) || 'https://mystrow.fr/compte',
-        // Les autres libelles arrivent deja en capitales : innerText applique
-        // le text-transform de la nav bureau. On aligne donc le notre.
-        text: (LIB_COMPTE[lang2] || LIB_COMPTE.fr).toUpperCase()
+        // 04/12/2026 : casse normale, comme Shop / FAQ / Tutoriels (les
+        // capitales juraient à côté).
+        text: LIB_COMPTE[lang2] || LIB_COMPTE.fr
       });
     }
 
@@ -173,8 +196,10 @@
             '</svg>' +
           '</button>' +
         '</div>' +
-        '<nav class="nb-links">' + linksHtml + '</nav>' +
-        '<div class="nb-extra">' + langHtml + socialsHtml + '</div>' +
+        '<nav class="nb-links">' + foncHtml + linksHtml + '</nav>' +
+        // 04/12/2026 : bloc « Réseaux » retiré du menu mobile (place libérée
+        // pour Fonctionnalités) ; les réseaux restent dans le pied de page.
+        '<div class="nb-extra">' + langHtml + '</div>' +
       '</div>';
 
     document.body.appendChild(overlay);
@@ -196,9 +221,17 @@
     });
     overlay.querySelector('.nb-close').addEventListener('click', close);
     overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
-    overlay.querySelectorAll('.nb-link').forEach(function (a) {
+    overlay.querySelectorAll('a.nb-link, .nb-sub-link').forEach(function (a) {
       a.addEventListener('click', close);
     });
+    var acc = overlay.querySelector('.nb-acc-btn');
+    if (acc) {
+      acc.addEventListener('click', function () {
+        var sub = acc.nextElementSibling, ouvert = acc.getAttribute('aria-expanded') === 'true';
+        acc.setAttribute('aria-expanded', ouvert ? 'false' : 'true');
+        sub.hidden = ouvert;
+      });
+    }
   }
 
   if (document.readyState === 'loading') {
