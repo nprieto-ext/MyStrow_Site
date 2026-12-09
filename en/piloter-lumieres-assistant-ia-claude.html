@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Control your lights with Claude, the AI assistant - MyStrow guide | MyStrow</title>
+  <meta name="description" content="Tell Claude Desktop “turn the lights blue” or “send a fast effect”, and MyStrow does it. Also create your fixtures from the PDF manual. Installing the MyStrow extension, examples and troubleshooting.">
+  <meta name="keywords" content="Claude DMX lighting, AI lighting assistant, MyStrow MCP, AI light control, voice lighting control, Claude Desktop extension, create DMX fixture AI, fixture PDF manual">
+  <link rel="canonical" href="https://mystrow.fr/en/piloter-lumieres-assistant-ia-claude">
+
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="fr" href="https://mystrow.fr/piloter-lumieres-assistant-ia-claude">
+  <link rel="alternate" hreflang="en" href="https://mystrow.fr/en/piloter-lumieres-assistant-ia-claude">
+  <link rel="alternate" hreflang="de" href="https://mystrow.fr/de/piloter-lumieres-assistant-ia-claude">
+  <link rel="alternate" hreflang="es" href="https://mystrow.fr/es/piloter-lumieres-assistant-ia-claude">
+  <link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/piloter-lumieres-assistant-ia-claude">
+  <link rel="alternate" hreflang="it" href="https://mystrow.fr/it/piloter-lumieres-assistant-ia-claude">
+  <link rel="alternate" hreflang="x-default" href="https://mystrow.fr/piloter-lumieres-assistant-ia-claude">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mystrow.fr/en/piloter-lumieres-assistant-ia-claude">
+  <meta property="og:title" content="Control your lights with Claude, the AI assistant">
+  <meta property="og:description" content="“Turn on the lights”, “send a fast effect”, “create this moving head from the manual”: Claude Desktop controls MyStrow for you.">
+  <meta property="og:image" content="https://mystrow.fr/img-blog/claude-en.webp">
+  <meta property="og:site_name" content="MyStrow">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-10-28">
+  <meta property="article:author" content="MyStrow">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Control your lights with Claude, the AI assistant">
+  <meta name="twitter:description" content="“Turn on the lights”, “send a fast effect”, “create this moving head from the manual”: Claude Desktop controls MyStrow for you.">
+  <meta name="twitter:image" content="https://mystrow.fr/img-blog/claude-en.webp">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- JSON-LD BlogPosting -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Control your lights with Claude, the AI assistant",
+  "description": "Tell Claude Desktop “turn the lights blue” or “send a fast effect”, and MyStrow does it. Also create your fixtures from the PDF manual. Installing the MyStrow extension, examples and troubleshooting.",
+  "image": "https://mystrow.fr/img-blog/claude-en.webp",
+  "author": {
+    "@type": "Organization",
+    "name": "MyStrow",
+    "url": "https://mystrow.fr"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MyStrow",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://mystrow.fr/favicon.ico"
+    }
+  },
+  "datePublished": "2026-10-28",
+  "dateModified": "2026-10-28",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://mystrow.fr/en/piloter-lumieres-assistant-ia-claude"
+  },
+  "url": "https://mystrow.fr/en/piloter-lumieres-assistant-ia-claude",
+  "keywords": [
+    "Claude",
+    "AI assistant",
+    "MCP",
+    "Claude Desktop",
+    "DMX lighting",
+    "fixture",
+    "MyStrow"
+  ]
+}
+  </script>
+
+  <!-- FAQPage -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does it work with ChatGPT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not for now. The MyStrow extension works with Claude Desktop, on Windows and Mac. It talks to the MyStrow software open on the same computer, which Claude Desktop can do directly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can my lights be controlled from the Internet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The extension talks to MyStrow only on the computer itself (address 127.0.0.1). Nobody can control your fixtures from outside, and a web page open in your browser cannot send a lighting command either."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it during a gig?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "To change the mood, yes. But a request to the AI takes one to a few seconds to run: for a precise cue, on a kick drum hit or a singer's entrance, keep your memories on the AKAI, the tablet or the keyboard."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the fixture created by Claude shared with other users?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is added to your computer's library only. You can fine-tune it in MyStrow's fixture editor like any other."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Claude mess up my lights?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The extension only gives access to playback commands: colours, intensity, effects, memories, blackout, playback. It can neither delete a memory, nor change your patch, nor remove a fixture. And Claude Desktop asks for your permission before using each tool."
+      }
+    }
+  ]
+}
+  </script>
+
+  <!-- BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://mystrow.fr/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tutorials",
+      "item": "https://mystrow.fr/en/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Control your lights with Claude",
+      "item": "https://mystrow.fr/en/piloter-lumieres-assistant-ia-claude"
+    }
+  ]
+}
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #080807; --bg2: #0e0d09; --bg3: #141310;
+      --accent: #E2CE16; --accent-glow: rgba(226,206,22,0.16);
+      --accent-border: rgba(226,206,22,0.22);
+      --text: #f4f1e8; --muted: #7a7570;
+      --card: rgba(255,255,255,0.03); --border: rgba(226,206,22,0.14);
+      --green: #22c55e;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; overflow-x: hidden; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+    .wrap-narrow { max-width: 760px; margin: 0 auto; padding: 0 28px; }
+    header { position: sticky; top: 0; z-index: 100; background: rgba(6,6,5,0.88); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+    nav { display: flex; align-items: center; height: 68px; padding: 0 40px; max-width: 1280px; margin: 0 auto; gap: 32px; }
+    .nav-logo { display: flex; align-items: center; text-decoration: none; font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--text); letter-spacing: 1px; }
+    .nav-logo em { color: var(--accent); font-style: normal; }
+    .nav-links { display: flex; gap: 32px; align-items: center; flex: 1; justify-content: center; }
+    .nav-links a { color: rgba(255,255,255,0.75); font-size: 12px; font-weight: 600; text-decoration: none; letter-spacing: 0.8px; text-transform: uppercase; transition: color 0.18s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+    .btn-primary { background: var(--accent); color: #0c0b00; border: none; padding: 10px 24px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; text-decoration: none; transition: opacity 0.2s; display: inline-block; }
+    .btn-primary:hover { opacity: 0.86; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.2); padding: 10px 24px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; text-decoration: none; transition: border-color 0.2s, color 0.2s; display: inline-block; }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .section-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+    h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 6vw, 68px); line-height: 0.95; letter-spacing: 1px; margin-bottom: 24px; }
+    h1 em { font-style: normal; color: var(--accent); }
+    h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(26px, 4vw, 40px); margin-bottom: 16px; line-height: 1.05; }
+    h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 10px; color: var(--text); }
+    .hero-section { padding: 80px 0 60px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 7px; background: rgba(226,206,22,0.08); border: 1px solid rgba(226,206,22,0.2); border-radius: 999px; padding: 5px 14px; font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: 0.5px; margin-bottom: 20px; }
+    .hero-meta { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+    .hero-meta span { font-size: 12px; color: var(--muted); }
+    .hero-meta strong { color: var(--accent); }
+    .hero-sub { font-size: 17px; color: var(--muted); max-width: 640px; margin-bottom: 36px; line-height: 1.65; }
+    .section { padding: 72px 0; }
+    .section-bg { background: var(--bg2); padding: 72px 0; }
+    .prose { color: var(--muted); font-size: 15px; line-height: 1.85; }
+    .prose p { margin-bottom: 20px; }
+    .prose strong { color: var(--text); font-weight: 600; }
+    .prose a { color: var(--accent); text-decoration: none; }
+    .prose a:hover { text-decoration: underline; }
+    .breadcrumb { font-size: 12px; color: var(--muted); margin-bottom: 24px; }
+    .breadcrumb a { color: var(--muted); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb span { color: var(--accent); }
+    .feat-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; margin-top: 40px; }
+    .feat-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .feat-icon { font-size: 26px; margin-bottom: 10px; }
+    .step-list { display: flex; flex-direction: column; gap: 28px; margin-top: 36px; }
+    .step { display: flex; gap: 20px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 36px; height: 36px; background: var(--accent); color: #000; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .step-body h3 { margin-bottom: 6px; font-size: 17px; }
+    .step-body p { color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .check-list li { display: flex; gap: 10px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .check-list li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .highlight-box { background: rgba(226,206,22,0.05); border: 1px solid var(--accent-border); border-radius: 12px; padding: 28px 32px; margin-top: 32px; }
+    .highlight-box h3 { color: var(--accent); margin-bottom: 12px; font-size: 17px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .badge { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; padding: 4px 14px; font-size: 12px; color: var(--muted); }
+    .cta-block { text-align: center; padding: 80px 0; }
+    .cta-block h2 { margin-bottom: 16px; }
+    .cta-block p { color: var(--muted); margin-bottom: 32px; font-size: 16px; }
+    .related-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 32px; }
+    .related-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; text-decoration: none; transition: border-color 0.2s; display: block; }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card .rc-tag { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    .related-card h3 { font-size: 15px; color: var(--text); margin-bottom: 6px; }
+    .related-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .info-chip { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 6px 12px; font-size: 12px; color: var(--muted); }
+    .stat-row { display: flex; gap: 32px; margin: 40px 0; flex-wrap: wrap; }
+    .stat-block { flex: 1; min-width: 120px; text-align: center; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px 16px; }
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: var(--accent); line-height: 1; }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 6px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+    .callout { background: rgba(226,206,22,0.06); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; padding: 18px 22px; margin: 28px 0; }
+    .callout p { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0; }
+    .callout strong { color: var(--text); }
+    .lock-box { background: rgba(255,50,50,0.04); border: 1px solid rgba(255,80,80,0.18); border-radius: 12px; padding: 22px 26px; margin-top: 24px; }
+    .lock-box p { color: var(--muted); font-size: 14px; line-height: 1.65; margin: 0; }
+    .lock-box strong { color: #ff8080; }
+
+    /* Nav dropdown */
+    .nav-dropdown-wrap { position: relative; }
+    .nav-dropdown-wrap > a { display: flex; align-items: center; gap: 5px; }
+    .nav-dropdown-wrap > a .nav-chevron { font-size: 9px; opacity: 0.5; transition: transform 0.22s, opacity 0.22s; display: inline-block; }
+    .nav-dropdown-wrap:hover > a .nav-chevron { transform: rotate(180deg); opacity: 1; }
+    .nav-mega { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(-8px); width: 700px; padding: 10px; background: #0c0b08; border: 1px solid rgba(226,206,22,0.16); border-radius: 14px; display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 300; box-shadow: 0 24px 64px rgba(0,0,0,0.7); }
+    .nav-mega::before { content: ''; position: absolute; top: -16px; left: 0; right: 0; height: 16px; }
+    .nav-mega::after { content: ''; position: absolute; top: -5px; left: 50%; transform: translateX(-50%) rotate(45deg); width: 9px; height: 9px; background: #0c0b08; border-left: 1px solid rgba(226,206,22,0.16); border-top: 1px solid rgba(226,206,22,0.16); }
+    .nav-dropdown-wrap:hover .nav-mega { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(10px); }
+    .mega-item { display: flex; align-items: flex-start; gap: 11px; padding: 13px 14px; border-radius: 9px; text-decoration: none; color: var(--text); transition: background 0.15s; text-transform: none; letter-spacing: 0; font-size: 13px; }
+    .mega-item:hover { background: rgba(226,206,22,0.06); }
+    .mega-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; line-height: 1; }
+    .mega-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.3px; color: var(--text); margin-bottom: 3px; line-height: 1.2; }
+    .mega-desc { font-size: 11px; color: var(--muted); line-height: 1.45; }
+
+    footer { border-top: 1px solid var(--border); padding: 32px 32px 20px; display: flex; flex-direction: column; gap: 20px; }
+    .footer-main { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--text); text-decoration: none; letter-spacing: 1px; flex-shrink: 0; }
+    .footer-logo em { font-style: normal; color: var(--accent); }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text); }
+    .footer-nl { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .nl-form { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: border-color .2s; }
+    .nl-form:focus-within { border-color: var(--accent); }
+    .nl-form input[type="email"] { background: #111; border: none; padding: 10px 16px; color: var(--text); font-size: 13px; outline: none; width: 200px; }
+    .nl-form input[type="email"]::placeholder { color: #555; }
+    .nl-form button { background: var(--accent); color: #000; border: none; padding: 10px 18px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 14px; letter-spacing: .5px; text-transform: uppercase; cursor: pointer; white-space: nowrap; transition: background .18s; }
+    .nl-form button:hover { background: #ffd700; }
+    .nl-msg { font-size: 11px; min-height: 14px; }
+    .nl-msg.ok  { color: var(--accent); }
+    .nl-msg.err { color: #ff5555; }
+    .footer-copy { color: var(--muted); font-size: 11px; text-align: center; border-top: 1px solid var(--border); padding-top: 16px; }
+
+    @media (max-width: 680px) {
+      nav { padding: 0 14px; gap: 8px; }
+      .nav-links { display: none; }
+      .feat-grid { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+      .related-grid { grid-template-columns: 1fr; }
+      .stat-row { gap: 16px; }
+    }
+
+    /* Tableau comparatif (repris de synchroniser-mystrow-logiciel-dj) */
+    .cmp-wrap { overflow-x: auto; margin-top: 32px; border: 1px solid var(--border); border-radius: 14px; }
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px; }
+    table.cmp th, table.cmp td { text-align: left; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    table.cmp thead th { background: var(--bg3); color: var(--text); font-family: 'Barlow Condensed', sans-serif; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; font-size: 13px; }
+    table.cmp tbody td { color: var(--muted); vertical-align: top; }
+    table.cmp tbody td strong { color: var(--text); }
+    table.cmp tr:last-child td { border-bottom: none; }
+    .note-box { background: rgba(255,255,255,0.03); border-left: 3px solid var(--accent); border-radius: 8px; padding: 18px 22px; margin-top: 24px; }
+    .note-box p { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0; }
+    .note-box strong { color: var(--text); }
+  </style>
+  <style>
+    code { font-family: Consolas, 'Courier New', monospace; font-size: 0.92em; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 4px; padding: 1px 6px; color: var(--text); }
+    .chat { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
+    .chat-msg { max-width: 82%; padding: 12px 18px; border-radius: 16px; font-size: 14px; line-height: 1.55; }
+    .chat-msg.you { align-self: flex-end; background: var(--accent); color: #0c0b00; font-weight: 600; border-bottom-right-radius: 4px; }
+    .chat-msg.ai { align-self: flex-start; background: var(--bg3); border: 1px solid var(--border); color: var(--muted); border-bottom-left-radius: 4px; }
+    .chat-msg.ai strong { color: var(--text); }
+    @media (max-width: 680px) { .chat-msg { max-width: 92%; } }
+  </style>
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <!-- Google tag (gtag.js) - Consent Mode v2 RGPD -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("consent","default",{"analytics_storage":"denied","ad_storage":"denied","wait_for_update":500});
+    gtag("js", new Date());
+    gtag("config", "G-4G9MXM0ENS");
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4G9MXM0ENS"></script>
+  <script src="/cookie-consent.js?v=4" defer></script>
+<link rel="stylesheet" href="../mobile-nav.css?v=10">
+</head>
+<body>
+
+
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero-section">
+    <div class="wrap-narrow">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="./">Home</a> &nbsp;/&nbsp;
+        <a href="blog">Tutorials</a> &nbsp;/&nbsp;
+        <span>Control your lights with Claude</span>
+      </nav>
+      <div class="hero-badge">🤖 Practical guide · AI assistant</div>
+      <h1>“Turn on the lights”<br>and they <em>turn on</em></h1>
+      <p class="hero-sub">With the MyStrow extension for Claude Desktop, you talk to your lights like you would to a technician: a colour, a fast effect, a blackout, a memory. And when a moving head arrives without a profile, Claude reads the manual and creates the fixture for you.</p>
+      <div class="hero-meta">
+        <span>By <strong>MyStrow</strong></span>
+        <span>·</span>
+        <span>Published <strong>28 October 2026</strong></span>
+        <span>·</span>
+        <span>⏱ Reading time: <strong>6 min</strong></span>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="#installation" class="btn-primary">Install the extension →</a>
+        <a href="#fixture" class="btn-outline">Create a fixture →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPE -->
+  <section class="section">
+    <div class="wrap-narrow">
+      <div class="section-tag">How it works</div>
+      <h2>You ask, MyStrow does it</h2>
+      <div class="prose">
+        <p><strong>Claude</strong> is Anthropic's AI assistant. Its desktop app, <strong>Claude Desktop</strong>, can take extensions that give it access to other software. The MyStrow extension teaches it to control your lights.</p>
+        <p>You type your request in plain English, just as you would say it out loud. Claude understands what you want, picks the right command and sends it to MyStrow, which carries it out exactly as if you had touched the console. Colour-wheel moving heads take the closest shade, and smoke machines stay quiet when you ask to “turn everything on”.</p>
+      </div>
+
+      <div class="chat">
+        <div class="chat-msg you">Turn on the lights</div>
+        <div class="chat-msg ai">Done: <strong>12 fixtures in white at 100%</strong>.</div>
+        <div class="chat-msg you">Ok, send a fast effect</div>
+        <div class="chat-msg ai">I started <strong>Strobe Classique</strong> and raised the effect speed to <strong>90</strong>.</div>
+        <div class="chat-msg you">A bit less harsh, and make the front light blue</div>
+        <div class="chat-msg ai">Speed brought down to <strong>60</strong>, <strong>group A in blue</strong>.</div>
+        <div class="chat-msg you">Blackout</div>
+        <div class="chat-msg ai"><strong>Blackout sent.</strong></div>
+      </div>
+
+      <div class="badge-row" style="margin-top:32px;">
+        <span class="badge">💻 Claude Desktop · Windows and Mac</span>
+        <span class="badge">🎛 MyStrow 3.2.9 and later</span>
+        <span class="badge">🔒 Stays on your computer</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CE QU'ON PEUT DEMANDER -->
+  <section class="section-bg">
+    <div class="wrap">
+      <div class="section-tag">What Claude can do</div>
+      <h2>Everything that happens live</h2>
+      <div class="feat-grid">
+        <div class="feat-item">
+          <div class="feat-icon">🎨</div>
+          <h3>Colours and intensity</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;">The whole stage, a group (“group C”, “the moving heads”) or specific fixtures. “Set the front to 40%”, “backlights in red”, “warm mood”.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">✨</div>
+          <h3>Effects</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;">Claude knows the list of your effects, including the ones you created. “A fast effect”, “something gentle”, “faster”, “stop the effect”.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">🎚</div>
+          <h3>Memories and playlist</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;">“Fire memory 2.3”, “next track”, “pause”, “GO” in GO mode. Your recorded scenes remain the foundation, Claude only calls them.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">📄</div>
+          <h3>Fixture creation</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;">Give it the manual of a moving head or a PAR you can't find: it reads the DMX table and adds the device to your library. Details <a href="#fixture" style="color:var(--accent);text-decoration:none;">below</a>.</p>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:36px;">
+        <p><strong>What Claude cannot do:</strong> delete a memory, change your patch, remove a fixture or touch your settings. The extension only gives access to playback commands. The worst a misunderstood request can produce is a wrong colour, which you fix with one sentence.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALLATION -->
+  <section id="installation" class="section">
+    <div class="wrap-narrow">
+      <div class="section-tag">Installation</div>
+      <h2>Ready in five minutes</h2>
+      <div class="prose">
+        <p>There is nothing to configure in MyStrow: the extension's entry door opens by itself when the software starts. Everything happens on Claude's side.</p>
+      </div>
+
+      <div class="step-list" style="margin-top:40px;">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Update MyStrow</h3>
+            <p>The extension requires <strong>MyStrow 3.2.9 or later</strong>. The update is offered at launch; otherwise, reinstall from the <a href="download" style="color:var(--accent);text-decoration:none;">Download</a> page.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Install Claude Desktop</h3>
+            <p>Download the app from <a href="https://claude.ai/download" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;">claude.ai/download</a> and sign in with your Claude account. It's the desktop app that matters: the browser version cannot talk to software installed on your PC.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Download the MyStrow extension</h3>
+            <p>A single file, <code>MyStrow.mcpb</code>, the same for Windows and Mac: <a href="../downloads/MyStrow.mcpb" download style="color:var(--accent);text-decoration:none;">download the extension</a>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>Install it in Claude Desktop</h3>
+            <p>Double-click the file: Claude Desktop opens and offers to install it. If nothing happens, open <strong>Settings → Extensions</strong> in Claude Desktop and drag the file there. Leave the port on <code>8765</code>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h3>Open MyStrow and ask</h3>
+            <p>MyStrow must be running, with your show loaded. In Claude, try: <strong>“Which fixtures are there in MyStrow?”</strong>. If it answers with your patch list, everything is connected.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lock-box">
+        <p><strong>💡 The first time, Claude asks for permission.</strong> Before using a MyStrow tool, Claude Desktop asks you to allow it, once or always. That's on purpose: you stay in control of what the AI is allowed to do. Allow “always” for the tools you use often so you're no longer interrupted.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIXTURE -->
+  <section id="fixture" class="section-bg">
+    <div class="wrap-narrow">
+      <div class="section-tag">Fixtures</div>
+      <h2>Create a fixture from the manual</h2>
+      <div class="prose">
+        <p>Your new moving head isn't in any library? The DMX table is in its manual: Claude can read it. You can give it <strong>the PDF, a photo of the page or the copied text</strong>.</p>
+      </div>
+
+      <div class="step-list" style="margin-top:40px;">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Attach the manual</h3>
+            <p>In Claude Desktop, add the PDF (or a sharp photo of the channel table) to your message, and write: <strong>“Create this fixture in MyStrow”</strong>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Claude checks it doesn't already exist</h3>
+            <p>It first looks for the model in your MyStrow library, so as not to create a duplicate of a device sold under another brand.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>It creates the fixture, every mode included</h3>
+            <p>Every DMX mode in the manual (9 channels, 14 channels…), the wheel colours with their values, the gobos, the usable Pan and Tilt ranges. MyStrow checks the result before saving it, then Claude shows you the list of channels it kept.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>Patch it and test it</h3>
+            <p>The fixture appears in <strong>DMX patch → Add</strong>, like all the others. Patch it and check channel by channel on the real device: Pan, Tilt, colours, strobe.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <p><strong>Always test on the real unit.</strong> Manuals for entry-level moving heads often contain mistakes: a shifted channel, a badly described mode, approximate wheel values. If a channel is marked <code>Unused</code>, Claude couldn't identify it for sure: open the fixture in MyStrow's editor and fix it in two clicks.</p>
+      </div>
+
+      <div class="prose" style="margin-top:28px;">
+        <p>The fixture you create stays <strong>on your computer</strong>. No Claude account? The <strong>DMX patch → Create your fixture with AI</strong> menu does the same thing with any AI, by copy-paste: see the guide <a href="importer-fixture-dmx-mystrow">importing a DMX fixture</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BON USAGE -->
+  <section class="section">
+    <div class="wrap-narrow">
+      <div class="section-tag">Good to know</div>
+      <h2>A helper, not a lighting desk</h2>
+      <div class="two-col" style="margin-top:32px;">
+        <div class="highlight-box">
+          <h3>Where AI shines</h3>
+          <p>Setting up a stage, looking for a mood, trying effects without knowing their names, building a fixture in seconds. And hands-free control: from the stage, laptop sitting on the amp.</p>
+        </div>
+        <div class="highlight-box">
+          <h3>Where it replaces nothing</h3>
+          <p>A request takes <strong>one to a few seconds</strong> to run. For a precise cue, a singer's entrance, a kick drum hit, keep your memories on the AKAI, the tablet or the keyboard.</p>
+        </div>
+      </div>
+
+      <div class="note-box" style="margin-top:28px;">
+        <p><strong>Your lights are not on the Internet.</strong> Your sentences go to Claude as in any conversation, but the extension only talks to MyStrow on the computer itself. Nobody can control your fixtures from outside, and a web page open in your browser cannot send a lighting command.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DÉPANNAGE -->
+  <section class="section-bg">
+    <div class="wrap">
+      <div class="section-tag">Troubleshooting</div>
+      <h2>Claude controls nothing</h2>
+      <div class="prose">
+        <p>Claude repeats the message sent back by the extension (in French). Here is what each one means.</p>
+      </div>
+
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <thead>
+            <tr><th>Message</th><th>What's happening</th><th>The fix</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>MyStrow ne répond pas</strong> (MyStrow is not responding)</td>
+              <td>The extension can't find MyStrow on the computer.</td>
+              <td>Launch MyStrow. If it's open, check it's version 3.2.9 or later, then restart it.</td>
+            </tr>
+            <tr>
+              <td><strong>Aucun projecteur dans le groupe…</strong> (No fixture in the group…)</td>
+              <td>The requested group doesn't exist in your patch.</td>
+              <td>The message lists your actual groups: rephrase with one of them (“group B”, “the moving heads”).</td>
+            </tr>
+            <tr>
+              <td><strong>Effet inconnu</strong> (Unknown effect)</td>
+              <td>The effect name doesn't match any MyStrow effect.</td>
+              <td>Ask “which effects do you have?”, or describe the result you want rather than a name.</td>
+            </tr>
+            <tr>
+              <td><strong>Aucun canal DMX exploitable</strong> (No usable DMX channel)</td>
+              <td>The channel table couldn't be read in the document provided.</td>
+              <td>Attach the DMX table page itself, as a PDF or a sharp photo, or copy its text.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prose" style="margin-top:40px;">
+        <h3 style="font-size:20px;margin-bottom:12px;">Claude doesn't even offer to use MyStrow</h3>
+      </div>
+      <ul class="check-list">
+        <li><span><strong>Is the extension enabled?</strong> In Claude Desktop, Settings → Extensions: MyStrow must be listed there, enabled.</span></li>
+        <li><span><strong>Are you using the app?</strong> On claude.ai in the browser or on a phone, the extension doesn't exist.</span></li>
+        <li><span><strong>Did you restart Claude Desktop?</strong> After installing, quit it completely and reopen it.</span></li>
+        <li><span><strong>Mention MyStrow</strong> in your first request (“in MyStrow, turn on the front light”): Claude will make the connection for the rest of the conversation.</span></li>
+      </ul>
+
+      <div class="note-box" style="margin-top:28px;">
+        <p><strong>Still stuck?</strong> Write to us via <a href="contact" style="color:var(--accent);text-decoration:none;">contact</a> with Claude's exact message, your MyStrow version and your system (Windows or Mac).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-block">
+    <div class="wrap-narrow">
+      <div class="section-tag">Your turn</div>
+      <h2>Talk to your lights</h2>
+      <p>Install the extension, open MyStrow, and ask for your first scene.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="../downloads/MyStrow.mcpb" download class="btn-primary">Download the extension ↓</a>
+        <a href="download" class="btn-outline">Download MyStrow →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTICLES LIÉS -->
+  <section class="section-bg">
+    <div class="wrap">
+      <div class="section-tag">Keep going</div>
+      <h2>Related articles and resources</h2>
+      <div class="related-grid">
+        <a href="importer-fixture-dmx-mystrow" class="related-card">
+          <div class="rc-tag">Guide · Fixtures</div>
+          <h3>Import a DMX fixture into MyStrow</h3>
+          <p>Library, QLC+ and GrandMA files, AI creation by copy-paste: every way to add a device.</p>
+        </a>
+        <a href="controler-mystrow-tablette-telephone" class="related-card">
+          <div class="rc-tag">Guide · Remote control</div>
+          <h3>Control MyStrow from a tablet or a phone</h3>
+          <p>The stage in your hand: colours, memories and effects from any screen on the network.</p>
+        </a>
+        <a href="regie-video-obs-vmix-mystrow" class="related-card">
+          <div class="rc-tag">Guide · Video control</div>
+          <h3>Control your lights from OBS or vMix</h3>
+          <p>A scene goes on air, the matching lighting starts by itself.</p>
+        </a>
+        <a href="tutoriel-debuter-mystrow" class="related-card">
+          <div class="rc-tag">Tutorial · Beginner</div>
+          <h3>Getting started with MyStrow - Patch, groups and first show</h3>
+          <p>Step-by-step guide to switching on your first DMX fixtures, from installation to your first scene.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-main">
+    <a href="./" class="footer-logo">MY<em>STROW</em></a>
+    <nav class="footer-links" aria-label="Footer"><a href="download">Download</a><a href="whats-new">What's new</a><a href="/activate?lang=en">Activate a product</a><a href="./#pricing">Pricing</a><a href="terms">Terms</a><a href="legal-notice">Legal Notice</a><a href="privacy">Privacy</a><a href="contact">Contact</a></nav>
+    <div class="footer-nl">
+      <form class="nl-form" onsubmit="handleNewsletter(event)">
+        <input type="email" id="nl-email" placeholder="Your email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+      <div class="nl-msg" id="nl-msg"></div>
+    </div>
+  </div>
+  <div style="display:flex;gap:20px;align-items:center;justify-content:center;padding:10px 0;">
+    <a href="https://www.instagram.com/niko_mystrow_dmx/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="color:#888;display:flex;align-items:center;gap:7px;font-size:12px;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:color .18s" onmouseover="this.style.color='#E1306C'" onmouseout="this.style.color='#888'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg> Instagram</a>
+    <a href="https://www.tiktok.com/@niko_mystrow" target="_blank" rel="noopener noreferrer" aria-label="TikTok" style="color:#888;display:flex;align-items:center;gap:7px;font-size:12px;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:color .18s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#888'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.2 8.2 0 004.79 1.53V6.75a4.85 4.85 0 01-1.02-.06z"/></svg> TikTok</a>
+  </div>
+  <div class="footer-copy">© 2026 MyStrow · All rights reserved</div>
+</footer>
+
+<script>
+function handleNewsletter(e) {
+  e.preventDefault();
+  var email = document.getElementById('nl-email').value;
+  if (!email) return;
+  var btn = e.target.querySelector('button');
+  var msg = document.getElementById('nl-msg');
+  btn.disabled = true;
+  btn.style.opacity = '0.6';
+  fetch('https://us-central1-mystrow-907be.cloudfunctions.net/subscribe_newsletter', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: email, lang: (document.documentElement.lang || 'fr').slice(0, 2) })
+  }).then(function(r) {
+    if (r.ok || r.status === 204) { msg.textContent = '✓ Welcome!'; msg.className = 'nl-msg ok'; }
+    else { msg.textContent = 'Something went wrong.'; msg.className = 'nl-msg err'; btn.disabled = false; btn.style.opacity = ''; }
+  }).catch(function() { msg.textContent = 'Something went wrong.'; msg.className = 'nl-msg err'; btn.disabled = false; btn.style.opacity = ''; });
+}
+</script>
+<script src="../nav.js?v=14" defer></script>
+<script src="../mobile-nav.js?v=15"></script>
+<script src="/lang-suggest.js" defer></script>
+</body>
+</html>
+

@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>L'API di MyStrow: controlla le luci dalla domotica, da uno Stream Deck o da uno script | MyStrow</title>
+  <meta name="description" content="MyStrow apre un'API HTTP: lancia una memoria, un effetto, un colore o un blackout da Home Assistant, KNX, uno Stream Deck, uno script o l'Utilità di pianificazione, sul PC o dalla rete locale con una chiave. Comandi ed esempi pronti da copiare.">
+  <meta name="keywords" content="API MyStrow, API luci DMX, KNX DMX, Home Assistant DMX, domotica illuminazione DMX, Node-RED DMX, Stream Deck DMX, comando luci HTTP, installazione fissa DMX, REST JSON DMX">
+  <link rel="canonical" href="https://mystrow.fr/it/api-mystrow-domotique-stream-deck">
+
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="fr" href="https://mystrow.fr/api-mystrow-domotique-stream-deck">
+  <link rel="alternate" hreflang="en" href="https://mystrow.fr/en/api-mystrow-domotique-stream-deck">
+  <link rel="alternate" hreflang="de" href="https://mystrow.fr/de/api-mystrow-domotique-stream-deck">
+  <link rel="alternate" hreflang="es" href="https://mystrow.fr/es/api-mystrow-domotique-stream-deck">
+  <link rel="alternate" hreflang="pt" href="https://mystrow.fr/pt/api-mystrow-domotique-stream-deck">
+  <link rel="alternate" hreflang="it" href="https://mystrow.fr/it/api-mystrow-domotique-stream-deck">
+  <link rel="alternate" hreflang="x-default" href="https://mystrow.fr/api-mystrow-domotique-stream-deck">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mystrow.fr/it/api-mystrow-domotique-stream-deck">
+  <meta property="og:title" content="L'API di MyStrow: domotica, Stream Deck, script">
+  <meta property="og:description" content="Una «modalità festa» dalla domotica, una memoria su un tasto dello Stream Deck, un'atmosfera ogni sera alle 20: l'API HTTP di MyStrow, comando per comando.">
+  <meta property="og:image" content="https://mystrow.fr/img-blog/api-it.webp">
+  <meta property="og:site_name" content="MyStrow">
+  <meta property="og:locale" content="it_IT">
+  <meta property="article:published_time" content="2026-11-19">
+  <meta property="article:author" content="MyStrow">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="L'API di MyStrow: domotica, Stream Deck, script">
+  <meta name="twitter:description" content="Una «modalità festa» dalla domotica, una memoria su un tasto dello Stream Deck, un'atmosfera ogni sera alle 20: l'API HTTP di MyStrow, comando per comando.">
+  <meta name="twitter:image" content="https://mystrow.fr/img-blog/api-it.webp">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- JSON-LD BlogPosting -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "L'API di MyStrow: controlla le luci dalla domotica, da uno Stream Deck o da uno script",
+  "description": "MyStrow apre un'API HTTP: lancia una memoria, un effetto, un colore o un blackout da Home Assistant, KNX, uno Stream Deck, uno script o l'Utilità di pianificazione, sul PC o dalla rete locale con una chiave. Comandi ed esempi pronti da copiare.",
+  "image": "https://mystrow.fr/img-blog/api-it.webp",
+  "author": {
+    "@type": "Organization",
+    "name": "MyStrow",
+    "url": "https://mystrow.fr"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MyStrow",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://mystrow.fr/favicon.ico"
+    }
+  },
+  "datePublished": "2026-11-19",
+  "dateModified": "2026-11-19",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://mystrow.fr/it/api-mystrow-domotique-stream-deck"
+  },
+  "url": "https://mystrow.fr/it/api-mystrow-domotique-stream-deck",
+  "keywords": [
+    "API",
+    "HTTP",
+    "REST",
+    "KNX",
+    "Home Assistant",
+    "domotica",
+    "Node-RED",
+    "Stream Deck",
+    "luci DMX",
+    "MyStrow"
+  ]
+}
+  </script>
+
+  <!-- FAQPage -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "MyStrow ha un'API?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sì. Appena MyStrow è avviato, apre un'API HTTP sul computer, all'indirizzo http://127.0.0.1:8765/api/. Risponde in JSON e permette di lanciare memorie, effetti, colori, un blackout, la playlist e di leggere lo stato attuale. Non c'è niente da attivare."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Si può controllare MyStrow da KNX?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sì. Da MyStrow 3.2.20, attiva l'accesso di rete (Connessione › Controllo › API di rete): il tuo server domotico (Home Assistant, server logico KNX…) invia le sue richieste HTTP direttamente a MyStrow, con la chiave mostrata in quella finestra. Su una versione precedente, passa da un gateway installato sul PC di MyStrow, come Node-RED."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "L'API è accessibile dalla rete locale o da Internet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Per impostazione predefinita ascolta solo sul computer stesso (127.0.0.1). Da MyStrow 3.2.20 puoi aprirla alla rete locale: ogni dispositivo deve allora presentare una chiave segreta, che puoi cambiare in qualsiasi momento. Non è accessibile da Internet, a meno che tu non apra una porta sul router, cosa sconsigliata."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "MyStrow funziona su un Raspberry Pi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Per ora no: MyStrow funziona su Windows e Mac. Per un'installazione fissa, un mini PC Windows senza ventola che avvia MyStrow all'accensione va benissimo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "L'API può modificare il mio show?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Dà accesso solo ai comandi di gioco: memorie, effetti, colori, livelli, blackout, riproduzione. Non può cancellare una memoria, né modificare il patch, né cambiare le tue impostazioni."
+      }
+    }
+  ]
+}
+  </script>
+
+  <!-- BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://mystrow.fr/it/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tutorial",
+      "item": "https://mystrow.fr/it/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "L'API di MyStrow",
+      "item": "https://mystrow.fr/it/api-mystrow-domotique-stream-deck"
+    }
+  ]
+}
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #080807; --bg2: #0e0d09; --bg3: #141310;
+      --accent: #E2CE16; --accent-glow: rgba(226,206,22,0.16);
+      --accent-border: rgba(226,206,22,0.22);
+      --text: #f4f1e8; --muted: #7a7570;
+      --card: rgba(255,255,255,0.03); --border: rgba(226,206,22,0.14);
+      --green: #22c55e;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; overflow-x: hidden; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+    .wrap-narrow { max-width: 760px; margin: 0 auto; padding: 0 28px; }
+    header { position: sticky; top: 0; z-index: 100; background: rgba(6,6,5,0.88); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+    nav { display: flex; align-items: center; height: 68px; padding: 0 40px; max-width: 1280px; margin: 0 auto; gap: 32px; }
+    .nav-logo { display: flex; align-items: center; text-decoration: none; font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--text); letter-spacing: 1px; }
+    .nav-logo em { color: var(--accent); font-style: normal; }
+    .nav-links { display: flex; gap: 32px; align-items: center; flex: 1; justify-content: center; }
+    .nav-links a { color: rgba(255,255,255,0.75); font-size: 12px; font-weight: 600; text-decoration: none; letter-spacing: 0.8px; text-transform: uppercase; transition: color 0.18s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+    .btn-primary { background: var(--accent); color: #0c0b00; border: none; padding: 10px 24px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; text-decoration: none; transition: opacity 0.2s; display: inline-block; }
+    .btn-primary:hover { opacity: 0.86; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.2); padding: 10px 24px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; text-decoration: none; transition: border-color 0.2s, color 0.2s; display: inline-block; }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .section-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+    h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 6vw, 68px); line-height: 0.95; letter-spacing: 1px; margin-bottom: 24px; }
+    h1 em { font-style: normal; color: var(--accent); }
+    h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(26px, 4vw, 40px); margin-bottom: 16px; line-height: 1.05; }
+    h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 10px; color: var(--text); }
+    .hero-section { padding: 80px 0 60px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 7px; background: rgba(226,206,22,0.08); border: 1px solid rgba(226,206,22,0.2); border-radius: 999px; padding: 5px 14px; font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: 0.5px; margin-bottom: 20px; }
+    .hero-meta { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+    .hero-meta span { font-size: 12px; color: var(--muted); }
+    .hero-meta strong { color: var(--accent); }
+    .hero-sub { font-size: 17px; color: var(--muted); max-width: 640px; margin-bottom: 36px; line-height: 1.65; }
+    .section { padding: 72px 0; }
+    .section-bg { background: var(--bg2); padding: 72px 0; }
+    .prose { color: var(--muted); font-size: 15px; line-height: 1.85; }
+    .prose p { margin-bottom: 20px; }
+    .prose strong { color: var(--text); font-weight: 600; }
+    .prose a { color: var(--accent); text-decoration: none; }
+    .prose a:hover { text-decoration: underline; }
+    .breadcrumb { font-size: 12px; color: var(--muted); margin-bottom: 24px; }
+    .breadcrumb a { color: var(--muted); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb span { color: var(--accent); }
+    .feat-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; margin-top: 40px; }
+    .feat-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .feat-icon { font-size: 26px; margin-bottom: 10px; }
+    .step-list { display: flex; flex-direction: column; gap: 28px; margin-top: 36px; }
+    .step { display: flex; gap: 20px; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 36px; height: 36px; background: var(--accent); color: #000; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .step-body h3 { margin-bottom: 6px; font-size: 17px; }
+    .step-body p { color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .check-list li { display: flex; gap: 10px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .check-list li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .highlight-box { background: rgba(226,206,22,0.05); border: 1px solid var(--accent-border); border-radius: 12px; padding: 28px 32px; margin-top: 32px; }
+    .highlight-box h3 { color: var(--accent); margin-bottom: 12px; font-size: 17px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .badge { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; padding: 4px 14px; font-size: 12px; color: var(--muted); }
+    .cta-block { text-align: center; padding: 80px 0; }
+    .cta-block h2 { margin-bottom: 16px; }
+    .cta-block p { color: var(--muted); margin-bottom: 32px; font-size: 16px; }
+    .related-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 32px; }
+    .related-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; text-decoration: none; transition: border-color 0.2s; display: block; }
+    .related-card:hover { border-color: var(--accent); }
+    .related-card .rc-tag { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    .related-card h3 { font-size: 15px; color: var(--text); margin-bottom: 6px; }
+    .related-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .info-chip { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 6px 12px; font-size: 12px; color: var(--muted); }
+    .stat-row { display: flex; gap: 32px; margin: 40px 0; flex-wrap: wrap; }
+    .stat-block { flex: 1; min-width: 120px; text-align: center; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px 16px; }
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: var(--accent); line-height: 1; }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 6px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+    .callout { background: rgba(226,206,22,0.06); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; padding: 18px 22px; margin: 28px 0; }
+    .callout p { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0; }
+    .callout strong { color: var(--text); }
+    .lock-box { background: rgba(255,50,50,0.04); border: 1px solid rgba(255,80,80,0.18); border-radius: 12px; padding: 22px 26px; margin-top: 24px; }
+    .lock-box p { color: var(--muted); font-size: 14px; line-height: 1.65; margin: 0; }
+    .lock-box strong { color: #ff8080; }
+
+    /* Nav dropdown */
+    .nav-dropdown-wrap { position: relative; }
+    .nav-dropdown-wrap > a { display: flex; align-items: center; gap: 5px; }
+    .nav-dropdown-wrap > a .nav-chevron { font-size: 9px; opacity: 0.5; transition: transform 0.22s, opacity 0.22s; display: inline-block; }
+    .nav-dropdown-wrap:hover > a .nav-chevron { transform: rotate(180deg); opacity: 1; }
+    .nav-mega { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(-8px); width: 700px; padding: 10px; background: #0c0b08; border: 1px solid rgba(226,206,22,0.16); border-radius: 14px; display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 300; box-shadow: 0 24px 64px rgba(0,0,0,0.7); }
+    .nav-mega::before { content: ''; position: absolute; top: -16px; left: 0; right: 0; height: 16px; }
+    .nav-mega::after { content: ''; position: absolute; top: -5px; left: 50%; transform: translateX(-50%) rotate(45deg); width: 9px; height: 9px; background: #0c0b08; border-left: 1px solid rgba(226,206,22,0.16); border-top: 1px solid rgba(226,206,22,0.16); }
+    .nav-dropdown-wrap:hover .nav-mega { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(10px); }
+    .mega-item { display: flex; align-items: flex-start; gap: 11px; padding: 13px 14px; border-radius: 9px; text-decoration: none; color: var(--text); transition: background 0.15s; text-transform: none; letter-spacing: 0; font-size: 13px; }
+    .mega-item:hover { background: rgba(226,206,22,0.06); }
+    .mega-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; line-height: 1; }
+    .mega-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.3px; color: var(--text); margin-bottom: 3px; line-height: 1.2; }
+    .mega-desc { font-size: 11px; color: var(--muted); line-height: 1.45; }
+
+    footer { border-top: 1px solid var(--border); padding: 32px 32px 20px; display: flex; flex-direction: column; gap: 20px; }
+    .footer-main { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--text); text-decoration: none; letter-spacing: 1px; flex-shrink: 0; }
+    .footer-logo em { font-style: normal; color: var(--accent); }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text); }
+    .footer-nl { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .nl-form { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: border-color .2s; }
+    .nl-form:focus-within { border-color: var(--accent); }
+    .nl-form input[type="email"] { background: #111; border: none; padding: 10px 16px; color: var(--text); font-size: 13px; outline: none; width: 200px; }
+    .nl-form input[type="email"]::placeholder { color: #555; }
+    .nl-form button { background: var(--accent); color: #000; border: none; padding: 10px 18px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 14px; letter-spacing: .5px; text-transform: uppercase; cursor: pointer; white-space: nowrap; transition: background .18s; }
+    .nl-form button:hover { background: #ffd700; }
+    .nl-msg { font-size: 11px; min-height: 14px; }
+    .nl-msg.ok  { color: var(--accent); }
+    .nl-msg.err { color: #ff5555; }
+    .footer-copy { color: var(--muted); font-size: 11px; text-align: center; border-top: 1px solid var(--border); padding-top: 16px; }
+
+    @media (max-width: 680px) {
+      nav { padding: 0 14px; gap: 8px; }
+      .nav-links { display: none; }
+      .feat-grid { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+      .related-grid { grid-template-columns: 1fr; }
+      .stat-row { gap: 16px; }
+    }
+
+    /* Tableau comparatif (repris de synchroniser-mystrow-logiciel-dj) */
+    .cmp-wrap { overflow-x: auto; margin-top: 32px; border: 1px solid var(--border); border-radius: 14px; }
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px; }
+    table.cmp th, table.cmp td { text-align: left; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    table.cmp thead th { background: var(--bg3); color: var(--text); font-family: 'Barlow Condensed', sans-serif; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; font-size: 13px; }
+    table.cmp tbody td { color: var(--muted); vertical-align: top; }
+    table.cmp tbody td strong { color: var(--text); }
+    table.cmp tr:last-child td { border-bottom: none; }
+    .note-box { background: rgba(255,255,255,0.03); border-left: 3px solid var(--accent); border-radius: 8px; padding: 18px 22px; margin-top: 24px; }
+    .note-box p { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0; }
+    .note-box strong { color: var(--text); }
+  </style>
+  <style>
+    .step-body code, .highlight-box code, .prose code, table.cmp code { overflow-wrap: anywhere; }
+    code { font-family: Consolas, 'Courier New', monospace; font-size: 0.92em; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 4px; padding: 1px 6px; color: var(--text); }
+    .chat { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
+    .chat-msg { max-width: 82%; padding: 12px 18px; border-radius: 16px; font-size: 14px; line-height: 1.55; }
+    .chat-msg.you { align-self: flex-end; background: var(--accent); color: #0c0b00; font-weight: 600; border-bottom-right-radius: 4px; }
+    .chat-msg.ai { align-self: flex-start; background: var(--bg3); border: 1px solid var(--border); color: var(--muted); border-bottom-left-radius: 4px; }
+    .chat-msg.ai strong { color: var(--text); }
+    @media (max-width: 680px) { .chat-msg { max-width: 92%; } }
+  </style>
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <!-- Google tag (gtag.js) - Consent Mode v2 RGPD -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("consent","default",{"analytics_storage":"denied","ad_storage":"denied","wait_for_update":500});
+    gtag("js", new Date());
+    gtag("config", "G-4G9MXM0ENS");
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4G9MXM0ENS"></script>
+  <script src="/cookie-consent.js?v=4" defer></script>
+<link rel="stylesheet" href="../mobile-nav.css?v=10">
+</head>
+<body>
+
+
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero-section">
+    <div class="wrap-narrow">
+      <nav class="breadcrumb" aria-label="Percorso">
+        <a href="./">Home</a> &nbsp;/&nbsp;
+        <a href="blog">Tutorial</a> &nbsp;/&nbsp;
+        <span>L'API di MyStrow</span>
+      </nav>
+      <div class="hero-badge">🔌 Guida pratica · Integrazione</div>
+      <h1>Le tue luci<br>rispondono a <em>tutto il resto</em></h1>
+      <p class="hero-sub">MyStrow apre un'API HTTP appena si avvia. Una centralina domotica, uno Stream Deck, uno script o un'attività pianificata possono lanciare una memoria, un effetto, un colore o un blackout senza toccare la console.</p>
+      <div class="hero-meta">
+        <span>Di <strong>MyStrow</strong></span>
+        <span>·</span>
+        <span>Pubblicato il <strong>19 novembre 2026</strong></span>
+        <span>·</span>
+        <span>⏱ Lettura: <strong>7 min</strong></span>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="#commandes" class="btn-primary">Vedi i comandi →</a>
+        <a href="#domotique" class="btn-outline">Domotica e KNX →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPE -->
+  <section class="section">
+    <div class="wrap-narrow">
+      <div class="section-tag">Il principio</div>
+      <h2>Un indirizzo, comandi semplici</h2>
+      <div class="prose">
+        <p>All'avvio, MyStrow apre una piccola porta d'ingresso sul computer: <code>http://127.0.0.1:8765/api/</code>. Qualsiasi programma installato sullo stesso computer può inviarle un comando, e MyStrow lo esegue esattamente come se avessi premuto il pad dell'AKAI.</p>
+        <p>I comandi stanno nell'indirizzo stesso. Per lanciare la memoria 1.1: una richiesta <code>POST</code> a <code>/api/memory/1.1</code>. Per il blackout: <code>POST /api/blackout</code>. Le risposte sono in <strong>JSON</strong>, che ogni strumento di automazione sa leggere.</p>
+        <p><strong>Non c'è niente da attivare.</strong> MyStrow deve solo essere aperto, con il tuo show caricato.</p>
+        <p><strong>Novità della 3.2.20: accesso dalla rete locale.</strong> Una casella in <strong>Connessione › Controllo › API di rete</strong> rende l'API raggiungibile dagli altri dispositivi della rete (centralina domotica, server, tablet), protetta da una chiave. <a href="#reseau">Vedi sotto</a>.</p>
+      </div>
+
+      <div class="badge-row" style="margin-top:32px;">
+        <span class="badge">💻 Windows e Mac</span>
+        <span class="badge">🎛 MyStrow 3.2.9 e successive</span>
+        <span class="badge">🌐 Rete locale con chiave: 3.2.20</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- USAGES -->
+  <section class="section-bg">
+    <div class="wrap">
+      <div class="section-tag">A cosa serve</div>
+      <h2>Quattro modi di usarla</h2>
+      <div class="feat-grid">
+        <div class="feat-item">
+          <div class="feat-icon">🏠</div>
+          <h3>Domotica e installazioni fisse</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;">Bar, sala feste, casa domotica: un pulsante KNX «modalità festa» lancia l'atmosfera, un altro ripristina l'illuminazione normale. Il cliente non apre mai MyStrow.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">🎛</div>
+          <h3>Stream Deck e pulsanti programmabili</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;">Un tasto per memoria, uno per il blackout, uno per l'effetto strobo. Ideale in una regia di streaming o accanto a un mixer.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">⏰</div>
+          <h3>Atmosfere programmate</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;">Con l'Utilità di pianificazione di Windows: la vetrina passa a un'atmosfera calda alle 18 e al buio alle 23, tutti i giorni, senza nessuno.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">🧩</div>
+          <h3>I tuoi strumenti</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;">Uno script Python, un'applicazione tua, un automa da spettacolo: tutto ciò che sa inviare una richiesta HTTP può controllare le tue luci.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMANDES -->
+  <section id="commandes" class="section">
+    <div class="wrap">
+      <div class="section-tag">Riferimento</div>
+      <h2>I comandi</h2>
+      <div class="prose">
+        <p>Tutti gli indirizzi iniziano con <code>http://127.0.0.1:8765</code> sul PC stesso, o con <code>http://&lt;IP-del-PC&gt;:8765</code> dalla rete (con la chiave). I comandi che <strong>agiscono</strong> sono in <code>POST</code>, quelli che <strong>leggono</strong> lo stato in <code>GET</code>.</p>
+      </div>
+
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <thead>
+            <tr><th>Comando</th><th>Cosa fa</th><th>Esempio</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>POST /api/memory/{c.r}</strong></td><td>Lancia una memoria, da 1.1 a 8.8 (colonna.riga).</td><td><code>/api/memory/2.3</code></td></tr>
+            <tr><td><strong>POST /api/effect/{nom}</strong></td><td>Lancia un effetto per nome (maiuscole indifferenti) o commuta un pulsante effetto da 0 a 7.</td><td><code>/api/effect/Strobe%20Classique</code></td></tr>
+            <tr><td><strong>POST /api/speed/{0-100}</strong></td><td>Velocità degli effetti.</td><td><code>/api/speed/70</code></td></tr>
+            <tr><td><strong>POST /api/stop_effects</strong></td><td>Ferma tutti gli effetti in corso.</td><td></td></tr>
+            <tr><td><strong>POST /api/level/{fader}/{0-100}</strong></td><td>Livello di un fader di gruppo, da 0 a 7 (il primo fader è lo 0). Accetta anche <code>+10</code> o <code>-10</code>.</td><td><code>/api/level/0/80</code></td></tr>
+            <tr><td><strong>POST /api/mute/{fader}/{0|1}</strong></td><td>Silenzia (1) o ripristina (0) un fader.</td><td><code>/api/mute/3/1</code></td></tr>
+            <tr><td><strong>POST /api/projectors</strong></td><td>Colore, livello, strobo o spegnimento di proiettori specifici. Corpo JSON, vedi l'esempio sotto.</td><td></td></tr>
+            <tr><td><strong>POST /api/blackout</strong></td><td>Blackout completo: fader, effetti e strobo.</td><td></td></tr>
+            <tr><td><strong>POST /api/play</strong> · <strong>/next</strong> · <strong>/prev</strong></td><td>Play/pausa, media successivo, media precedente della playlist.</td><td></td></tr>
+            <tr><td><strong>POST /api/goto/{ligne}</strong></td><td>Lancia una riga precisa della playlist (la prima è la 0).</td><td><code>/api/goto/4</code></td></tr>
+            <tr><td><strong>POST /api/cartouche/{0-3}</strong></td><td>Lancia una delle quattro cartucce.</td><td><code>/api/cartouche/0</code></td></tr>
+            <tr><td><strong>POST /api/go</strong> · <strong>/goback</strong></td><td>Memoria successiva o precedente in modalità GO.</td><td></td></tr>
+            <tr><td><strong>GET /api/state</strong></td><td>Stato completo attuale.</td><td></td></tr>
+            <tr><td><strong>GET /api/memories</strong></td><td>Le 64 memorie: registrata o vuota, attiva o no, colore.</td><td></td></tr>
+            <tr><td><strong>GET /api/effects</strong></td><td>L'elenco dei tuoi effetti, compresi quelli che hai creato.</td><td></td></tr>
+            <tr><td><strong>GET /api/sequences</strong> · <strong>/cartouches</strong></td><td>Il contenuto della playlist e delle cartucce.</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout" style="margin-top:36px;">
+        <p><strong>Un errore non passa mai in silenzio.</strong> Un comando malformato o un nome di effetto sconosciuto restituisce un codice d'errore con un messaggio chiaro («Effet inconnu : … (voir GET /api/effects)», cioè effetto sconosciuto). Il tuo automa sa quindi se il comando è stato davvero eseguito.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESSAYER -->
+  <section class="section-bg">
+    <div class="wrap-narrow">
+      <div class="section-tag">Prima prova</div>
+      <h2>Prova in trenta secondi</h2>
+      <div class="prose">
+        <p>Apri MyStrow con il tuo show, poi il <strong>prompt dei comandi</strong> di Windows (o il Terminale su Mac). Lo strumento <code>curl</code> è già installato.</p>
+      </div>
+
+      <div class="step-list" style="margin-top:36px;">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Lanciare una memoria</h3>
+            <p><code>curl -X POST http://127.0.0.1:8765/api/memory/1.1</code><br>MyStrow risponde <code>{"ok": true}</code> e la memoria 1.1 si accende, sui proiettori come sullo schermo.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Lanciare un effetto per nome</h3>
+            <p><code>curl -X POST http://127.0.0.1:8765/api/effect/Strobe%20Classique</code><br>Gli spazi del nome si scrivono <code>%20</code>. Gli effetti integrati mantengono il nome francese nell'API; l'elenco esatto dei tuoi effetti: <code>curl http://127.0.0.1:8765/api/effects</code>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Colorare dei proiettori</h3>
+            <p>In <strong>PowerShell</strong>, per mettere in blu i primi due proiettori del patch:<br><code>Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8765/api/projectors -ContentType "application/json" -Body '{"events":[{"type":"proj_color","idxs":[0,1],"color":"#0040ff"},{"type":"proj_level","idxs":[0,1],"value":100}]}'</code><br>I proiettori sono numerati nell'ordine del patch, il primo è lo 0.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>Fare il blackout</h3>
+            <p><code>curl -X POST http://127.0.0.1:8765/api/blackout</code></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-box" style="margin-top:32px;">
+        <p><strong>Il consiglio che semplifica tutto:</strong> prepara le tue atmosfere come <strong>memorie</strong> in MyStrow (colori, effetti, teste mobili), poi dall'esterno richiama solo memorie. Regoli l'atmosfera una volta, a occhio, e la domotica si limita a dire «memoria 1.1».</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOMOTIQUE -->
+  <section id="domotique" class="section">
+    <div class="wrap-narrow">
+      <div class="section-tag">Installazione fissa</div>
+      <h2>Una «modalità festa» su un pulsante KNX</h2>
+      <div class="prose">
+        <p>Il caso tipico: un integratore equipaggia una sala o una casa con proiettori DMX, controllati da MyStrow su un mini PC. Il cliente vuole solo premere un pulsante della domotica per passare in modalità festa, scegliere un colore o spegnere tutto.</p>
+        <p>In ogni caso, inizia <strong>registrando una memoria per scenario</strong> in MyStrow: 1.1 = modalità festa, 1.2 = atmosfera soft, 1.3 = bianco caldo… La domotica dovrà solo richiamare la memoria giusta, o <code>/api/blackout</code> per spegnere tutto. Fai anche avviare MyStrow con Windows (collegamento nella cartella Esecuzione automatica): se il PC si riavvia, le luci restano controllabili.</p>
+      </div>
+
+      <h3 id="reseau" style="font-size:22px;margin-top:40px;">Metodo diretto: l'API di rete (MyStrow 3.2.20 e successive)</h3>
+
+      <div class="step-list" style="margin-top:24px;">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Aprire l'API alla rete locale</h3>
+            <p>In MyStrow: <strong>Connessione › Controllo › API di rete</strong>, spunta <strong>«Consenti l'accesso dalla rete locale»</strong>. La finestra mostra l'indirizzo da usare (per esempio <code>http://192.168.1.50:8765/api/</code>) e la <strong>chiave</strong>. Se Windows chiede l'autorizzazione del firewall, accetta per le reti private.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Inviare la chiave con ogni richiesta</h3>
+            <p>A scelta: l'header <code>Authorization: Bearer &lt;chiave&gt;</code>, l'header <code>X-API-Key: &lt;chiave&gt;</code> o <code>?key=&lt;chiave&gt;</code> alla fine dell'indirizzo. Senza la chiave giusta, MyStrow risponde <code>401</code> e non esegue nulla.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Esempio con Home Assistant</h3>
+            <p>In <code>configuration.yaml</code>, un comando per scenario:<br><code>rest_command:<br>&nbsp;&nbsp;mystrow_fete:<br>&nbsp;&nbsp;&nbsp;&nbsp;url: "http://192.168.1.50:8765/api/memory/1.1"<br>&nbsp;&nbsp;&nbsp;&nbsp;method: POST<br>&nbsp;&nbsp;&nbsp;&nbsp;headers:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Authorization: "Bearer LA_TUA_CHIAVE"</code><br>Poi richiama <code>rest_command.mystrow_fete</code> da un'automazione, un pulsante della dashboard o una pressione KNX riportata in Home Assistant.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>Provare dal pulsante</h3>
+            <p>Una pressione e l'atmosfera parte. Il ritorno di stato (un LED sul pulsante, per esempio) si ottiene leggendo <code>GET /api/memories</code>, anche qui con la chiave.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <p><strong>Chiave compromessa?</strong> Il pulsante <strong>«Nuova chiave»</strong> della stessa finestra ne crea un'altra: la vecchia smette subito di funzionare. Sul PC stesso non viene chiesta alcuna chiave: lo Stream Deck e l'estensione Claude continuano a funzionare senza modifiche.</p>
+      </div>
+
+      <h3 style="font-size:22px;margin-top:40px;">Altro metodo: Node-RED sul PC di MyStrow</h3>
+      <div class="prose" style="margin-top:12px;">
+        <p>Con una versione di MyStrow precedente alla 3.2.20, o se preferisci tenere l'API chiusa alla rete, installa un traduttore <strong>sullo stesso PC</strong> di MyStrow. <strong>Node-RED</strong>, gratuito, è perfetto per questo: esistono moduli KNX/IP pronti all'uso (per esempio <code>node-red-contrib-knx-ultimate</code>).</p>
+      </div>
+
+      <div class="step-list" style="margin-top:36px;">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Installare Node-RED sullo stesso PC</h3>
+            <p>Aggiungi un modulo KNX, configurato sul tuo gateway KNX/IP. Crea un indirizzo di gruppo per scenario in ETS.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Collegare ogni indirizzo a un comando</h3>
+            <p>Per ogni scenario: un nodo KNX che ascolta l'indirizzo di gruppo, seguito da un nodo <strong>http request</strong> in <code>POST</code> verso <code>http://127.0.0.1:8765/api/memory/1.1</code>. Per lo spegnimento, la stessa cosa verso <code>/api/blackout</code>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose" style="margin-top:28px;">
+        <p>Se la tua centralina (Home Assistant, Jeedom, server logico) è su un'altra macchina, Node-RED sul PC di MyStrow fa da relè: un nodo <strong>http in</strong> riceve la richiesta della centralina dalla rete, un nodo <strong>http request</strong> la trasmette a MyStrow.</p>
+      </div>
+
+      <div class="lock-box">
+        <p><strong>💡 E il Raspberry Pi?</strong> MyStrow funziona su Windows e Mac, non ancora su Raspberry. Per un'installazione fissa, un mini PC Windows senza ventola collegato all'<a href="shop" style="color:var(--accent);text-decoration:none;">interfaccia DMX</a> è discreto e affidabile.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STREAM DECK ET PLANIFICATION -->
+  <section class="section-bg">
+    <div class="wrap-narrow">
+      <div class="section-tag">Senza programmare</div>
+      <h2>Stream Deck e attività pianificate</h2>
+      <div class="two-col" style="margin-top:32px;">
+        <div class="highlight-box">
+          <h3>🎛 Stream Deck</h3>
+          <p>Installa dallo store di Elgato un plugin che invia richieste HTTP («API Ninja», per esempio). Ogni tasto riceve un indirizzo: <code>POST http://127.0.0.1:8765/api/memory/1.1</code>, <code>/api/blackout</code>, <code>/api/next</code>…</p>
+        </div>
+        <div class="highlight-box">
+          <h3>⏰ Utilità di pianificazione</h3>
+          <p>In Windows, crea un'attività che parte all'ora desiderata, con <code>curl.exe</code> come programma e <code>-X POST http://127.0.0.1:8765/api/memory/1.2</code> come argomenti. Un'attività per atmosfera.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SÉCURITÉ -->
+  <section class="section">
+    <div class="wrap-narrow">
+      <div class="section-tag">Da sapere</div>
+      <h2>Cosa non fa l'API</h2>
+      <ul class="check-list">
+        <li><span><strong>Non è su Internet.</strong> Per impostazione predefinita ascolta solo sul computer (127.0.0.1). Aperta alla rete locale (3.2.20), richiede una chiave a ogni dispositivo. Non esporla su Internet aprendo una porta del router.</span></li>
+        <li><span><strong>Una pagina web non può fare il blackout.</strong> I comandi sensibili (blackout, proiettori, velocità, arresto effetti) vengono rifiutati quando arrivano da un browser.</span></li>
+        <li><span><strong>Non modifica il tuo show.</strong> Nessun comando cancella una memoria o tocca il patch o le tue impostazioni: solo comandi di gioco.</span></li>
+        <li><span><strong>MyStrow deve essere aperto.</strong> Se il software è chiuso, il comando non arriva: il tuo automa riceve un errore di connessione.</span></li>
+      </ul>
+
+      <div class="note-box" style="margin-top:28px;">
+        <p><strong>Una domanda di integrazione?</strong> Scrivici dai <a href="contact" style="color:var(--accent);text-decoration:none;">contatti</a> descrivendo il tuo impianto (domotica, numero di proiettori, scenari desiderati): ti aiutiamo a scegliere i comandi giusti.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-block">
+    <div class="wrap-narrow">
+      <div class="section-tag">Tocca a te</div>
+      <h2>Collega le tue luci a tutto il resto</h2>
+      <p>Installa MyStrow, registra le tue atmosfere e invia il tuo primo comando.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="download" class="btn-primary">Scarica MyStrow →</a>
+        <a href="#commandes" class="btn-outline">Rivedi i comandi ↑</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTICLES LIÉS -->
+  <section class="section-bg">
+    <div class="wrap">
+      <div class="section-tag">Continua</div>
+      <h2>Articoli e risorse correlati</h2>
+      <div class="related-grid">
+        <a href="piloter-lumieres-assistant-ia-claude" class="related-card">
+          <div class="rc-tag">Guida · Assistente IA</div>
+          <h3>Controllare le luci con Claude, l'assistente IA</h3>
+          <p>La stessa API, guidata in linguaggio naturale: «accendi le luci», «manda un effetto veloce».</p>
+        </a>
+        <a href="automatisation-lumieres-dmx-mystrow" class="related-card">
+          <div class="rc-tag">Guida · Automazione</div>
+          <h3>Automatizzare le luci DMX: registrare e riprodurre uno show</h3>
+          <p>Registra uno show e riproducilo senza nessuno alla console.</p>
+        </a>
+        <a href="controler-mystrow-tablette-telephone" class="related-card">
+          <div class="rc-tag">Guida · Telecomando</div>
+          <h3>Controllare MyStrow da un tablet o uno smartphone</h3>
+          <p>Il palco in mano: colori, memorie ed effetti da qualsiasi schermo della rete.</p>
+        </a>
+        <a href="regie-video-obs-vmix-mystrow" class="related-card">
+          <div class="rc-tag">Guida · Regia video</div>
+          <h3>Controllare le luci da OBS o vMix</h3>
+          <p>Una scena va in onda e la luce abbinata parte da sola.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<footer>
+  <div class="footer-main">
+    <a href="./" class="footer-logo">MY<em>STROW</em></a>
+    <nav class="footer-links" aria-label="Piè di pagina"><a href="download">Download</a><a href="whats-new">Novità</a><a href="/activate?lang=en">Attiva un prodotto</a><a href="./#pricing">Prezzi</a><a href="terms">Condizioni di vendita</a><a href="legal-notice">Note legali</a><a href="privacy">Privacy</a><a href="contact">Contatti</a></nav>
+    <div class="footer-nl">
+      <form class="nl-form" onsubmit="handleNewsletter(event)">
+        <input type="email" id="nl-email" placeholder="Il tuo indirizzo email" required>
+        <button type="submit">Iscriviti</button>
+      </form>
+      <div class="nl-msg" id="nl-msg"></div>
+    </div>
+  </div>
+  <div style="display:flex;gap:20px;align-items:center;justify-content:center;padding:10px 0;">
+    <a href="https://www.instagram.com/niko_mystrow_dmx/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="color:#888;display:flex;align-items:center;gap:7px;font-size:12px;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:color .18s" onmouseover="this.style.color='#E1306C'" onmouseout="this.style.color='#888'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg> Instagram</a>
+    <a href="https://www.tiktok.com/@niko_mystrow" target="_blank" rel="noopener noreferrer" aria-label="TikTok" style="color:#888;display:flex;align-items:center;gap:7px;font-size:12px;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:color .18s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#888'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.2 8.2 0 004.79 1.53V6.75a4.85 4.85 0 01-1.02-.06z"/></svg> TikTok</a>
+  </div>
+  <div class="footer-copy">© 2026 MyStrow · Tutti i diritti riservati</div>
+</footer>
+
+<script>
+function handleNewsletter(e) {
+  e.preventDefault();
+  var email = document.getElementById('nl-email').value;
+  if (!email) return;
+  var btn = e.target.querySelector('button');
+  var msg = document.getElementById('nl-msg');
+  btn.disabled = true;
+  btn.style.opacity = '0.6';
+  fetch('https://us-central1-mystrow-907be.cloudfunctions.net/subscribe_newsletter', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: email, lang: 'en' })
+  }).then(function(r) {
+    if (r.ok || r.status === 204) { msg.textContent = '✓ Welcome!'; msg.className = 'nl-msg ok'; }
+    else { msg.textContent = 'Si è verificato un errore.'; msg.className = 'nl-msg err'; btn.disabled = false; btn.style.opacity = ''; }
+  }).catch(function() { msg.textContent = 'Si è verificato un errore.'; msg.className = 'nl-msg err'; btn.disabled = false; btn.style.opacity = ''; });
+}
+</script>
+<script src="../nav.js?v=14" defer></script>
+<script src="../mobile-nav.js?v=15"></script>
+<script src="/lang-suggest.js" defer></script>
+</body>
+</html>
+
