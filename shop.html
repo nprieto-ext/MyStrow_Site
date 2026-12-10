@@ -36,7 +36,7 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-4G9MXM0ENS"></script>
   <script src="/cookie-consent.js?v=4" defer></script>
   <link rel="icon" href="favicon.ico" type="image/x-icon">
-  <link rel="preload" as="image" href="img-shop/pack/photos/contenu-1an.webp">
+  <link rel="preload" as="image" href="img-shop/v2/contenu-1an.webp">
 
   <script type="application/ld+json">
   {
@@ -52,7 +52,7 @@
           "brand": { "@type": "Brand", "name": "MyStrow" },
           "description": "Interface USB-DMX 512 MyStrow, sortie XLR 3 broches, Windows et Mac, licence du logiciel MyStrow incluse (2 mois, 1 an ou à vie).",
           "category": "Interface DMX USB",
-          "image": "https://mystrow.fr/img-shop/pack/photos/contenu-1an.webp",
+          "image": "https://mystrow.fr/img-shop/v2/contenu-1an.webp",
           "offers": [
             { "@type": "Offer", "name": "Licence 2 mois", "price": "99.00", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://mystrow.fr/shop#pack2m" },
             { "@type": "Offer", "name": "Licence 1 an", "price": "199.00", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://mystrow.fr/shop#pack1a" },
@@ -427,6 +427,17 @@
   .passes { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   @media (max-width: 980px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .passes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 600px) { .grid { grid-template-columns: minmax(0, 1fr); } .s2wrap { padding: 0 16px; } .detail, .light-panel { padding: 20px 16px; } .akai b, .band.light b { font-size: 42px; } .akai .akai-txt { padding: 140px 20px 24px; } .band.light .akai-txt { padding: 190px 20px 24px; } }
+
+  /* badges officiels des stores (panneau tablette) */
+  .stores { display: flex; align-items: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .stores a { display: block; line-height: 0; transition: transform .2s; }
+  .stores a:hover { transform: translateY(-2px); }
+  .store-g img { height: 70px; width: auto; margin: -9px -8px; }
+  .store-a img { height: 52px; width: auto; }
+  .store-g, .store-a { height: 52px; display: flex; align-items: center; }
+
+  /* prix des cartes en jaune */
+  .card .price b { color: var(--accent); }
 </style>
 <link rel="stylesheet" href="mobile-nav.css?v=10">
 </head>
@@ -440,12 +451,11 @@
   <div class="grid">
     <div class="card pk-opt" data-id="pack2m" data-plan="pack_2m" data-price="99" id="pack2m">
       <div class="car"><div class="track">
-        <img src="img-shop/pack/photos/contenu-1an.webp" alt="">
+        <img src="img-shop/v2/contenu-2mois.webp" alt="">
         <img class="fit" src="img-shop/v2/pack-dimensions-connexions.webp" alt="">
         <img src="img-shop/pack/photos/boite-dessus-2mois.webp" alt="">
         <img src="img-shop/pack/photos/carte-2mois.webp" alt="">
-        <img src="img-shop/pack/photos/face.webp" alt="">
-      </div><div class="tag"><span>Pack MyStrow</span><b>2 MOIS</b></div></div>
+      </div></div>
       <div class="body">
         <h2>Interface + licence <em>2 mois</em></h2>
         <p class="desc">Pour essayer en vrai sur un ou deux événements.</p>
@@ -455,12 +465,11 @@
 
     <div class="card pk-opt" data-id="pack1a" data-plan="pack_1a" data-price="199" id="pack1a">
       <div class="car"><div class="track">
-        <img src="img-shop/pack/photos/contenu-1an.webp" alt="">
+        <img src="img-shop/v2/contenu-1an.webp" alt="">
         <img class="fit" src="img-shop/v2/pack-dimensions-connexions.webp" alt="">
         <img src="img-shop/pack/photos/boite-dessus-1an.webp" alt="">
         <img src="img-shop/pack/photos/carte-1an.webp" alt="">
-        <img src="img-shop/pack/photos/face.webp" alt="">
-      </div><div class="tag"><span>Pack MyStrow</span><b>1 AN</b></div><span class="badge">Le + choisi</span></div>
+      </div><span class="badge">Le + choisi</span></div>
       <div class="body">
         <h2>Interface + licence <em>1 an</em></h2>
         <p class="desc">Toute l’année sans y penser : logiciel, appli tablette et mises à jour inclus.</p>
@@ -470,11 +479,10 @@
 
     <div class="card pk-opt" data-id="packvie" data-plan="pack_vie" data-price="399" id="packvie">
       <div class="car"><div class="track">
-        <img src="img-shop/pack/photos/contenu-1an.webp" alt="">
+        <img src="img-shop/v2/contenu-1an.webp" alt="">
         <img class="fit" src="img-shop/v2/pack-dimensions-connexions.webp" alt="">
-        <img src="img-shop/pack/photos/face.webp" alt="">
         <img src="img-shop/pack/photos/boite-dessus-1an.webp" alt="">
-      </div><div class="tag"><span>Pack MyStrow</span><b>À VIE</b></div><span class="badge">Meilleur prix</span></div>
+      </div><span class="badge">Meilleur prix</span></div>
       <div class="body">
         <h2>Interface + licence <em>à vie</em></h2>
         <p class="desc">Payé une fois, mises à jour à vie. Plus jamais d'abonnement.</p>
@@ -486,10 +494,10 @@
     <div class="card pk-opt" data-id="interface" data-plan="boitier" data-price="79" id="interface">
       <div class="car"><div class="track">
         <img src="img-shop/v2/interface-dessus.webp" alt="Interface USB-DMX MyStrow vue de dessus">
-        <img src="img-shop/v2/interface-trois-quarts.webp" alt="Interface USB-DMX MyStrow, sortie XLR">
+        <img class="fit" src="img-shop/v2/interface-cable-usbc.webp" alt="Interface USB-DMX MyStrow et son câble USB-C ↔ USB-C">
         <img class="fit" src="img-shop/v2/interface-dimensions.webp" alt="Dimensions : 74 × 42 × 42 mm">
         <img class="fit" src="img-shop/v2/interface-arriere.webp" alt="Face arrière : USB-C, LED, DFU">
-      </div><div class="tag w"><span>Matériel</span><b>INTERFACE</b></div></div>
+      </div></div>
       <div class="body">
         <h2>L'interface seule</h2>
         <p class="desc">Le boîtier USB-DMX sans licence. Marche aussi avec d'autres logiciels.</p>
@@ -498,7 +506,7 @@
     </div>
 
     <div class="card pk-opt" data-id="licence" data-plan="licence" data-price="" id="licence">
-      <div class="car lic"><img class="lic-logo" src="img-shop/v2/logo-jaune.png" alt="MyStrow"><span class="lic-word">MY<b>STROW</b></span><div class="tag k"><span>PC · Mac · tablette</span><b>LICENCE</b></div></div>
+      <div class="car lic"><img class="lic-logo" src="img-shop/v2/logo-jaune.png" alt="MyStrow"><span class="lic-word">MY<b>STROW</b></span></div>
       <div class="body">
         <h2>La licence seule</h2>
         <p class="desc">Vous avez déjà une interface DMX ou un node Art-Net.</p>
@@ -508,13 +516,12 @@
 
     <div class="card pk-opt" data-id="tablette" data-plan="tablette" data-price="49" id="tablette">
       <div class="car dark"><div class="track">
-        <img src="img-newsletter/app-tablette-akai-fr.jpg" alt="">
-        <img src="img-newsletter/tablette.jpg" alt="">
-        <img src="img-newsletter/appli-mobile.jpg" alt="">
-      </div><div class="tag w"><span>Android · iPad</span><b>TABLETTE</b></div></div>
+        <img src="img-shop/v2/tablette-mockup.webp" alt="Appli MyStrow sur tablette : pads, effets et faders">
+        <img src="img-newsletter/appli-mobile.jpg" alt="Appli MyStrow sur tablette et sur téléphone">
+      </div></div>
       <div class="body">
         <h2>L'appli tablette</h2>
-        <p class="desc">Sans ordinateur. Gratuite à essayer, incluse avec une licence.</p>
+        <p class="desc">Sur tablette ou téléphone, sans ordinateur. Gratuite à essayer, incluse avec une licence.</p>
         <div class="foot"><span class="price"><b>49 €</b> <small>une fois</small></span><span class="more">Voir le détail ▾</span></div>
       </div>
     </div>
@@ -777,8 +784,8 @@
 
 <template id="d-tablette">
   <div>
-    <h3>L'appli tablette MyStrow</h3>
-    <p class="lead">La console MyStrow sur Android ou iPad. Branchez une interface USB-DMX ou un node Art-Net, pilotez du bout des doigts.</p>
+    <h3>L'appli MyStrow tablette et téléphone</h3>
+    <p class="lead">La console MyStrow sur votre <em class="y">tablette ou votre téléphone</em> (Android, iPad, iPhone). Branchez votre interface USB-DMX ou connectez un node Art-Net, et pilotez du bout des doigts.</p>
     <h4>Comment ça marche</h4>
     <ul>
       <li>Téléchargez-la gratuitement : la sortie DMX tourne 10 min à chaque lancement</li>
@@ -789,8 +796,11 @@
   </div>
   <div class="buy">
     <div class="big">49 € <small>une fois</small></div>
-    <p class="sub">Payé via Google ou Apple · « Restaurer mes achats » sur une nouvelle tablette</p>
-    <div class="row2"><a class="btn" href="https://play.google.com/store/apps/details?id=fr.mystrow.app" target="_blank" rel="noopener">Google Play</a><a class="btn" href="https://apps.apple.com/app/id6760429882" target="_blank" rel="noopener">App Store</a></div>
+    <p class="sub">Payé via Google ou Apple · « Restaurer mes achats » sur un nouvel appareil</p>
+    <div class="stores">
+      <a href="https://play.google.com/store/apps/details?id=fr.mystrow.app" target="_blank" rel="noopener" class="store-g"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/fr_badge_web_generic.png" alt="Disponible sur Google Play" width="646" height="250"></a>
+      <a href="https://apps.apple.com/app/id6760429882" target="_blank" rel="noopener" class="store-a"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Télécharger dans l'App Store" width="120" height="40"></a>
+    </div>
   </div>
 </template>
 
