@@ -65,7 +65,7 @@
             "name": "Licence 2 mois",
             "price": "99.00",
             "priceCurrency": "EUR",
-            "availability": "https://schema.org/InStock",
+            "availability": "https://schema.org/OutOfStock",
             "url": "https://mystrow.fr/shop#pack2m",
             "shippingDetails": {
               "@type": "OfferShippingDetails",
@@ -142,7 +142,7 @@
             "name": "Licence 1 an",
             "price": "199.00",
             "priceCurrency": "EUR",
-            "availability": "https://schema.org/InStock",
+            "availability": "https://schema.org/OutOfStock",
             "url": "https://mystrow.fr/shop#pack1a",
             "shippingDetails": {
               "@type": "OfferShippingDetails",
@@ -219,7 +219,7 @@
             "name": "Licence à vie",
             "price": "399.00",
             "priceCurrency": "EUR",
-            "availability": "https://schema.org/InStock",
+            "availability": "https://schema.org/OutOfStock",
             "url": "https://mystrow.fr/shop#packvie",
             "shippingDetails": {
               "@type": "OfferShippingDetails",
@@ -701,6 +701,12 @@
   /* ── mise en ligne ── */
   .s2wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
   .stock.low { color: #f59e0b; } .stock.out { color: #ef4444; }
+  .card.epuise .track img { filter: grayscale(1) brightness(.72); }
+  .card.epuise .badge:not(.badge-out) { display: none; }
+  .badge.badge-out { background: #ef4444; color: #fff; font-size: 13px; padding: 6px 14px; }
+  .card .tds { display: block; margin-top: 12px; padding: 11px 14px; border-radius: 999px; background: var(--accent); color: #0c0b00; font-size: 14px; font-weight: 700; text-align: center; text-decoration: none; }
+  .card .tds:hover { filter: brightness(1.08); }
+  .card .tds.off { background: #26251f; color: #8f8b80; }
   .detail .btn.off { background: #333; color: #888; pointer-events: none; }
   .ship-main a { color: var(--text); }
   .gal-t { cursor: zoom-in; }
@@ -894,7 +900,7 @@
       <span class="ship-ico">🚚</span>
       <div>
         <div class="ship-main">Livré en <b>72 h</b> en France métropolitaine</div>
-        <div class="ship-sub">Livraison offerte · <button type="button" class="cp-toggle">votre code postal</button></div>
+        <div class="ship-sub"><span class="ship-free">Livraison offerte</span> · <button type="button" class="cp-toggle">votre code postal</button></div>
         <form class="cp-row" id="pk-cp" hidden><select class="cp-pays" id="pk-cp-pays" aria-label="Pays de livraison"></select><input class="cp-in" inputmode="numeric" maxlength="8" placeholder="75001" aria-label="Code postal" autocomplete="postal-code"><button type="submit" class="cp-ok">OK</button></form>
       </div>
     </div>
@@ -929,7 +935,7 @@
       <span class="ship-ico">🚚</span>
       <div>
         <div class="ship-main">Livré en <b>72 h</b> en France métropolitaine</div>
-        <div class="ship-sub">Livraison offerte · <button type="button" class="cp-toggle">votre code postal</button></div>
+        <div class="ship-sub"><span class="ship-free">Livraison offerte</span> · <button type="button" class="cp-toggle">votre code postal</button></div>
         <form class="cp-row" id="pk-cp" hidden><select class="cp-pays" id="pk-cp-pays" aria-label="Pays de livraison"></select><input class="cp-in" inputmode="numeric" maxlength="8" placeholder="75001" aria-label="Code postal" autocomplete="postal-code"><button type="submit" class="cp-ok">OK</button></form>
       </div>
     </div>
@@ -964,7 +970,7 @@
       <span class="ship-ico">🚚</span>
       <div>
         <div class="ship-main">Livré en <b>72 h</b> en France métropolitaine</div>
-        <div class="ship-sub">Livraison offerte · <button type="button" class="cp-toggle">votre code postal</button></div>
+        <div class="ship-sub"><span class="ship-free">Livraison offerte</span> · <button type="button" class="cp-toggle">votre code postal</button></div>
         <form class="cp-row" id="pk-cp" hidden><select class="cp-pays" id="pk-cp-pays" aria-label="Pays de livraison"></select><input class="cp-in" inputmode="numeric" maxlength="8" placeholder="75001" aria-label="Code postal" autocomplete="postal-code"><button type="submit" class="cp-ok">OK</button></form>
       </div>
     </div>
@@ -1056,7 +1062,7 @@
       <span class="ship-ico">🚚</span>
       <div>
         <div class="ship-main">Expédiée sous <b>2 jours ouvrés</b> · France uniquement</div>
-        <div class="ship-sub">Livraison offerte · <button type="button" class="cp-toggle">votre code postal</button></div>
+        <div class="ship-sub"><span class="ship-free">Livraison offerte</span> · <button type="button" class="cp-toggle">votre code postal</button></div>
         <form class="cp-row" id="pk-cp" hidden><select class="cp-pays" id="pk-cp-pays" aria-label="Pays de livraison"></select><input class="cp-in" inputmode="numeric" maxlength="8" placeholder="75001" aria-label="Code postal" autocomplete="postal-code"><button type="submit" class="cp-ok">OK</button></form>
       </div>
     </div>
@@ -1153,6 +1159,16 @@ const AMZ = { pack_2m: 'https://www.amazon.fr/dp/B0HK4YF5FS', pack_1a: 'https://
 const PAYS = { FR: [/^\d{5}$/, '75001'], BE: [/^\d{4}$/, '1000'], LU: [/^\d{4}$/, '1009'],
                NL: [/^\d{4} ?[A-Z]{2}$/, '1012 AB'], IT: [/^\d{5}$/, '20121'],
                ES: [/^\d{5}$/, '28001'], PT: [/^\d{4}-?\d{3}$/, '1000-001'] };
+// ── Rupture (24/12/2026) : tant que le serveur n'annonce pas de stock (> 0), la carte est « Épuisé »
+//    et renvoie vers notre revendeur Terre de Son (France, Belgique, Luxembourg).
+//    Tout revient seul à la normale dès que le stock Amazon remonte.
+//    RUPTURE = false : une panne de l'API de stock n'affiche plus « Épuisé ». ──
+const RUPTURE = true;
+const TDS_PAYS = ['FR', 'BE', 'LU'];
+const TDS = {
+  pack_2m: { url: 'https://terredeson.com/logiciels-eclairages-controleurs/41034-pack-decouverte-interface-usb-dmx-512-licence-2-mois-3770044406003.html', prix: '98', ga: 'shop_pack2m_terredeson' },
+  pack_1a: { url: 'https://terredeson.com/logiciels-eclairages-controleurs/41089-pack-pro-boitier-usb-dmx-1-an-de-licence-3770044406010.html', prix: '197,52', ga: 'shop_pack1a_terredeson' }
+};
 const ST = { stock: null, html: null, pays: 'FR', cp: null, outre: false };
 let noms = null;
 try { noms = new Intl.DisplayNames(['fr-FR'], { type: 'region' }); } catch (_) {}
@@ -1169,7 +1185,8 @@ function estimer(cp, p, perso) {
       ST.pays = p;
       if (d.raison === 'outre-mer' && !ST.outre) ST.html = 'Pas de livraison vers ce code postal';
       else if (d.ok && d.latest) ST.html = (perso ? 'Livré au ' + libelle(cp, p) + ' d’ici ' : 'Commandez maintenant, livré d’ici ') + '<b>' + jour(d.latest) + '</b>';
-      else if (perso) ST.html = 'Code postal non reconnu';
+      else if (perso && !d.stock) ST.html = 'Code postal non reconnu';
+      majCartes();
       if (panel) renderShip(panel, openCard);
     })
     .catch(() => { /* on garde « 72 h » */ });
@@ -1192,13 +1209,67 @@ function renderShip(p, card) {
   const st = p.querySelector('.stock'), btn = p.querySelector('.buy .btn');
   const n = ST.stock ? ST.stock[plan] : null;
   st.classList.remove('low', 'out');
-  if (n === 0) {
-    st.classList.add('out'); st.textContent = '● Bientôt de retour - dispo sur Amazon';
-    btn.classList.add('off'); btn.textContent = 'Momentanément épuisé';
-  } else if (n !== null && n !== undefined && n < 10) {
+  if (epuise(plan)) { panneauEpuise(p, box, plan, main, st, btn); return; }
+  if (n !== null && n !== undefined && n < 10) {
     st.classList.add('low'); st.textContent = '● Plus que ' + n + ' en stock';
   } else st.textContent = '● En stock · expédié depuis la France';
 }
+
+function epuise(plan) {
+  const n = ST.stock ? ST.stock[plan] : null;
+  return n === null || n === undefined ? RUPTURE : n <= 0;
+}
+function revendeur(plan) { return !ST.outre && TDS_PAYS.includes(ST.pays) ? TDS[plan] : null; }
+
+function panneauEpuise(p, box, plan, main, st, btn) {
+  const amz = p.querySelector('.buy .btn2'), free = box.querySelector('.ship-free'), t = revendeur(plan);
+  if (amz) amz.style.display = 'none';
+  st.classList.add('out');
+  if (!t) {
+    main.innerHTML = TDS[plan] ? 'Notre revendeur <b>Terre de Son</b> livre la France métropolitaine, la Belgique et le Luxembourg'
+      : 'De retour <b>dès que possible</b>';
+    if (free) free.textContent = 'Votre pays';
+    const sub = box.querySelector('.ship-sub');
+    if (sub && !TDS[plan]) sub.hidden = true;
+    st.textContent = '● Épuisé';
+    btn.classList.add('off'); btn.removeAttribute('href'); btn.textContent = 'Momentanément épuisé';
+    return;
+  }
+  const fine = p.querySelector('.buy .fine');
+  if (fine) fine.textContent = '🛒 Vente, paiement et livraison par Terre de Son · 🛡️ Garantie 2 ans';
+  p.querySelector('.buy .big').innerHTML = t.prix + ' € <small>TTC</small>';
+  main.innerHTML = 'Expédié par notre revendeur <b>Terre de Son</b>';
+  if (free) free.textContent = 'Délai et frais de port sur leur site';
+  st.textContent = '● Épuisé chez nous, disponible chez Terre de Son';
+  btn.classList.remove('off'); btn.href = t.url; btn.dataset.gaEvent = t.ga;
+  btn.textContent = 'Acheter chez Terre de Son · ' + t.prix + ' € ↗';
+}
+
+// ── « Épuisé » et lien revendeur directement sur la carte, sans avoir à l'ouvrir ──
+function majCartes() {
+  document.querySelectorAll('.card').forEach(card => {
+    const plan = card.dataset.plan;
+    if (!['pack_2m', 'pack_1a', 'pack_vie', 'boitier'].includes(plan)) return;
+    const vide = epuise(plan), t = vide ? revendeur(plan) : null, prix = card.querySelector('.price b');
+    card.classList.toggle('epuise', vide);
+    prix.textContent = (t ? t.prix : card.dataset.price) + ' €';
+    const car = card.querySelector('.car');
+    let b = car.querySelector('.badge-out');
+    if (vide && !b) { b = document.createElement('span'); b.className = 'badge badge-out'; b.textContent = 'Épuisé'; car.appendChild(b); }
+    if (!vide && b) b.remove();
+    let a = card.querySelector('.tds');
+    if (a) a.remove();
+    if (!vide) return;
+    a = document.createElement(t ? 'a' : 'span'); a.className = 'tds' + (t ? '' : ' off');
+    if (t) {
+      a.href = t.url; a.target = '_blank'; a.rel = 'noopener'; a.dataset.gaEvent = t.ga;
+      a.textContent = 'Acheter chez Terre de Son ↗';
+      a.addEventListener('click', e => e.stopPropagation());
+    } else a.textContent = 'Momentanément épuisé';
+    card.querySelector('.body').appendChild(a);
+  });
+}
+majCartes();
 
 function initShip(p, card) {
   const sel = p.querySelector('.cp-pays');

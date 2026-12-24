@@ -54,7 +54,7 @@
       "name": "2-month licence",
       "price": "99.00",
       "priceCurrency": "EUR",
-      "availability": "https://schema.org/InStock",
+      "availability": "https://schema.org/OutOfStock",
       "url": "https://mystrow.fr/en/shop"
     },
     {
@@ -62,7 +62,7 @@
       "name": "1-year licence",
       "price": "199.00",
       "priceCurrency": "EUR",
-      "availability": "https://schema.org/InStock",
+      "availability": "https://schema.org/OutOfStock",
       "url": "https://mystrow.fr/en/shop"
     }
   ]
@@ -240,6 +240,7 @@
     .pk-cp button { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: var(--text); border-radius: 8px; padding: 0 12px; font-weight: 700; cursor: pointer; }
     .pk-cta { display: flex; justify-content: center; align-items: center; gap: 6px; background: var(--accent); color: #0c0b00; text-decoration: none; border-radius: 12px; padding: 16px 24px; font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: 0.5px; box-shadow: 0 8px 30px rgba(226,206,22,0.25); transition: transform .12s, box-shadow .18s, opacity .18s; }
     .pk-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(226,206,22,0.35); }
+    .pk-buy.rupture .pk-ship, .pk-buy.rupture .pk-pay, .pk-buy.rupture .pk-trust, .pk-buy.rupture .pk-amazon { display: none; }
     .pk-cta.off { background: rgba(255,255,255,0.08); color: var(--muted); box-shadow: none; pointer-events: none; }
     .pk-trust { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: rgba(244,241,232,0.7); }
     .pk-amazon { font-size: 12px; color: var(--muted); }
@@ -515,7 +516,7 @@
       </div>
 
       <div class="pk-buy">
-        <div class="pk-live"><span class="pk-dot"></span><span id="pk-stock">In stock · shipped from France</span></div>
+        <div class="pk-live out"><span class="pk-dot"></span><span id="pk-stock">Sold out at the moment</span></div>
         <h1>The MyStrow Pack.</h1>
         <p class="pk-sub">The USB-DMX interface + the licence in the box.</p>
 
@@ -760,7 +761,7 @@ function handleNewsletter(e) {
 (function () {
   var API = 'https://us-central1-mystrow-907be.cloudfunctions.net/livraison_estimation';
   var P = '../';
-  var T = {"alt": "MyStrow Pack: USB-DMX 512 interface and its box, ", "out": "Back soon - available on Amazon", "soldout": "Temporarily sold out", "order": "Order", "left": "Only {n} left in stock", "instock": "In stock · shipped from France", "dom": "Overseas: order this pack on <a href='{amz}' target='_blank' rel='noopener'><b>Amazon</b> ↗</a>", "domvie": "Overseas: lifetime pack unavailable, <a href='{amz}' target='_blank' rel='noopener'><b>1-year pack on Amazon</b> ↗</a>", "perso": "Delivered to {cp} by ", "badcp": "Postcode not recognised", "nozone": "No delivery to this postcode", "change": "change", "locale": "en-GB", "ttc": "incl. VAT", "def": "Order now, delivered by "};
+  var T = {"alt": "MyStrow Pack: USB-DMX 512 interface and its box, ", "out": "Sold out at the moment", "tds": "Buy from Terre de Son (France, Belgium, Luxembourg) ↗", "soldout": "Temporarily sold out", "order": "Order", "left": "Only {n} left in stock", "instock": "In stock · shipped from France", "dom": "Overseas: order this pack on <a href='{amz}' target='_blank' rel='noopener'><b>Amazon</b> ↗</a>", "domvie": "Overseas: lifetime pack unavailable, <a href='{amz}' target='_blank' rel='noopener'><b>1-year pack on Amazon</b> ↗</a>", "perso": "Delivered to {cp} by ", "badcp": "Postcode not recognised", "nozone": "No delivery to this postcode", "change": "change", "locale": "en-GB", "ttc": "incl. VAT", "def": "Order now, delivered by "};
   var opts = document.querySelectorAll('.pk-opt');
   var thumbs = document.querySelectorAll('.pk-thumb');
   var cta = document.getElementById('pk-cta');
@@ -775,6 +776,11 @@ function handleNewsletter(e) {
   var photo = document.getElementById('pk-photo');
   var sticker = document.getElementById('pk-sticker');
   var stock = null;
+  /* Rupture (24/12/2026) : « épuisé » tant que le serveur n'annonce pas de stock,
+     avec renvoi vers le revendeur Terre de Son. Revient seul à la normale. */
+  var RUPTURE = true;
+  var TDS = { pack_2m: 'https://terredeson.com/logiciels-eclairages-controleurs/41034-pack-decouverte-interface-usb-dmx-512-licence-2-mois-3770044406003.html',
+              pack_1a: 'https://terredeson.com/logiciels-eclairages-controleurs/41089-pack-pro-boitier-usb-dmx-1-an-de-licence-3770044406010.html' };
   var outreMer = false;
 
   function shipDom() {
@@ -811,17 +817,23 @@ function handleNewsletter(e) {
     var vie = document.querySelector('.pk-vie');
     if (vie) vie.hidden = o.dataset.plan !== 'pack_vie';
     if (outreMer) shipDom();
-    var n = stock ? stock[o.dataset.plan] : null;
+    var n = stock ? stock[o.dataset.plan] : (RUPTURE ? 0 : null);
     live.classList.remove('low', 'out');
+    /* En rupture : ni délai, ni livraison offerte, ni Stripe, ni Amazon à promettre. */
+    document.querySelector('.pk-buy').classList.toggle('rupture', n === 0);
     if (n === 0) {
       live.classList.add('out');
       liveTxt.textContent = T.out;
-      cta.classList.add('off');
-      cta.textContent = T.soldout;
+      var tds = TDS[o.dataset.plan];
+      cta.classList.toggle('off', !tds);
+      if (tds) { cta.href = tds; cta.target = '_blank'; cta.rel = 'noopener'; }
+      else cta.removeAttribute('href');
+      cta.textContent = tds ? T.tds : T.soldout;
       return;
     }
     cta.classList.remove('off');
     cta.href = o.dataset.href;
+    cta.removeAttribute('target');
     cta.innerHTML = T.order + ' - <span id="pk-cta-price">' + o.dataset.price + ' € ' + T.ttc + '</span>';
     if (n !== null && n < 10) { live.classList.add('low'); liveTxt.textContent = T.left.replace('{n}', n); }
     else liveTxt.textContent = T.instock;
@@ -952,7 +964,7 @@ function handleNewsletter(e) {
         if (outreMer) shipDom();
         else if (d.raison === 'outre-mer') shipMain.innerHTML = T.nozone;
         else if (d.ok && d.latest) shipMain.innerHTML = (perso ? T.perso.replace('{cp}', libelle(cp, p)) : T.def) + '<b>' + jour(d.latest) + '</b>';
-        else if (perso) shipMain.innerHTML = T.badcp;
+        else if (perso && !d.stock) shipMain.innerHTML = T.badcp;
       })
       .catch(function () { /* on garde « 72 h » */ });
   }
