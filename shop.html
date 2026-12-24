@@ -1159,8 +1159,8 @@ const AMZ = { pack_2m: 'https://www.amazon.fr/dp/B0HK4YF5FS', pack_1a: 'https://
 const PAYS = { FR: [/^\d{5}$/, '75001'], BE: [/^\d{4}$/, '1000'], LU: [/^\d{4}$/, '1009'],
                NL: [/^\d{4} ?[A-Z]{2}$/, '1012 AB'], IT: [/^\d{5}$/, '20121'],
                ES: [/^\d{5}$/, '28001'], PT: [/^\d{4}-?\d{3}$/, '1000-001'] };
-// ── Rupture (24/12/2026) : tant que le serveur n'annonce pas de stock (> 0), la carte est « Épuisé »
-//    et renvoie vers notre revendeur Terre de Son (France, Belgique, Luxembourg).
+// ── Rupture (24/12/2026) : tant que le serveur n'annonce pas de stock (> 0), la carte renvoie vers
+//    notre revendeur Terre de Son (France, Belgique, Luxembourg), sinon elle est « Épuisé ».
 //    Tout revient seul à la normale dès que le stock Amazon remonte.
 //    RUPTURE = false : une panne de l'API de stock n'affiche plus « Épuisé ». ──
 const RUPTURE = true;
@@ -1224,8 +1224,8 @@ function revendeur(plan) { return !ST.outre && TDS_PAYS.includes(ST.pays) ? TDS[
 function panneauEpuise(p, box, plan, main, st, btn) {
   const amz = p.querySelector('.buy .btn2'), free = box.querySelector('.ship-free'), t = revendeur(plan);
   if (amz) amz.style.display = 'none';
-  st.classList.add('out');
   if (!t) {
+    st.classList.add('out');
     main.innerHTML = TDS[plan] ? 'Notre revendeur <b>Terre de Son</b> livre la France métropolitaine, la Belgique et le Luxembourg'
       : 'De retour <b>dès que possible</b>';
     if (free) free.textContent = 'Votre pays';
@@ -1240,7 +1240,7 @@ function panneauEpuise(p, box, plan, main, st, btn) {
   p.querySelector('.buy .big').innerHTML = t.prix + ' € <small>TTC</small>';
   main.innerHTML = 'Expédié par notre revendeur <b>Terre de Son</b>';
   if (free) free.textContent = 'Délai et frais de port sur leur site';
-  st.textContent = '● Épuisé chez nous, disponible chez Terre de Son';
+  st.textContent = '● En stock chez notre revendeur Terre de Son';
   btn.classList.remove('off'); btn.href = t.url; btn.dataset.gaEvent = t.ga;
   btn.textContent = 'Acheter chez Terre de Son · ' + t.prix + ' € ↗';
 }
@@ -1251,12 +1251,14 @@ function majCartes() {
     const plan = card.dataset.plan;
     if (!['pack_2m', 'pack_1a', 'pack_vie', 'boitier'].includes(plan)) return;
     const vide = epuise(plan), t = vide ? revendeur(plan) : null, prix = card.querySelector('.price b');
-    card.classList.toggle('epuise', vide);
+    // Achetable chez le revendeur : pas de « Épuisé », il ferait fuir pour rien.
+    const mort = vide && !t;
+    card.classList.toggle('epuise', mort);
     prix.textContent = (t ? t.prix : card.dataset.price) + ' €';
     const car = card.querySelector('.car');
     let b = car.querySelector('.badge-out');
-    if (vide && !b) { b = document.createElement('span'); b.className = 'badge badge-out'; b.textContent = 'Épuisé'; car.appendChild(b); }
-    if (!vide && b) b.remove();
+    if (mort && !b) { b = document.createElement('span'); b.className = 'badge badge-out'; b.textContent = 'Épuisé'; car.appendChild(b); }
+    if (!mort && b) b.remove();
     let a = card.querySelector('.tds');
     if (a) a.remove();
     if (!vide) return;

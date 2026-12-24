@@ -516,7 +516,7 @@
       </div>
 
       <div class="pk-buy">
-        <div class="pk-live out"><span class="pk-dot"></span><span id="pk-stock">Sold out at the moment</span></div>
+        <div class="pk-live"><span class="pk-dot"></span><span id="pk-stock">Available from our reseller Terre de Son</span></div>
         <h1>The MyStrow Pack.</h1>
         <p class="pk-sub">The USB-DMX interface + the licence in the box.</p>
 
@@ -761,7 +761,7 @@ function handleNewsletter(e) {
 (function () {
   var API = 'https://us-central1-mystrow-907be.cloudfunctions.net/livraison_estimation';
   var P = '../';
-  var T = {"alt": "MyStrow Pack: USB-DMX 512 interface and its box, ", "out": "Sold out at the moment", "tds": "Buy from Terre de Son (France, Belgium, Luxembourg) ↗", "soldout": "Temporarily sold out", "order": "Order", "left": "Only {n} left in stock", "instock": "In stock · shipped from France", "dom": "Overseas: order this pack on <a href='{amz}' target='_blank' rel='noopener'><b>Amazon</b> ↗</a>", "domvie": "Overseas: lifetime pack unavailable, <a href='{amz}' target='_blank' rel='noopener'><b>1-year pack on Amazon</b> ↗</a>", "perso": "Delivered to {cp} by ", "badcp": "Postcode not recognised", "nozone": "No delivery to this postcode", "change": "change", "locale": "en-GB", "ttc": "incl. VAT", "def": "Order now, delivered by "};
+  var T = {"alt": "MyStrow Pack: USB-DMX 512 interface and its box, ", "out": "Sold out at the moment", "dispo": "Available from our reseller Terre de Son", "tds": "Buy from Terre de Son (France, Belgium, Luxembourg) ↗", "soldout": "Temporarily sold out", "order": "Order", "left": "Only {n} left in stock", "instock": "In stock · shipped from France", "dom": "Overseas: order this pack on <a href='{amz}' target='_blank' rel='noopener'><b>Amazon</b> ↗</a>", "domvie": "Overseas: lifetime pack unavailable, <a href='{amz}' target='_blank' rel='noopener'><b>1-year pack on Amazon</b> ↗</a>", "perso": "Delivered to {cp} by ", "badcp": "Postcode not recognised", "nozone": "No delivery to this postcode", "change": "change", "locale": "en-GB", "ttc": "incl. VAT", "def": "Order now, delivered by "};
   var opts = document.querySelectorAll('.pk-opt');
   var thumbs = document.querySelectorAll('.pk-thumb');
   var cta = document.getElementById('pk-cta');
@@ -825,6 +825,7 @@ function handleNewsletter(e) {
       live.classList.add('out');
       liveTxt.textContent = T.out;
       var tds = TDS[o.dataset.plan];
+      if (tds) { live.classList.remove('out'); liveTxt.textContent = T.dispo; }
       cta.classList.toggle('off', !tds);
       if (tds) { cta.href = tds; cta.target = '_blank'; cta.rel = 'noopener'; }
       else cta.removeAttribute('href');
